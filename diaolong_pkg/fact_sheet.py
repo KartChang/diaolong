@@ -179,8 +179,10 @@ def extract_entries(sentences: Sequence[Dict[str, Any]], before_chapter: int, ve
                 continue
             entries.append({"sid": s["sid"], "chapter": int(s["chapter"]), "kinds": kinds, "quote": s["text"]})
         return entries
-    rows = annotate(sentences)
-    names = discover_names(sentences)
+    # Resolve a prior statement only from the prefix, never a later chapter.
+    earlier = [s for s in sentences if int(s["chapter"]) < before_chapter]
+    rows = annotate(earlier)
+    names = discover_names(earlier)
     entries = []
     for s in rows:
         if int(s["chapter"]) >= before_chapter:
@@ -302,6 +304,7 @@ def select_entries(
 def build_fact_sheet(
     sentences: Sequence[Dict[str, Any]], target_chapter: int, cap_chars: int = 1500, version: int = 2
 ) -> Dict[str, Any]:
+    sentences = [s for s in sentences if int(s["chapter"]) <= target_chapter]
     entries = extract_entries(sentences, target_chapter, version=version)
     target_text = "".join(s["text"] for s in sentences if int(s["chapter"]) == target_chapter)
     names = discover_names(sentences) if version != 1 else []

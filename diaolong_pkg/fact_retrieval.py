@@ -1,8 +1,8 @@
 """Entity- and object-keyed retrieval of earlier-chapter facts.
 
 For a target chapter, collect the names, aliases, objects and places it mentions, pull every
-earlier sentence that mentions one of them, group those sentences by entity, drop near-duplicates,
-and keep the first introduction and the latest state. Selection policies then apply a per-entity
+earlier sentence that mentions one of them, group those sentences by entity, retain distinct
+occurrences, and keep the first and latest mentions. Selection policies then apply a per-entity
 cap, a global character cap, or neither. Deterministic; no model is called.
 """
 from __future__ import annotations
@@ -63,6 +63,7 @@ def target_keys(sentences: Sequence[Dict[str, Any]], target_chapter: int) -> Dic
     """Named entities, aliases, objects and places mentioned in the target chapter."""
     target = [s for s in sentences if int(s["chapter"]) == target_chapter]
     earlier = [s for s in sentences if int(s["chapter"]) < target_chapter]
+    sentences = earlier + target
     names: Set[str] = set(discover_names(sentences))
     aliases: Set[str] = set()
     for s in sentences:
@@ -137,32 +138,53 @@ def candidates(sentences: Sequence[Dict[str, Any]], target_chapter: int, keys: S
     return out
 
 
-def _near_duplicate(a: str, b: str) -> bool:
-    ga, gb = _bigrams(a), _bigrams(b)
-    if not ga or not gb:
-        return False
-    return len(ga & gb) / len(ga | gb) >= 0.72
-
-
-def group_and_dedupe(cands: Sequence[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
-    """Group by entity. Within a group, collapse near-duplicates, keeping the earliest."""
+def group_and_dedupe(
+    cands: Sequence[Dict[str, Any]], *, keep_occurrences: bool = False
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Exact matches only. Live retrieval keeps repeated events at distinct positions."""
     groups: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    seen = set()
     for c in cands:
         for k in c["keys"]:
-            groups[k].append(c)
-    cleaned: Dict[str, List[Dict[str, Any]]] = {}
-    for key, rows in groups.items():
-        kept: List[Dict[str, Any]] = []
-        for row in rows:
-            if any(_near_duplicate(row["quote"], prev["quote"]) for prev in kept):
-                continue
-            kept.append(row)
-        cleaned[key] = kept
-    return cleaned
+            signature = (k, c["sid"]) if keep_occurrences else (k, c["chapter"], c["quote"])
+            if signature not in seen:
+                seen.add(signature)
+                groups[k].append(c)
+    return dict(groups)
+
+
+def _quote_units(sentences: Sequence[Dict[str, Any]], target_chapter: int) -> Dict[str, list]:
+    """Atomic sentence bundles for balanced, same-chapter, multi-sentence quotes."""
+    pairs = {"「": "」", "『": "』", "“": "”"}
+    expected: List[str] = []
+    run: list = []
+    bundles: Dict[str, list] = {}
+    chapter = None
+    for row in sentences:
+        ch = int(row["chapter"])
+        if ch >= target_chapter:
+            continue
+        if ch != chapter:
+            chapter, run, expected = ch, [], []
+        if expected:
+            run.append(row)
+        for char in row["text"]:
+            if char in pairs:
+                if not run:
+                    run = [row]
+                expected.append(pairs[char])
+            elif expected and char == expected[-1]:
+                expected.pop()
+        if not expected and run:
+            if len(run) > 1:
+                for member in run:
+                    bundles[member["sid"]] = run
+            run = []
+    return bundles
 
 
 def _anchors(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """First introduction and latest state, in manuscript order."""
+    """First and latest mentions, which may not be states."""
     if not rows:
         return []
     picked = [rows[0]]
@@ -180,6 +202,10 @@ def select_policy(
     sentences: Optional[Sequence[Dict[str, Any]]] = None,
     target_chapter: Optional[int] = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    if per_entity is not None and per_entity < 0:
+        raise ValueError("per_entity must be nonnegative")
+    if global_cap is not None and global_cap < 0:
+        raise ValueError("global_cap must be nonnegative")
     chosen: Dict[str, Dict[str, Any]] = {}
     order = {k: i for i, k in enumerate(keys)}
     for key in sorted(groups, key=lambda k: order.get(k, 10**6)):
@@ -199,7 +225,6 @@ def select_policy(
             chosen.setdefault(row["sid"], row)
 
     if neighbours and sentences is not None and target_chapter is not None:
-        by_sid = {s["sid"]: s for s in sentences}
         index = [s for s in sentences if int(s["chapter"]) < target_chapter]
         pos = {s["sid"]: i for i, s in enumerate(index)}
         extra = []
@@ -208,14 +233,23 @@ def select_policy(
             if i is None:
                 continue
             for j in (i - 1, i + 1):
-                if 0 <= j < len(index):
+                if 0 <= j < len(index) and index[j]["chapter"] == index[i]["chapter"]:
                     extra.append(index[j])
         for s in extra:
             chosen.setdefault(s["sid"], {
                 "sid": s["sid"], "chapter": int(s["chapter"]), "quote": s["text"], "kinds": ["near"], "keys": [],
             })
 
-    selected = sorted(chosen.values(), key=lambda e: (e["chapter"], e["sid"]))
+    pos = {s["sid"]: i for i, s in enumerate(sentences or [])}
+
+    def manuscript(e):
+        # S100 precedes S99 in lexical order. Use source order, with numeric fallback.
+        sid = e["sid"]
+        tail = sid.rsplit(".S", 1)[-1]
+        return (int(e["chapter"]), pos.get(sid, int(tail) if tail.isdigit() else 0), sid)
+
+    selected = sorted(chosen.values(), key=manuscript)
+    ranked = selected
     if global_cap is not None:
         # Prefer anchors: sentences that are the first or latest mention of some key.
         anchor_ids = set()
@@ -235,21 +269,40 @@ def select_policy(
 
         ranked = sorted(
             selected,
-            key=lambda e: (-relevance(e), 0 if e["sid"] in anchor_ids else 1, -e["chapter"], e["sid"]),
+            key=lambda e: (-relevance(e), 0 if e["sid"] in anchor_ids else 1, -e["chapter"], manuscript(e)),
         )
-        kept = []
-        used = 0
-        for e in ranked:
-            cost = len(render_entry(e)) + 1
-            if used + cost > global_cap:
-                continue
-            kept.append(e)
-            used += cost
-        selected = sorted(kept, key=lambda e: (e["chapter"], e["sid"]))
-
+    bundles = (_quote_units(sentences, target_chapter)
+               if sentences is not None and target_chapter is not None else {})
+    filled: Dict[str, Dict[str, Any]] = {}
+    visited = set()
+    used = extra_rows = skipped_bundles = 0
+    for e in ranked:
+        sid = e["sid"]
+        if sid in visited:
+            continue
+        source_rows = bundles.get(sid, ())
+        if source_rows:
+            members = [chosen.get(r["sid"]) or {
+                "sid": r["sid"], "chapter": int(r["chapter"]), "quote": r["text"],
+                "kinds": ["quote_context"], "keys": [],
+            } for r in source_rows]
+        else:
+            members = [e]
+        visited.update(x["sid"] for x in members)
+        cost = sum(len(render_entry(x)) + 1 for x in members)
+        if global_cap is not None and used + cost > global_cap:
+            skipped_bundles += int(bool(source_rows))
+            continue
+        used += cost
+        for member in members:
+            filled[member["sid"]] = member
+            extra_rows += int(member["sid"] not in chosen)
+    selected = sorted(filled.values(), key=manuscript)
     chars = sum(len(render_entry(e)) + 1 for e in selected)
     stats = {
         "selected": len(selected),
+        "quote_context_added": extra_rows,
+        "quote_units_over_budget": skipped_bundles,
         "chars": chars,
         "token_estimate": round(chars * TOKEN_PER_CHAR),
         "per_entity": per_entity,
@@ -270,9 +323,12 @@ def retrieve(
     global_cap: Optional[int] = None,
     neighbours: bool = False,
 ) -> Dict[str, Any]:
+    sentences = [s for s in sentences if int(s["chapter"]) <= target_chapter]
+    if len({s["sid"] for s in sentences}) != len(sentences):
+        raise ValueError("duplicate sentence id in the visible manuscript")
     info = target_keys(sentences, target_chapter)
     cands = candidates(sentences, target_chapter, info["keys"])
-    groups = group_and_dedupe(cands)
+    groups = group_and_dedupe(cands, keep_occurrences=True)
     selected, stats = select_policy(
         groups, info["keys"], per_entity, global_cap, neighbours, sentences, target_chapter
     )
