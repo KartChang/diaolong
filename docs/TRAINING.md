@@ -319,3 +319,35 @@ diaolong novel /path/to/chapters \
 | 加獨立檢索（`bm25+state_change+bge` RRF）＋`Qwen3.5-4B` C/S/U | — | **8/10（r16 4/6, xiu 4/4）** | 2/10 真錯、6/7 舊誤報 | B: 3/10（r16 1/6, xiu 2/4） | 舊FP 2/7（bm25 1/7） | 待測 | 檢索 0.1s (bm25+sc) / 22s (bge) + ~3.5s/題 |
 | 加 CPU 微調 `Erlangshen-110M` C/S/U 分流 | — | **8/10（hybrid）** | 2/10 真錯、**7/7 舊誤報過關 (0/7 FP)**；probe **2/14 CSU** | B: 2/10（xiu 2/4）、舊FP 1/7 | 待全書測 | 待測 | **~0.029s/題**（probe 42題 1.21s） |
 | 再加 `Qwen3.5-2B` 16-bit LoRA Pilot（Colab 待跑） | 待測 | 8/10（hybrid） | 待測（目標 probe CSU > 2/14） | 待測 | 待測 | 待測 | ~0.39s/題（2B Q8_0） |
+
+---
+
+## 13. Colab Qwen3.5-2B 16-bit LoRA 試訓紀錄與踩過的坑（2027-01-01）
+
+### 13.1 目前的 Colab 上傳包
+- `/workspace/diaolong-train/colab/diaolong_data.zip`：內含 `train_csu.jsonl`（3,150 筆）、`dev_csu.jsonl`（378 筆）、`stats.json`、`probe_cases.jsonl`（42 題）、`probe_gold.jsonl`（42 題答案）。
+- 探針兩檔是 6.3 Astra 診斷包的公開合成題（`cases.jsonl`、`gold.jsonl` 改名），只用於診斷，**不進訓練**。
+- 壓縮包不含任何保留測試集（held-out）小說原文；`stats.json` 的 `leakage_hits` 四組皆為 0。
+- 重建方式：解開 `diaolong_data_csu_debiased.zip`，加入改名後的探針兩檔，再以 Python `zipfile` 打包（本機沒有 `zip` 指令）。
+
+### 13.2 Notebook 流程（`training/colab/pilot.ipynb`、`training/colab/full.ipynb`）
+1. 安裝 Unsloth 與相依套件（版本條件加引號），並嘗試安裝 `causal-conv1d`（失敗不中止）。
+2. 載入並解開 `/content/diaolong_data.zip`；Pilot 依類別與標籤平衡抽取約 600 筆，Full 使用全部 3,150 筆。
+3. 以 16-bit 載入 `unsloth/Qwen3.5-2B`，並取出多模態 Processor 內的文字 tokenizer。
+4. **訓練前**：定義 Astra 42 題探針的輸入組合與計分（與 `probe.py` 相同），用原版模型跑探針與 Dev 逐類分數。這一步在 LoRA 與 30-step 起跑檢查之前。
+5. 套用 LoRA、30-step 起跑檢查、正式訓練 1 epoch；`SFTConfig` 設 `packing=False`，並列印實際的 `packing` 與 `gradient_accumulation_steps`。
+6. **訓練後**：用完全相同的提示與格式再跑探針與 Dev 逐類分數。
+7. 匯出 GGUF（Pilot 只匯出 Q4_K_M；Full 匯出 Q8_0 與 Q4_K_M），寫出 `/content/diaolong_results.json` 並完整印出，接著依序呼叫 `google.colab.files.download` 下載結果 JSON、Q4_K_M GGUF，每次印出 `DOWNLOAD STARTED <path>`。Drive 同步預設關閉（`SAVE_TO_DRIVE = False`），失敗也不影響下載。
+
+探針計分欄位與 `probe.py score` 相同：`correct`/42、`C_and_S_both_correct`/14、`C_S_U_all_correct`/14、`S_to_C`、`U_to_C`、`invalid_or_missing`、混淆矩陣。參考點：CPU 微調 `Erlangshen-110M` 為 21/42、CSU 全對 2/14；零樣本 `Qwen3.5-2B` Q8 為 18/42、CSU 全對 0/14。Dev 分數因 evidence-only 捷徑仍在而偏高，不能當作能力指標。
+
+### 13.3 踩過的坑
+1. **GGUF 匯出路徑**：`save_pretrained_gguf(sub, ...)` 實際把檔案寫到 `<sub>/<量化名>_gguf/*.gguf`，例如 `/content/gguf_export/q4_k_m_gguf/Qwen3.5-2B.Q4_K_M.gguf`，而不是 `<sub>/*.gguf`。舊版只找 `<sub>/*.gguf`，所以什麼都沒複製出來。現改用 `glob(..., recursive=True)` 遞迴尋找，並排除 F16 與 mmproj 檔。
+2. **閒置斷線遺失檔案**：上一輪訓練成功、GGUF 也寫出了，但 Colab 閒置太久自動斷線，`/content` 全部清空，模型與成績一起消失。現在最後一格會自動下載結果 JSON 與 Q4_K_M；執行期間仍須保持分頁開啟，看到下載詢問要允許。
+3. **packing 改變梯度累積**：Unsloth 預設開啟 packing，上一輪把 `gradient_accumulation_steps` 從 16 改成 5。現在明確設定 `packing=False`，並在建立 trainer 後印出實際值，開跑前要確認是 16。
+4. **多模態 Processor 與文字 tokenizer**：Qwen3.5 是可看圖的多模態模型，`FastLanguageModel.from_pretrained` 回傳的是 Processor，直接拿來算 token 長度會出錯。修正見 commit `427662b`：改用 `processor.tokenizer`，必要時補上 `chat_template`。
+5. **fp16 轉 fp32**：T4 沒有原生 BF16，Unsloth 為了 Qwen3.5 的數值穩定可能改用 fp32 運算，速度因此變慢。載入時維持 `dtype=None`，不要強迫全程純 FP16；以起跑檢查印出的每步秒數判斷速度。
+6. **缺少 `causal_conv1d`**：沒有這個加速核心時，Qwen3.5 的 Gated DeltaNet 會退回較慢的 PyTorch 實作，訓練仍能跑但明顯變慢。安裝格已加回 `pip install causal-conv1d --no-build-isolation`，失敗時只印提示。
+7. **安裝版本條件沒加引號**：`6a6bb4a` 重寫 Notebook 時，把 `b2d85eb` 加上的引號、`trl`/`torchao` 版本限制與 `causal-conv1d` 安裝都拿掉了，未加引號的 `>=` 會被 shell 當成輸出導向。本次已全部加回。
+8. **LoRA 目標層名稱**：上一輪（舊資料）曾有兩組目標層名稱對不上而沒被訓練到。開跑前要看印出的 `Matched LoRA target_modules`，確認涵蓋預期的層。
+9. **Drive 掛載失敗**：`drive.mount` 需要互動授權，在無人操作時會失敗；因此改為預設關閉的選項，結果以瀏覽器下載為準。
