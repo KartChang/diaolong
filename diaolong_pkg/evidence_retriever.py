@@ -10,14 +10,14 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 _STATE_EVENT_PATTERNS: List[Tuple[str, re.Pattern]] = [
     ("object_state", re.compile(r"(?:鎖進|鎖在|綁在|拴在|收進|藏在|交出|取回|開鎖|打開|取出|換回|落空|掉出|勾掉|砸|裂)")),
     ("perception_state", re.compile(r"(?:點亮|火摺子|油燈|蠟燭|漆黑|伸手不見五指|門縫|看清|紅光|暗物|聽見|悶響|數丈|幾十)")),
-    ("knowledge_state", re.compile(r"(?:心聲|讀心|聽懂|秘密|不敢讓|告知|說出|驚訝|疑問|命名|黑紋|暗紋|告訴)")),
+    ("knowledge_state", re.compile(r"(?:心聲|讀心|聽懂|秘密|不敢讓|告知|說出|驚訝|疑問|命名|暗紋|告訴)")),
     ("scale_state", re.compile(r"(?:尺許|寸許|半尺|丈餘|暴漲|濃霧|薄霧|藏身|淹沒|遮蔽)")),
     ("name_state", re.compile(r"(?:「[^」]{2,6}」|古碑|殘碑|石碑|碑文|木牌|私印|地契|刻著|蓋著)")),
     ("body_state", re.compile(r"(?:受傷|斷筋|重傷|左臂|右手|復原|癒合|治癒|服藥|運功|七日)")),
     ("time_state", re.compile(r"(?:[子丑寅卯辰巳午未申酉戌亥][初正]|時辰|過後|翌日|次日|三日後|半個月)")),
 ]
 
-_ENTITY_RE = re.compile(r"「([^」]{2,8})」|([一-龥]{2,4})(?:古碑|殘碑|石碑|木牌|私印|古鏡|鐵箱|薄霧|門縫|胸前|左後腿|黑紋|心聲)")
+_ENTITY_RE = re.compile(r"「([^」]{2,8})」|([一-龥]{2,4})(?:古碑|殘碑|石碑|木牌|私印|古鏡|鐵箱|薄霧|門縫|胸前|心聲)")
 
 
 def _char_bigrams(text: str) -> List[str]:
@@ -34,7 +34,8 @@ def _extract_entities(text: str) -> List[str]:
         if g and g not in ents:
             ents.append(g)
     # 亦抽常見專名候選（2-3字）
-    for kw in ("守溪", "青溪", "雪團", "阿灼", "黑紋", "門縫", "布帶", "尺許", "薄霧", "古碑", "私印", "木牌", "古鏡", "鐵箱", "心聲", "謝知行", "蘇清禾"):
+    # generic object and perception nouns only; work-specific names were removed (generalization guard)
+    for kw in ("門縫", "布帶", "尺許", "薄霧", "古碑", "私印", "木牌", "古鏡", "鐵箱", "心聲"):
         if kw in text and kw not in ents:
             ents.append(kw)
     return ents
