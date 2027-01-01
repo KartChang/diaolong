@@ -1,0 +1,708 @@
+{
+  "schema_version": "1.0",
+  "description": "雕龍第六輪用語與文風詞庫：AI 套話、大陸用語對台灣本地用語、行銷職場流行詞、電報壓縮語句。",
+  "ai_slop": {
+    "high_confidence": [
+      "眼中閃過一絲",
+      "眸中閃過一絲",
+      "眼底閃過一絲",
+      "嘴角勾起一抹",
+      "唇角勾起一抹",
+      "嘴角微微上揚",
+      "唇角微揚",
+      "空氣中瀰漫著",
+      "空氣彷彿凝固",
+      "時間彷彿靜止",
+      "彷彿在訴說",
+      "似乎在訴說",
+      "像是在訴說",
+      "一股莫名的",
+      "一種難以言喻的",
+      "難以言喻的",
+      "命運的齒輪",
+      "揭開了序幕",
+      "拉開了序幕",
+      "心中泛起一陣",
+      "心頭湧起一股",
+      "內心深處",
+      "彷彿有一隻無形的手",
+      "一抹意味深長",
+      "這一切才剛剛開始",
+      "一切才剛開始",
+      "不言而喻",
+      "不可否認",
+      "值得注意的",
+      "總而言之",
+      "綜上所述",
+      "顯而易見",
+      "耐人尋味",
+      "令人深思"
+    ],
+    "medium_confidence": [
+      "不禁",
+      "不由自主地",
+      "不由得",
+      "這一刻",
+      "就在此刻",
+      "與此同時",
+      "宛如",
+      "交織",
+      "悄然",
+      "赫然發現",
+      "淡淡一笑",
+      "微微一笑",
+      "輕輕嘆了口氣",
+      "深吸一口氣",
+      "沉默了片刻",
+      "心中暗自",
+      "劃破了夜空",
+      "映入眼簾"
+    ],
+    "parallelism_patterns": [
+      {
+        "id": "not_only_but_also",
+        "regex": "這?(?:不僅|不只是)[^，。！？]{2,20}[，,]?(?:更是|也是)[^，。！？]{2,20}",
+        "desc": "空泛遞進口號句（不僅…更是…）"
+      },
+      {
+        "id": "triple_slogan",
+        "regex": "(?:既|是|讓|為)[^，。；！？]{2,12}[，、](?:又|是|讓|為)[^，。；！？]{2,12}[，、](?:更|也是|讓|為)[^，。；！？]{2,14}[。！]",
+        "desc": "三段排比口號句"
+      },
+      {
+        "id": "empty_ending_summary",
+        "regex": "(?:無論如何|不管怎樣|終究|畢竟)[^。！？]{4,24}(?:才剛剛開始|早已註定|永遠改變|無法回頭)[。！]?$",
+        "desc": "空泛結尾總結句"
+      }
+    ]
+  },
+  "mainland_to_taiwan": {
+    "視頻": {
+      "tw": "影片",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "軟件": {
+      "tw": "軟體",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "硬件": {
+      "tw": "硬體",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "信息": {
+      "tw": "訊息／資訊",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "網絡": {
+      "tw": "網路",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "屏幕": {
+      "tw": "螢幕",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "打印": {
+      "tw": "列印",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "鼠標": {
+      "tw": "滑鼠",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "內存": {
+      "tw": "記憶體",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "硬盤": {
+      "tw": "硬碟",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "優盤": {
+      "tw": "隨身碟",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "數據": {
+      "tw": "資料",
+      "confidence": "medium",
+      "domain": "tech"
+    },
+    "程序員": {
+      "tw": "工程師／程式設計師",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "代碼": {
+      "tw": "程式碼",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "算法": {
+      "tw": "演算法",
+      "confidence": "high",
+      "domain": "tech",
+      "exempt_regex": "演算法",
+      "audit_note": "「演算法」為台灣慣用詞，不可誤判為大陸用語「算法」"
+    },
+    "服務器": {
+      "tw": "伺服器",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "博客": {
+      "tw": "部落格",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "鏈接": {
+      "tw": "連結",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "字節": {
+      "tw": "位元組",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "像素": {
+      "tw": "畫素",
+      "confidence": "medium",
+      "domain": "tech",
+      "taiwan_ok": true,
+      "audit_note": "第八輪用語稽核：台灣日常也這樣用，不再列為大陸用語"
+    },
+    "寬帶": {
+      "tw": "寬頻",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "光盤": {
+      "tw": "光碟",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "充電寶": {
+      "tw": "行動電源",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "文件夾": {
+      "tw": "資料夾",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "默認": {
+      "tw": "預設",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "登錄": {
+      "tw": "登入",
+      "confidence": "medium",
+      "domain": "tech"
+    },
+    "界面": {
+      "tw": "介面",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "兼容": {
+      "tw": "相容",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "激活": {
+      "tw": "啟用",
+      "confidence": "medium",
+      "domain": "tech"
+    },
+    "緩存": {
+      "tw": "快取",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "字體": {
+      "tw": "字型",
+      "confidence": "medium",
+      "domain": "tech",
+      "taiwan_ok": true,
+      "audit_note": "第八輪用語稽核：台灣日常也這樣用，不再列為大陸用語"
+    },
+    "圖標": {
+      "tw": "圖示",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "菜單": {
+      "tw": "選單（介面語境）",
+      "confidence": "medium",
+      "domain": "tech",
+      "flag_only_regex": "(?:下拉|點擊|點選|點開|功能|設定|系統|介面|主|選項|彈出|工具列)菜單|菜單(?:欄|列)",
+      "audit_note": "餐廳菜單在台灣是正常用法；只有介面語境的菜單才提示改為選單"
+    },
+    "搜索": {
+      "tw": "搜尋",
+      "confidence": "medium",
+      "domain": "tech"
+    },
+    "在線": {
+      "tw": "線上",
+      "confidence": "medium",
+      "domain": "tech",
+      "exempt_regex": "在線(?:[上裡中內下外前後左右側邊頭尾]|旁邊|一旁|外面|裡面|對面|下方|上方|附近)|[站坐走停靠落踩畫拉寫放留綁壓貼掛拴纏垂]在線",
+      "audit_note": "「在線上」「在線旁邊」「站在線外」「綁在線上」皆為介詞『在』加名詞『線』，不是大陸用語『在線』"
+    },
+    "手機號": {
+      "tw": "手機號碼",
+      "confidence": "high",
+      "domain": "tech",
+      "exempt_regex": "手機號碼",
+      "audit_note": "「手機號碼」為台灣慣用完整詞，不可誤判為大陸用語「手機號」"
+    },
+    "掃碼": {
+      "tw": "掃描條碼／QR Code",
+      "confidence": "high",
+      "domain": "tech"
+    },
+    "質量": {
+      "tw": "品質（物理質量除外）",
+      "confidence": "medium",
+      "domain": "general",
+      "exempt_regex": "(?:物理|守恆|天體|物質|原子|分子|總|淨|克|公斤|噸|重量|密度)質量|質量(?:守恆|為|約|比|達|大於|小於|公式|中心)"
+    },
+    "出租車": {
+      "tw": "計程車",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "地鐵": {
+      "tw": "捷運",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "公交車": {
+      "tw": "公車",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "打車": {
+      "tw": "叫車／搭計程車",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "立交橋": {
+      "tw": "交流道",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "小區": {
+      "tw": "社區",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "外賣": {
+      "tw": "外送",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "盒飯": {
+      "tw": "便當",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "土豆": {
+      "tw": "馬鈴薯（台灣花生除外）",
+      "confidence": "medium",
+      "domain": "food",
+      "exempt_regex": "(?:炒|滷|炸|糖|鹹|花生|剝|一顆|一把)土豆|土豆(?:仁|湯|麵筋|粉)"
+    },
+    "西紅柿": {
+      "tw": "番茄",
+      "confidence": "high",
+      "domain": "food"
+    },
+    "菠蘿": {
+      "tw": "鳳梨（菠蘿麵包除外）",
+      "confidence": "medium",
+      "domain": "food",
+      "exempt_regex": "菠蘿(?:麵包|油|包|酥|皮)"
+    },
+    "獼猴桃": {
+      "tw": "奇異果",
+      "confidence": "high",
+      "domain": "food"
+    },
+    "酸奶": {
+      "tw": "優格／優酪乳",
+      "confidence": "high",
+      "domain": "food"
+    },
+    "方便麵": {
+      "tw": "泡麵",
+      "confidence": "high",
+      "domain": "food"
+    },
+    "冰激凌": {
+      "tw": "冰淇淋",
+      "confidence": "high",
+      "domain": "food"
+    },
+    "衛生間": {
+      "tw": "洗手間／廁所",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "塑料": {
+      "tw": "塑膠",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "空調": {
+      "tw": "冷氣",
+      "confidence": "medium",
+      "domain": "life",
+      "taiwan_ok": true,
+      "audit_note": "第八輪用語稽核：台灣日常也這樣用，不再列為大陸用語"
+    },
+    "寫字樓": {
+      "tw": "辦公大樓／商辦",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "早高峰": {
+      "tw": "上班尖峰時段",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "晚高峰": {
+      "tw": "下班尖峰時段",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "保安": {
+      "tw": "保全",
+      "confidence": "medium",
+      "domain": "life"
+    },
+    "保潔": {
+      "tw": "清潔人員",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "宿管": {
+      "tw": "舍監",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "班主任": {
+      "tw": "班導師",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "初中": {
+      "tw": "國中",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "高考": {
+      "tw": "學測／分科測驗（台灣公職高考除外）",
+      "confidence": "medium",
+      "domain": "life",
+      "exempt_regex": "(?:公務|公職|普考|國家|特考)高考|高考(?:三級|二級|及格|放榜)"
+    },
+    "中考": {
+      "tw": "國中會考",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "工資": {
+      "tw": "薪水／薪資",
+      "confidence": "medium",
+      "domain": "life"
+    },
+    "社保": {
+      "tw": "勞健保",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "醫保": {
+      "tw": "健保",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "戶口本": {
+      "tw": "戶口名簿",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "身份證": {
+      "tw": "身分證",
+      "confidence": "medium",
+      "domain": "life"
+    },
+    "駕駛證": {
+      "tw": "駕照",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "銀行卡": {
+      "tw": "金融卡／提款卡",
+      "confidence": "high",
+      "domain": "life"
+    },
+    "靠譜": {
+      "tw": "可靠／靠得住",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "牛逼": {
+      "tw": "厲害／超強",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "搞定": {
+      "tw": "處理好／解決",
+      "confidence": "medium",
+      "domain": "slang",
+      "taiwan_ok": true,
+      "audit_note": "第八輪用語稽核：台灣日常也這樣用，不再列為大陸用語"
+    },
+    "熱搜": {
+      "tw": "熱門話題",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "點讚": {
+      "tw": "按讚",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "評論區": {
+      "tw": "留言區",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "刷屏": {
+      "tw": "洗版",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "內卷": {
+      "tw": "惡性競爭／內耗",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "種草": {
+      "tw": "生火／被推薦心動",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "拔草": {
+      "tw": "滅火",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "破防": {
+      "tw": "崩潰／破功",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "給力": {
+      "tw": "夠力／很罩",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "走心": {
+      "tw": "用心／放在心上",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "硬核": {
+      "tw": "硬派／紮實",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "顏值": {
+      "tw": "長相／外貌",
+      "confidence": "medium",
+      "domain": "slang"
+    },
+    "性價比": {
+      "tw": "CP 值",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "渠道": {
+      "tw": "管道",
+      "confidence": "high",
+      "domain": "work"
+    },
+    "項目": {
+      "tw": "專案（條目清單除外）",
+      "confidence": "medium",
+      "domain": "work",
+      "exempt_regex": "(?:檢查|測試|評分|收費|比賽|下列|每一|各|這幾|幾個|所有)項目",
+      "flag_only_regex": "(?:工程|建設|科研|研究|開發|投資|合作)項目|項目(?:經理|組|部)",
+      "audit_note": "清單上的項目在台灣是正常用法"
+    },
+    "反饋": {
+      "tw": "回饋",
+      "confidence": "high",
+      "domain": "work"
+    },
+    "發送": {
+      "tw": "傳送／寄出",
+      "confidence": "medium",
+      "domain": "work"
+    },
+    "優化": {
+      "tw": "改善／最佳化",
+      "confidence": "medium",
+      "domain": "work",
+      "taiwan_ok": true,
+      "audit_note": "第八輪用語稽核：台灣日常也這樣用，不再列為大陸用語"
+    },
+    "老鐵": {
+      "tw": "哥們／老友",
+      "confidence": "high",
+      "domain": "slang",
+      "exempt_regex": "老鐵釘|老鐵門|老鐵鍋|老鐵欄"
+    },
+    "咱們": {
+      "tw": "我們",
+      "confidence": "medium",
+      "domain": "slang"
+    },
+    "沒毛病": {
+      "tw": "沒問題",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "整活": {
+      "tw": "搞怪／出花招",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "社死": {
+      "tw": "超尷尬／當場出糗",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "吃瓜": {
+      "tw": "看熱鬧",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "摸魚": {
+      "tw": "偷懶／打混",
+      "confidence": "medium",
+      "domain": "slang"
+    },
+    "甩鍋": {
+      "tw": "推卸責任",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "背鍋": {
+      "tw": "背黑鍋",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "畫餅": {
+      "tw": "開空頭支票",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "魚獲": {
+      "tw": "漁獲",
+      "confidence": "high",
+      "domain": "typo"
+    },
+    "哥們兒": {
+      "tw": "哥們／朋友",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "玩意兒": {
+      "tw": "東西／玩意",
+      "confidence": "high",
+      "domain": "slang"
+    },
+    "大爺": {
+      "tw": "阿伯／老先生",
+      "confidence": "medium",
+      "domain": "slang"
+    },
+    "大媽": {
+      "tw": "阿姨／歐巴桑",
+      "confidence": "medium",
+      "domain": "slang"
+    },
+    "買單": {
+      "tw": "結帳",
+      "confidence": "medium",
+      "domain": "life",
+      "taiwan_ok": true,
+      "audit_note": "第八輪用語稽核：台灣日常也這樣用，不再列為大陸用語"
+    }
+  },
+  "mainland_accent_cues": [
+    "大陸",
+    "北京",
+    "上海",
+    "東北",
+    "北方",
+    "口音",
+    "腔調",
+    "兒化音",
+    "陸客",
+    "普通話",
+    "京片子",
+    "捲舌"
+  ],
+  "buzzwords": [
+    "痛點",
+    "賦能",
+    "閉環",
+    "抓手",
+    "底層邏輯",
+    "顆粒度",
+    "對齊",
+    "打通",
+    "沉澱",
+    "拉通",
+    "心智",
+    "生態位",
+    "組合拳",
+    "方法論",
+    "護城河",
+    "私域",
+    "公域",
+    "破圈",
+    "出圈",
+    "復盤",
+    "降維打擊",
+    "精細化運營",
+    "深度綁定",
+    "價值主張",
+    "正向循環",
+    "頂層設計"
+  ],
+  "compressed_text": {
+    "arrow_regex": "(?:->|=>|→|⇒|←)",
+    "slash_shorthand_regex": "(?<![:/\\w])(?:[\\u4e00-\\u9fff]{1,6}[/／]){2,}[\\u4e00-\\u9fff]{1,6}",
+    "telegraphic_chain_regex": "(?:^|[。！？\\s])(?:[\\u4e00-\\u9fff]{2,4}[，、]){4,}[\\u4e00-\\u9fff]{2,4}[。！？]?",
+    "kv_telegraphic_regex": "(?:[\\u4e00-\\u9fff]{2,4}[：:][^。！？\\n]{1,12}[。；;，,]\\s*){3,}",
+    "ui_panel_exempt_regex": "^\\s*[【\\[〈《]"
+  }
+}

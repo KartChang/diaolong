@@ -1,0 +1,14 @@
+# 漫畫成品圖影像檢查（--comic-vision）另外需要的套件。
+# 請先安裝 requirements.txt。
+#
+# rapidocr-onnxruntime 1.4.4 在 Python 3.13 上無法直接用 pip 安裝，
+# 因為它宣告只支援 Python 3.12 以下。Python 3.13 請改用：
+#   pip install --ignore-requires-python -r requirements-optional.txt
+# Python 3.11 或 3.12 可以直接安裝。
+pillow==13.0.0
+scipy==1.18.1
+rapidocr-onnxruntime==1.4.4
+opencv-python==5.1.0.95
+pyclipper==1.4.0
+shapely==2.2.0
+PyYAML==6.0.5

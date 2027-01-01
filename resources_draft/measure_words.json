@@ -1,0 +1,11481 @@
+{
+  "schema_version": "1.0",
+  "language": "zh-TW",
+  "description": "小說常見名詞與可接受量詞。預設只把 known_wrong 當高信心候選；未列量詞僅在 strict 模式提示複查。",
+  "provenance": "依所列來源的一般規則與編寫者知識整理；並非逐條查證。標記僅供複查，不自動改文。",
+  "sources": {
+    "教育部《國語辭典簡編本》：量詞": "https://dict.concised.moe.edu.tw/search.jsp?word=%E9%87%8F%E8%A9%9E&la=0&powerMode=0",
+    "教育百科／教育部：《匹》": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E5%8C%B9",
+    "學博教育：量詞表": "https://learnsmart.edu.hk/blog/%E9%87%8F%E8%A9%9E",
+    "中文量詞表大全": "https://amikoapp.com/zh-tw/chinese/grammar/measure-words",
+    "香港教育城：常用量詞表": "https://resources.hkedcity.net/resource_detail.php?rid=991692700"
+  },
+  "list_sources": {
+    "nouns": [
+      "教育部《國語辭典簡編本》：量詞",
+      "教育百科／教育部：《匹》",
+      "學博教育：量詞表",
+      "中文量詞表大全",
+      "香港教育城：常用量詞表"
+    ],
+    "known_wrong": [
+      "教育部《國語辭典簡編本》：量詞",
+      "教育百科／教育部：《匹》",
+      "學博教育：量詞表",
+      "中文量詞表大全",
+      "香港教育城：常用量詞表"
+    ]
+  },
+  "nouns": {
+    "桌子": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "書桌": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "餐桌": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "方桌": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "圓桌": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "長桌": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "書案": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "供桌": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "案几": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "床": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "木床": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "竹床": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "床鋪": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "紙": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "白紙": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "信紙": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "宣紙": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "照片": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "相片": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "凳子": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "板凳": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "卡片": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "名片": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "車票": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "船票": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "門票": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "地圖": {
+      "classifiers": [
+        "張",
+        "幅",
+        "份",
+        "本"
+      ],
+      "category": "物品"
+    },
+    "海報": {
+      "classifiers": [
+        "張",
+        "幅",
+        "份",
+        "本"
+      ],
+      "category": "物品"
+    },
+    "畫像": {
+      "classifiers": [
+        "張",
+        "幅"
+      ],
+      "category": "物品"
+    },
+    "符紙": {
+      "classifiers": [
+        "張",
+        "枚",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "符咒": {
+      "classifiers": [
+        "張",
+        "枚",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "靈符": {
+      "classifiers": [
+        "張",
+        "枚",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "羊皮紙": {
+      "classifiers": [
+        "張",
+        "塊",
+        "幅",
+        "匹"
+      ],
+      "category": "物品"
+    },
+    "帳單": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "收據": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "清單": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "字條": {
+      "classifiers": [
+        "張",
+        "個",
+        "條"
+      ],
+      "category": "物品"
+    },
+    "告示": {
+      "classifiers": [
+        "張",
+        "份",
+        "則"
+      ],
+      "category": "物品"
+    },
+    "通緝令": {
+      "classifiers": [
+        "張",
+        "份",
+        "則"
+      ],
+      "category": "物品"
+    },
+    "契約": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "借據": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "文憑": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "證書": {
+      "classifiers": [
+        "張",
+        "份"
+      ],
+      "category": "物品"
+    },
+    "沙發": {
+      "classifiers": [
+        "張",
+        "組"
+      ],
+      "category": "物品"
+    },
+    "草蓆": {
+      "classifiers": [
+        "張",
+        "個",
+        "條",
+        "床"
+      ],
+      "category": "物品"
+    },
+    "涼蓆": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "地毯": {
+      "classifiers": [
+        "張",
+        "塊",
+        "幅",
+        "匹"
+      ],
+      "category": "物品"
+    },
+    "桌布": {
+      "classifiers": [
+        "張",
+        "塊",
+        "幅",
+        "匹"
+      ],
+      "category": "物品"
+    },
+    "床單": {
+      "classifiers": [
+        "張",
+        "個",
+        "條",
+        "床"
+      ],
+      "category": "物品"
+    },
+    "毯子": {
+      "classifiers": [
+        "張",
+        "條",
+        "床"
+      ],
+      "category": "物品"
+    },
+    "毛毯": {
+      "classifiers": [
+        "張",
+        "條",
+        "床"
+      ],
+      "category": "物品"
+    },
+    "布": {
+      "classifiers": [
+        "張",
+        "塊",
+        "幅",
+        "匹"
+      ],
+      "category": "物品"
+    },
+    "琴": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "古琴": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "古箏": {
+      "classifiers": [
+        "張"
+      ],
+      "category": "物品"
+    },
+    "椅子": {
+      "classifiers": [
+        "把",
+        "張",
+        "個",
+        "組"
+      ],
+      "category": "物品"
+    },
+    "木椅": {
+      "classifiers": [
+        "把",
+        "張",
+        "個",
+        "組"
+      ],
+      "category": "物品"
+    },
+    "藤椅": {
+      "classifiers": [
+        "把",
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "搖椅": {
+      "classifiers": [
+        "把",
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "躺椅": {
+      "classifiers": [
+        "把",
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "太師椅": {
+      "classifiers": [
+        "把",
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "傘": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "雨傘": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "油紙傘": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "扇子": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "摺扇": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "蒲扇": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "鑰匙": {
+      "classifiers": [
+        "把",
+        "串"
+      ],
+      "category": "物品"
+    },
+    "鎖": {
+      "classifiers": [
+        "把",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "銅鎖": {
+      "classifiers": [
+        "把",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "梳子": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "木梳": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "牙刷": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "刷子": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "掃帚": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "鋤頭": {
+      "classifiers": [
+        "把",
+        "柄"
+      ],
+      "category": "物品"
+    },
+    "鐮刀": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "斧頭": {
+      "classifiers": [
+        "把",
+        "柄"
+      ],
+      "category": "物品"
+    },
+    "鋸子": {
+      "classifiers": [
+        "把",
+        "柄"
+      ],
+      "category": "物品"
+    },
+    "鐵鍬": {
+      "classifiers": [
+        "把",
+        "柄"
+      ],
+      "category": "物品"
+    },
+    "菜刀": {
+      "classifiers": [
+        "把",
+        "柄"
+      ],
+      "category": "物品"
+    },
+    "剪刀": {
+      "classifiers": [
+        "把",
+        "支"
+      ],
+      "category": "物品"
+    },
+    "湯匙": {
+      "classifiers": [
+        "把",
+        "支",
+        "根"
+      ],
+      "category": "物品"
+    },
+    "勺子": {
+      "classifiers": [
+        "把",
+        "支",
+        "根"
+      ],
+      "category": "物品"
+    },
+    "叉子": {
+      "classifiers": [
+        "把",
+        "支",
+        "根"
+      ],
+      "category": "物品"
+    },
+    "鍋鏟": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "手電筒": {
+      "classifiers": [
+        "把",
+        "支",
+        "根"
+      ],
+      "category": "物品"
+    },
+    "火把": {
+      "classifiers": [
+        "把",
+        "支",
+        "根"
+      ],
+      "category": "物品"
+    },
+    "二胡": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "小提琴": {
+      "classifiers": [
+        "把"
+      ],
+      "category": "物品"
+    },
+    "琵琶": {
+      "classifiers": [
+        "把",
+        "面"
+      ],
+      "category": "物品"
+    },
+    "書": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "書籍": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "小說": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "秘籍": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "祕籍": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "史書": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "經書": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "典籍": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "寶典": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "劍譜": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "辭典": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "字典": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "百科全書": {
+      "classifiers": [
+        "本",
+        "冊",
+        "部",
+        "卷"
+      ],
+      "category": "物品"
+    },
+    "日記": {
+      "classifiers": [
+        "本",
+        "冊",
+        "篇",
+        "部"
+      ],
+      "category": "物品"
+    },
+    "日記本": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "筆記": {
+      "classifiers": [
+        "本",
+        "冊",
+        "篇",
+        "部"
+      ],
+      "category": "物品"
+    },
+    "筆記本": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "帳簿": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "帳本": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "畫冊": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "相簿": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "課本": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "教科書": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "雜誌": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "手冊": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "名冊": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "族譜": {
+      "classifiers": [
+        "本",
+        "冊",
+        "篇",
+        "部"
+      ],
+      "category": "物品"
+    },
+    "護照": {
+      "classifiers": [
+        "本",
+        "冊"
+      ],
+      "category": "物品"
+    },
+    "信": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "書信": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "家書": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "情書": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "密信": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "遺書": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "電子郵件": {
+      "classifiers": [
+        "封"
+      ],
+      "category": "物品"
+    },
+    "電報": {
+      "classifiers": [
+        "封",
+        "通",
+        "則"
+      ],
+      "category": "物品"
+    },
+    "公文": {
+      "classifiers": [
+        "封",
+        "份",
+        "張",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "聖旨": {
+      "classifiers": [
+        "封",
+        "道",
+        "張"
+      ],
+      "category": "物品"
+    },
+    "戰書": {
+      "classifiers": [
+        "封",
+        "份",
+        "張",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "請柬": {
+      "classifiers": [
+        "封",
+        "份",
+        "張",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "邀請函": {
+      "classifiers": [
+        "封",
+        "份",
+        "張",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "辭呈": {
+      "classifiers": [
+        "封",
+        "份",
+        "張",
+        "道"
+      ],
+      "category": "物品"
+    },
+    "繩子": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "麻繩": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "絲帶": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "腰帶": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "皮帶": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "紅繩": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "鐵鏈": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "鎖鏈": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "鏈條": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "鐵絲": {
+      "classifiers": [
+        "條",
+        "根",
+        "段",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "毛巾": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "浴巾": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "項鍊": {
+      "classifiers": [
+        "條",
+        "串",
+        "掛",
+        "枚",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "項鏈": {
+      "classifiers": [
+        "條",
+        "串",
+        "掛",
+        "枚",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "手鍊": {
+      "classifiers": [
+        "條",
+        "串",
+        "掛",
+        "枚",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "繃帶": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "布條": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "木棍": {
+      "classifiers": [
+        "根",
+        "條",
+        "截",
+        "節",
+        "段"
+      ],
+      "category": "物品"
+    },
+    "木棒": {
+      "classifiers": [
+        "根",
+        "條",
+        "截",
+        "節",
+        "段"
+      ],
+      "category": "物品"
+    },
+    "藤條": {
+      "classifiers": [
+        "根",
+        "條",
+        "截",
+        "節",
+        "段"
+      ],
+      "category": "物品"
+    },
+    "竹竿": {
+      "classifiers": [
+        "根",
+        "條",
+        "截",
+        "節",
+        "段"
+      ],
+      "category": "物品"
+    },
+    "拐杖": {
+      "classifiers": [
+        "根",
+        "支"
+      ],
+      "category": "物品"
+    },
+    "釣竿": {
+      "classifiers": [
+        "根",
+        "支"
+      ],
+      "category": "物品"
+    },
+    "水管": {
+      "classifiers": [
+        "根",
+        "支"
+      ],
+      "category": "物品"
+    },
+    "竹管": {
+      "classifiers": [
+        "根",
+        "支"
+      ],
+      "category": "物品"
+    },
+    "針": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "物品"
+    },
+    "繡花針": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "物品"
+    },
+    "銀針": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "物品"
+    },
+    "釘子": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "物品"
+    },
+    "鐵釘": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "物品"
+    },
+    "羽毛": {
+      "classifiers": [
+        "根",
+        "片"
+      ],
+      "category": "物品"
+    },
+    "頭髮": {
+      "classifiers": [
+        "根",
+        "縷",
+        "綹",
+        "撮"
+      ],
+      "category": "物品"
+    },
+    "蠟燭": {
+      "classifiers": [
+        "根",
+        "支",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "火柴": {
+      "classifiers": [
+        "根",
+        "支"
+      ],
+      "category": "物品"
+    },
+    "香菸": {
+      "classifiers": [
+        "根",
+        "支",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "筆": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "毛筆": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "鉛筆": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "鋼筆": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "粉筆": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "笛子": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "竹笛": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "簫": {
+      "classifiers": [
+        "支",
+        "根",
+        "枝"
+      ],
+      "category": "物品"
+    },
+    "旗杆": {
+      "classifiers": [
+        "支",
+        "根",
+        "桿",
+        "杆"
+      ],
+      "category": "物品"
+    },
+    "旗桿": {
+      "classifiers": [
+        "支",
+        "根",
+        "桿",
+        "杆"
+      ],
+      "category": "物品"
+    },
+    "香": {
+      "classifiers": [
+        "炷",
+        "根",
+        "支",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "線香": {
+      "classifiers": [
+        "炷",
+        "根",
+        "支",
+        "截"
+      ],
+      "category": "物品"
+    },
+    "鏡子": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "銅鏡": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "穿衣鏡": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "旗": {
+      "classifiers": [
+        "面"
+      ],
+      "category": "物品"
+    },
+    "旗子": {
+      "classifiers": [
+        "面"
+      ],
+      "category": "物品"
+    },
+    "旗幟": {
+      "classifiers": [
+        "面"
+      ],
+      "category": "物品"
+    },
+    "軍旗": {
+      "classifiers": [
+        "面"
+      ],
+      "category": "物品"
+    },
+    "戰旗": {
+      "classifiers": [
+        "面"
+      ],
+      "category": "物品"
+    },
+    "鼓": {
+      "classifiers": [
+        "面",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "戰鼓": {
+      "classifiers": [
+        "面",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "銅鑼": {
+      "classifiers": [
+        "面",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "時鐘": {
+      "classifiers": [
+        "面",
+        "個",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "掛鐘": {
+      "classifiers": [
+        "面",
+        "個",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "面具": {
+      "classifiers": [
+        "面",
+        "個",
+        "副",
+        "張"
+      ],
+      "category": "物品"
+    },
+    "碗": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "瓷碗": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "陶碗": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "木碗": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "杯子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "茶杯": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "水杯": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "酒杯": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "盤子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "碟子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "盒子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "木盒": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "禮盒": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "首飾盒": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "茶壺": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "酒壺": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "水壺": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "瓶子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "瓷瓶": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "玻璃瓶": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "罐子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "陶罐": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "木桶": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "水桶": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "籃子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "竹籃": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "籠子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "鳥籠": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "沙漏": {
+      "classifiers": [
+        "個",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "羅盤": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "指南針": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "球": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "物品"
+    },
+    "皮球": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "物品"
+    },
+    "氣球": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "玩偶": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "木偶": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "算盤": {
+      "classifiers": [
+        "個",
+        "把"
+      ],
+      "category": "物品"
+    },
+    "印鑑": {
+      "classifiers": [
+        "個",
+        "方",
+        "枚",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "圖章": {
+      "classifiers": [
+        "個",
+        "方",
+        "枚",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "玉璽": {
+      "classifiers": [
+        "個",
+        "方",
+        "枚",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "硯台": {
+      "classifiers": [
+        "個",
+        "方",
+        "枚",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "珍珠": {
+      "classifiers": [
+        "個",
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "寶石": {
+      "classifiers": [
+        "個",
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "鑽石": {
+      "classifiers": [
+        "個",
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "夜明珠": {
+      "classifiers": [
+        "個",
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "鍋": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "鐵鍋": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "炒鍋": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "砂鍋": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "湯鍋": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "箱子": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "木箱": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "寶箱": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "水缸": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "酒罈": {
+      "classifiers": [
+        "口",
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "大鐘": {
+      "classifiers": [
+        "口",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "銅鐘": {
+      "classifiers": [
+        "口",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "棺材": {
+      "classifiers": [
+        "口",
+        "副",
+        "具"
+      ],
+      "category": "物品"
+    },
+    "棺木": {
+      "classifiers": [
+        "口",
+        "副",
+        "具"
+      ],
+      "category": "物品"
+    },
+    "衣服": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "衣裳": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "上衣": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "外套": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "大衣": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "披風": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "斗篷": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "襯衫": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "毛衣": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "背心": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "長袍": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "道袍": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "僧袍": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "法袍": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "雨衣": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "禮服": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "睡衣": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "制服": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "盔甲": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "皮甲": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "鎧甲": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "圍裙": {
+      "classifiers": [
+        "件"
+      ],
+      "category": "物品"
+    },
+    "護甲": {
+      "classifiers": [
+        "件",
+        "副",
+        "套",
+        "身"
+      ],
+      "category": "物品"
+    },
+    "褲子": {
+      "classifiers": [
+        "條",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "長褲": {
+      "classifiers": [
+        "條",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "短褲": {
+      "classifiers": [
+        "條",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "裙子": {
+      "classifiers": [
+        "條",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "長裙": {
+      "classifiers": [
+        "條",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "短裙": {
+      "classifiers": [
+        "條",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "圍巾": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "絲巾": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "領帶": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "物品"
+    },
+    "手帕": {
+      "classifiers": [
+        "條",
+        "塊",
+        "張"
+      ],
+      "category": "物品"
+    },
+    "帽子": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "草帽": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "禮帽": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "斗笠": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "頭盔": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "帳篷": {
+      "classifiers": [
+        "頂",
+        "個",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "營帳": {
+      "classifiers": [
+        "頂",
+        "個",
+        "座"
+      ],
+      "category": "物品"
+    },
+    "蚊帳": {
+      "classifiers": [
+        "頂",
+        "張"
+      ],
+      "category": "物品"
+    },
+    "轎子": {
+      "classifiers": [
+        "頂",
+        "座",
+        "架"
+      ],
+      "category": "物品"
+    },
+    "王冠": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "皇冠": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "鳳冠": {
+      "classifiers": [
+        "頂",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "鞋": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "鞋子": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "布鞋": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "皮鞋": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "草鞋": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "繡鞋": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "靴子": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "襪子": {
+      "classifiers": [
+        "雙",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "手套": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "副"
+      ],
+      "category": "物品"
+    },
+    "筷子": {
+      "classifiers": [
+        "雙",
+        "根",
+        "支",
+        "把"
+      ],
+      "category": "物品"
+    },
+    "金幣": {
+      "classifiers": [
+        "枚",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "銀幣": {
+      "classifiers": [
+        "枚",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "銅幣": {
+      "classifiers": [
+        "枚",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "銅錢": {
+      "classifiers": [
+        "枚",
+        "個",
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "獎牌": {
+      "classifiers": [
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "徽章": {
+      "classifiers": [
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "令牌": {
+      "classifiers": [
+        "枚",
+        "塊",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "腰牌": {
+      "classifiers": [
+        "枚",
+        "塊",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "玉佩": {
+      "classifiers": [
+        "枚",
+        "塊",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "戒指": {
+      "classifiers": [
+        "枚",
+        "個",
+        "只"
+      ],
+      "category": "物品"
+    },
+    "棋子": {
+      "classifiers": [
+        "枚",
+        "顆",
+        "粒"
+      ],
+      "category": "物品"
+    },
+    "鈕扣": {
+      "classifiers": [
+        "枚",
+        "顆",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "石頭": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "石塊": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "岩石": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "磚頭": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "青磚": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "玉石": {
+      "classifiers": [
+        "塊",
+        "顆",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "靈石": {
+      "classifiers": [
+        "塊",
+        "顆",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "礦石": {
+      "classifiers": [
+        "塊",
+        "顆",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "晶石": {
+      "classifiers": [
+        "塊",
+        "顆",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "水晶": {
+      "classifiers": [
+        "塊",
+        "顆",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "冰塊": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "抹布": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "肥皂": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "玻璃": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "木板": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "物品"
+    },
+    "手錶": {
+      "classifiers": [
+        "塊",
+        "個",
+        "枚",
+        "只"
+      ],
+      "category": "物品"
+    },
+    "懷錶": {
+      "classifiers": [
+        "塊",
+        "個",
+        "枚",
+        "只"
+      ],
+      "category": "物品"
+    },
+    "招牌": {
+      "classifiers": [
+        "塊",
+        "面",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "匾額": {
+      "classifiers": [
+        "塊",
+        "面",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "墓碑": {
+      "classifiers": [
+        "塊",
+        "座",
+        "面"
+      ],
+      "category": "物品"
+    },
+    "石碑": {
+      "classifiers": [
+        "塊",
+        "座",
+        "面"
+      ],
+      "category": "物品"
+    },
+    "銀錠": {
+      "classifiers": [
+        "塊",
+        "錠",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "丹藥": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "靈丹": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "仙丹": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "藥丸": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "種子": {
+      "classifiers": [
+        "顆",
+        "粒"
+      ],
+      "category": "物品"
+    },
+    "鈕釦": {
+      "classifiers": [
+        "顆",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "眼鏡": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "物品"
+    },
+    "墨鏡": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "物品"
+    },
+    "對聯": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "物品"
+    },
+    "春聯": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "物品"
+    },
+    "撲克牌": {
+      "classifiers": [
+        "副",
+        "張"
+      ],
+      "category": "物品"
+    },
+    "擔架": {
+      "classifiers": [
+        "副",
+        "張",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "手鐲": {
+      "classifiers": [
+        "副",
+        "個",
+        "隻",
+        "對",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "耳環": {
+      "classifiers": [
+        "副",
+        "對",
+        "隻",
+        "個",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "佛珠": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "物品"
+    },
+    "念珠": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "物品"
+    },
+    "鞭炮": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "物品"
+    },
+    "葡萄串": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "物品"
+    },
+    "畫": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "圖畫": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "山水畫": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "油畫": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "畫卷": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "卷軸": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "字畫": {
+      "classifiers": [
+        "幅",
+        "張",
+        "卷",
+        "軸"
+      ],
+      "category": "物品"
+    },
+    "電腦": {
+      "classifiers": [
+        "台",
+        "部",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "手機": {
+      "classifiers": [
+        "台",
+        "部",
+        "臺",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "電話": {
+      "classifiers": [
+        "台",
+        "部",
+        "臺",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "電視": {
+      "classifiers": [
+        "台",
+        "部",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "收音機": {
+      "classifiers": [
+        "台",
+        "臺",
+        "個",
+        "部"
+      ],
+      "category": "物品"
+    },
+    "印表機": {
+      "classifiers": [
+        "台",
+        "部",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "相機": {
+      "classifiers": [
+        "台",
+        "部",
+        "臺",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "冰箱": {
+      "classifiers": [
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "洗衣機": {
+      "classifiers": [
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "冷氣": {
+      "classifiers": [
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "電扇": {
+      "classifiers": [
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "發電機": {
+      "classifiers": [
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "機器": {
+      "classifiers": [
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "機甲": {
+      "classifiers": [
+        "台",
+        "臺",
+        "架",
+        "尊",
+        "具"
+      ],
+      "category": "物品"
+    },
+    "鋼琴": {
+      "classifiers": [
+        "架",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "望遠鏡": {
+      "classifiers": [
+        "架",
+        "台",
+        "臺",
+        "個",
+        "副"
+      ],
+      "category": "物品"
+    },
+    "顯微鏡": {
+      "classifiers": [
+        "架",
+        "台",
+        "臺",
+        "個",
+        "副"
+      ],
+      "category": "物品"
+    },
+    "織布機": {
+      "classifiers": [
+        "架"
+      ],
+      "category": "物品"
+    },
+    "飛機": {
+      "classifiers": [
+        "架"
+      ],
+      "category": "物品"
+    },
+    "直升機": {
+      "classifiers": [
+        "架"
+      ],
+      "category": "物品"
+    },
+    "無人機": {
+      "classifiers": [
+        "架"
+      ],
+      "category": "物品"
+    },
+    "雲梯": {
+      "classifiers": [
+        "架"
+      ],
+      "category": "物品"
+    },
+    "車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "汽車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "轎車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "計程車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "公車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "巴士": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "卡車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "機車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "摩托車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "腳踏車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "自行車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "救護車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "消防車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "台",
+        "臺"
+      ],
+      "category": "物品"
+    },
+    "馬車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "駕"
+      ],
+      "category": "物品"
+    },
+    "牛車": {
+      "classifiers": [
+        "輛",
+        "部",
+        "駕"
+      ],
+      "category": "物品"
+    },
+    "戰車": {
+      "classifiers": [
+        "輛",
+        "部"
+      ],
+      "category": "物品"
+    },
+    "坦克": {
+      "classifiers": [
+        "輛",
+        "部"
+      ],
+      "category": "物品"
+    },
+    "輪椅": {
+      "classifiers": [
+        "輛"
+      ],
+      "category": "物品"
+    },
+    "板車": {
+      "classifiers": [
+        "輛"
+      ],
+      "category": "物品"
+    },
+    "船": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "小船": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "漁船": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "木船": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "帆船": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "輪船": {
+      "classifiers": [
+        "艘"
+      ],
+      "category": "物品"
+    },
+    "渡船": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "竹筏": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻",
+        "架",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "獨木舟": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻",
+        "架",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "遊艇": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "潛水艇": {
+      "classifiers": [
+        "艘"
+      ],
+      "category": "物品"
+    },
+    "飛船": {
+      "classifiers": [
+        "艘"
+      ],
+      "category": "物品"
+    },
+    "戰艦": {
+      "classifiers": [
+        "艘"
+      ],
+      "category": "物品"
+    },
+    "畫舫": {
+      "classifiers": [
+        "艘",
+        "條",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "布袋": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "背包": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "書包": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "錢包": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "錢袋": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "皮囊": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "行囊": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "包袱": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "儲物袋": {
+      "classifiers": [
+        "個",
+        "枚"
+      ],
+      "category": "物品"
+    },
+    "麻袋": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "物品"
+    },
+    "被子": {
+      "classifiers": [
+        "條",
+        "床",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "棉被": {
+      "classifiers": [
+        "條",
+        "床",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "羽絨被": {
+      "classifiers": [
+        "條",
+        "床",
+        "件"
+      ],
+      "category": "物品"
+    },
+    "枕頭": {
+      "classifiers": [
+        "個",
+        "對"
+      ],
+      "category": "物品"
+    },
+    "靠枕": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "抱枕": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "物品"
+    },
+    "報紙": {
+      "classifiers": [
+        "份",
+        "張"
+      ],
+      "category": "物品"
+    },
+    "文件": {
+      "classifiers": [
+        "份",
+        "張",
+        "篇",
+        "封"
+      ],
+      "category": "物品"
+    },
+    "檔案": {
+      "classifiers": [
+        "份",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "禮物": {
+      "classifiers": [
+        "份",
+        "件",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "賀禮": {
+      "classifiers": [
+        "份",
+        "件",
+        "個"
+      ],
+      "category": "物品"
+    },
+    "遺囑": {
+      "classifiers": [
+        "份",
+        "張",
+        "篇",
+        "封"
+      ],
+      "category": "物品"
+    },
+    "名單": {
+      "classifiers": [
+        "份",
+        "張",
+        "篇",
+        "封"
+      ],
+      "category": "物品"
+    },
+    "報告": {
+      "classifiers": [
+        "份",
+        "張",
+        "篇",
+        "封"
+      ],
+      "category": "物品"
+    },
+    "通知書": {
+      "classifiers": [
+        "份",
+        "張",
+        "篇",
+        "封"
+      ],
+      "category": "物品"
+    },
+    "漁網": {
+      "classifiers": [
+        "張",
+        "副",
+        "面"
+      ],
+      "category": "物品"
+    },
+    "蛛網": {
+      "classifiers": [
+        "張",
+        "副",
+        "面"
+      ],
+      "category": "物品"
+    },
+    "蘋果": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "橘子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "柳橙": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "桃子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "梨子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "李子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "柿子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "番茄": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "檸檬": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "芒果": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "椰子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "馬鈴薯": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "洋蔥": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "芋頭": {
+      "classifiers": [
+        "個",
+        "顆",
+        "條",
+        "根",
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "地瓜": {
+      "classifiers": [
+        "個",
+        "顆",
+        "條",
+        "根",
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "南瓜": {
+      "classifiers": [
+        "個",
+        "顆",
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "西瓜": {
+      "classifiers": [
+        "個",
+        "顆",
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "甜瓜": {
+      "classifiers": [
+        "個",
+        "顆",
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "包子": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "肉包": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "饅頭": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "食物"
+    },
+    "飯糰": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "粽子": {
+      "classifiers": [
+        "個",
+        "顆",
+        "粒"
+      ],
+      "category": "食物"
+    },
+    "月餅": {
+      "classifiers": [
+        "個",
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "麵包": {
+      "classifiers": [
+        "個",
+        "塊",
+        "片",
+        "條"
+      ],
+      "category": "食物"
+    },
+    "漢堡": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "食物"
+    },
+    "雞蛋": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "鴨蛋": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "茶葉蛋": {
+      "classifiers": [
+        "個",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "栗子": {
+      "classifiers": [
+        "個",
+        "顆",
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "黃瓜": {
+      "classifiers": [
+        "條",
+        "根",
+        "個",
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "茄子": {
+      "classifiers": [
+        "條",
+        "根",
+        "個",
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "油條": {
+      "classifiers": [
+        "條",
+        "根"
+      ],
+      "category": "食物"
+    },
+    "香腸": {
+      "classifiers": [
+        "條",
+        "根"
+      ],
+      "category": "食物"
+    },
+    "臘腸": {
+      "classifiers": [
+        "條",
+        "根"
+      ],
+      "category": "食物"
+    },
+    "甘蔗": {
+      "classifiers": [
+        "條",
+        "根"
+      ],
+      "category": "食物"
+    },
+    "香蕉": {
+      "classifiers": [
+        "條",
+        "根",
+        "串",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "玉米": {
+      "classifiers": [
+        "條",
+        "根",
+        "支"
+      ],
+      "category": "食物"
+    },
+    "烤魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "食物"
+    },
+    "鹹魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "食物"
+    },
+    "大蔥": {
+      "classifiers": [
+        "條",
+        "根"
+      ],
+      "category": "食物"
+    },
+    "蘿蔔": {
+      "classifiers": [
+        "條",
+        "根",
+        "個",
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "胡蘿蔔": {
+      "classifiers": [
+        "條",
+        "根",
+        "個"
+      ],
+      "category": "食物"
+    },
+    "餅乾": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "蛋糕": {
+      "classifiers": [
+        "塊",
+        "個",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "起司": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "糕點": {
+      "classifiers": [
+        "塊",
+        "個"
+      ],
+      "category": "食物"
+    },
+    "年糕": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "豆腐": {
+      "classifiers": [
+        "塊",
+        "盒"
+      ],
+      "category": "食物"
+    },
+    "豆干": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "巧克力": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "牛肉": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "豬肉": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "排骨": {
+      "classifiers": [
+        "塊",
+        "根"
+      ],
+      "category": "食物"
+    },
+    "牛排": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "餅": {
+      "classifiers": [
+        "塊",
+        "張",
+        "個"
+      ],
+      "category": "食物"
+    },
+    "燒餅": {
+      "classifiers": [
+        "塊",
+        "個"
+      ],
+      "category": "食物"
+    },
+    "肉": {
+      "classifiers": [
+        "塊",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "生薑": {
+      "classifiers": [
+        "塊"
+      ],
+      "category": "食物"
+    },
+    "葡萄": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "荔枝": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "龍眼": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "櫻桃": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "草莓": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "紅棗": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "花生": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "湯圓": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "肉丸": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "魚丸": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "糖果": {
+      "classifiers": [
+        "顆",
+        "粒",
+        "個",
+        "串"
+      ],
+      "category": "食物"
+    },
+    "蒜頭": {
+      "classifiers": [
+        "顆",
+        "頭",
+        "個"
+      ],
+      "category": "食物"
+    },
+    "香菇": {
+      "classifiers": [
+        "顆",
+        "朵",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "蘑菇": {
+      "classifiers": [
+        "顆",
+        "朵",
+        "片"
+      ],
+      "category": "食物"
+    },
+    "白菜": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "青菜": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "菠菜": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "香菜": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "芹菜": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "韭菜": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把"
+      ],
+      "category": "食物"
+    },
+    "靈芝": {
+      "classifiers": [
+        "棵",
+        "株",
+        "把",
+        "朵"
+      ],
+      "category": "食物"
+    },
+    "飯": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "白飯": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "炒飯": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "稀飯": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "粥": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "肉粥": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "湯": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份",
+        "杯"
+      ],
+      "category": "食物"
+    },
+    "雞湯": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份",
+        "杯"
+      ],
+      "category": "食物"
+    },
+    "麵": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "牛肉麵": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "拉麵": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "米粉": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "冬粉": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "烏龍麵": {
+      "classifiers": [
+        "碗",
+        "鍋",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "水": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "口",
+        "滴",
+        "缸",
+        "桶"
+      ],
+      "category": "食物"
+    },
+    "清水": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "口",
+        "滴",
+        "缸",
+        "桶"
+      ],
+      "category": "食物"
+    },
+    "熱水": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "口",
+        "滴",
+        "缸",
+        "桶"
+      ],
+      "category": "食物"
+    },
+    "茶": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "熱茶": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "紅茶": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "綠茶": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "咖啡": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "牛奶": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "豆漿": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "果汁": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "酒": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "罈"
+      ],
+      "category": "食物"
+    },
+    "白酒": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "罈"
+      ],
+      "category": "食物"
+    },
+    "黃酒": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "罈"
+      ],
+      "category": "食物"
+    },
+    "米酒": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "罈"
+      ],
+      "category": "食物"
+    },
+    "啤酒": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "紅酒": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "汽水": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶"
+      ],
+      "category": "食物"
+    },
+    "湯藥": {
+      "classifiers": [
+        "杯",
+        "碗",
+        "壺",
+        "瓶",
+        "帖",
+        "劑",
+        "副",
+        "服"
+      ],
+      "category": "食物"
+    },
+    "早餐": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "午餐": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "晚餐": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "晚飯": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "夜宵": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "宵夜": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "大餐": {
+      "classifiers": [
+        "頓",
+        "份",
+        "桌"
+      ],
+      "category": "食物"
+    },
+    "烤肉串": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "食物"
+    },
+    "糖葫蘆": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "食物"
+    },
+    "羊肉串": {
+      "classifiers": [
+        "串"
+      ],
+      "category": "食物"
+    },
+    "菜": {
+      "classifiers": [
+        "道",
+        "盤",
+        "碗",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "菜餚": {
+      "classifiers": [
+        "道",
+        "盤",
+        "碗",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "料理": {
+      "classifiers": [
+        "道",
+        "盤",
+        "碗",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "佳餚": {
+      "classifiers": [
+        "道",
+        "盤",
+        "碗",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "小菜": {
+      "classifiers": [
+        "道",
+        "盤",
+        "碗",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "甜點": {
+      "classifiers": [
+        "道",
+        "盤",
+        "碗",
+        "份"
+      ],
+      "category": "食物"
+    },
+    "米": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋"
+      ],
+      "category": "食物"
+    },
+    "白米": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋"
+      ],
+      "category": "食物"
+    },
+    "鹽": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋"
+      ],
+      "category": "食物"
+    },
+    "砂糖": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋"
+      ],
+      "category": "食物"
+    },
+    "芝麻": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋"
+      ],
+      "category": "食物"
+    },
+    "黃豆": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "綠豆": {
+      "classifiers": [
+        "粒",
+        "撮",
+        "把",
+        "袋",
+        "顆"
+      ],
+      "category": "食物"
+    },
+    "餃子": {
+      "classifiers": [
+        "個",
+        "顆",
+        "隻",
+        "籠",
+        "盤"
+      ],
+      "category": "食物"
+    },
+    "水餃": {
+      "classifiers": [
+        "個",
+        "顆",
+        "隻",
+        "籠",
+        "盤"
+      ],
+      "category": "食物"
+    },
+    "鍋貼": {
+      "classifiers": [
+        "個",
+        "顆",
+        "隻",
+        "籠",
+        "盤"
+      ],
+      "category": "食物"
+    },
+    "燒賣": {
+      "classifiers": [
+        "個",
+        "顆",
+        "隻",
+        "籠",
+        "盤"
+      ],
+      "category": "食物"
+    },
+    "小籠包": {
+      "classifiers": [
+        "個",
+        "顆",
+        "隻",
+        "籠",
+        "盤"
+      ],
+      "category": "食物"
+    },
+    "餛飩": {
+      "classifiers": [
+        "個",
+        "顆",
+        "隻",
+        "籠",
+        "盤"
+      ],
+      "category": "食物"
+    },
+    "房子": {
+      "classifiers": [
+        "間",
+        "座",
+        "棟",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "房屋": {
+      "classifiers": [
+        "間",
+        "座",
+        "棟",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "屋子": {
+      "classifiers": [
+        "間",
+        "座",
+        "棟",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "木屋": {
+      "classifiers": [
+        "間",
+        "座",
+        "棟",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "草屋": {
+      "classifiers": [
+        "間",
+        "座",
+        "棟",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "茅屋": {
+      "classifiers": [
+        "間",
+        "座",
+        "棟",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "房間": {
+      "classifiers": [
+        "間",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "臥室": {
+      "classifiers": [
+        "間",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "客房": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "客廳": {
+      "classifiers": [
+        "間",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "廚房": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "廁所": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "浴室": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "書房": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "教室": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "辦公室": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "小店": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "店鋪": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "飯館": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "餐館": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "餐廳": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "客棧": {
+      "classifiers": [
+        "間",
+        "家",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "酒樓": {
+      "classifiers": [
+        "間",
+        "家",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "茶館": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "旅館": {
+      "classifiers": [
+        "間",
+        "家",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "書店": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "藥房": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "當鋪": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "雜貨店": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "酒吧": {
+      "classifiers": [
+        "間",
+        "家"
+      ],
+      "category": "建築"
+    },
+    "柴房": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "密室": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "牢房": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "丹房": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "包廂": {
+      "classifiers": [
+        "間"
+      ],
+      "category": "建築"
+    },
+    "大樓": {
+      "classifiers": [
+        "棟",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "大廈": {
+      "classifiers": [
+        "棟",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "樓房": {
+      "classifiers": [
+        "棟",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "高樓": {
+      "classifiers": [
+        "棟",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "公寓": {
+      "classifiers": [
+        "棟",
+        "間",
+        "座",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "宿舍": {
+      "classifiers": [
+        "棟",
+        "間",
+        "座",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "別墅": {
+      "classifiers": [
+        "棟",
+        "間",
+        "座",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "洋房": {
+      "classifiers": [
+        "棟",
+        "間",
+        "座",
+        "幢"
+      ],
+      "category": "建築"
+    },
+    "校舍": {
+      "classifiers": [
+        "棟"
+      ],
+      "category": "建築"
+    },
+    "廠房": {
+      "classifiers": [
+        "棟"
+      ],
+      "category": "建築"
+    },
+    "醫院": {
+      "classifiers": [
+        "棟",
+        "座",
+        "家",
+        "所"
+      ],
+      "category": "建築"
+    },
+    "工廠": {
+      "classifiers": [
+        "棟",
+        "座",
+        "家",
+        "所"
+      ],
+      "category": "建築"
+    },
+    "城": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "城市": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "城池": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "城鎮": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "村莊": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "部落": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "莊園": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "城堡": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "宮殿": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "皇宮": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "大殿": {
+      "classifiers": [
+        "座",
+        "間"
+      ],
+      "category": "建築"
+    },
+    "府邸": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "廟": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "寺廟": {
+      "classifiers": [
+        "座",
+        "間"
+      ],
+      "category": "建築"
+    },
+    "寺院": {
+      "classifiers": [
+        "座",
+        "間"
+      ],
+      "category": "建築"
+    },
+    "道觀": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "祠堂": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "教堂": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "橋": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "石橋": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "木橋": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "吊橋": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "高塔": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "鐘樓": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "燈塔": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "寶塔": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "涼亭": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "山門": {
+      "classifiers": [
+        "座",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "牌坊": {
+      "classifiers": [
+        "座",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "堡壘": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "關隘": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "島": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "島嶼": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "火山": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "山": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "高山": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "山峰": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "山脈": {
+      "classifiers": [
+        "座",
+        "條"
+      ],
+      "category": "建築"
+    },
+    "祭壇": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "擂台": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "戲台": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "墳墓": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "雕像": {
+      "classifiers": [
+        "座",
+        "尊",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "石像": {
+      "classifiers": [
+        "座",
+        "尊",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "佛像": {
+      "classifiers": [
+        "座",
+        "尊",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "丹爐": {
+      "classifiers": [
+        "座",
+        "個",
+        "口"
+      ],
+      "category": "建築"
+    },
+    "香爐": {
+      "classifiers": [
+        "座",
+        "個",
+        "口"
+      ],
+      "category": "建築"
+    },
+    "噴泉": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "公園": {
+      "classifiers": [
+        "座"
+      ],
+      "category": "建築"
+    },
+    "花園": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "庭院": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "院子": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "墓": {
+      "classifiers": [
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "大門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "木門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "鐵門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "石門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "房門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "城門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "後門": {
+      "classifiers": [
+        "扇",
+        "道",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "窗戶": {
+      "classifiers": [
+        "扇",
+        "個",
+        "張"
+      ],
+      "category": "建築"
+    },
+    "窗子": {
+      "classifiers": [
+        "扇",
+        "個",
+        "張"
+      ],
+      "category": "建築"
+    },
+    "窗": {
+      "classifiers": [
+        "扇",
+        "個",
+        "張"
+      ],
+      "category": "建築"
+    },
+    "屏風": {
+      "classifiers": [
+        "扇",
+        "面",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "牆": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "牆壁": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "磚牆": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "石牆": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "城牆": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "圍牆": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "院牆": {
+      "classifiers": [
+        "堵",
+        "面",
+        "道",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "井": {
+      "classifiers": [
+        "口",
+        "眼"
+      ],
+      "category": "建築"
+    },
+    "水井": {
+      "classifiers": [
+        "口",
+        "眼"
+      ],
+      "category": "建築"
+    },
+    "古井": {
+      "classifiers": [
+        "口",
+        "眼"
+      ],
+      "category": "建築"
+    },
+    "枯井": {
+      "classifiers": [
+        "口",
+        "眼"
+      ],
+      "category": "建築"
+    },
+    "溫泉": {
+      "classifiers": [
+        "口",
+        "座",
+        "處",
+        "眼",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "洞穴": {
+      "classifiers": [
+        "個",
+        "座",
+        "處"
+      ],
+      "category": "建築"
+    },
+    "山洞": {
+      "classifiers": [
+        "個",
+        "座",
+        "處"
+      ],
+      "category": "建築"
+    },
+    "洞窟": {
+      "classifiers": [
+        "個",
+        "座",
+        "處"
+      ],
+      "category": "建築"
+    },
+    "洞府": {
+      "classifiers": [
+        "個",
+        "座",
+        "處"
+      ],
+      "category": "建築"
+    },
+    "地牢": {
+      "classifiers": [
+        "個",
+        "座",
+        "處"
+      ],
+      "category": "建築"
+    },
+    "地下城": {
+      "classifiers": [
+        "個",
+        "座",
+        "處"
+      ],
+      "category": "建築"
+    },
+    "路": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "道路": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "大路": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "小路": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "山路": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "石板路": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "街道": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "大街": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "小巷": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "巷子": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "河": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "河流": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "溪": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "小溪": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "隧道": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "地道": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "密道": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "走廊": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "長廊": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "通道": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "小徑": {
+      "classifiers": [
+        "條",
+        "段",
+        "道"
+      ],
+      "category": "建築"
+    },
+    "山徑": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "鐵路": {
+      "classifiers": [
+        "條",
+        "段"
+      ],
+      "category": "建築"
+    },
+    "階梯": {
+      "classifiers": [
+        "級",
+        "階",
+        "層",
+        "段",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "樓梯": {
+      "classifiers": [
+        "級",
+        "階",
+        "層",
+        "段",
+        "座",
+        "個"
+      ],
+      "category": "建築"
+    },
+    "石階": {
+      "classifiers": [
+        "級",
+        "階",
+        "層",
+        "段",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "台階": {
+      "classifiers": [
+        "級",
+        "階",
+        "層",
+        "段",
+        "座"
+      ],
+      "category": "建築"
+    },
+    "湖": {
+      "classifiers": [
+        "片",
+        "個",
+        "座",
+        "口"
+      ],
+      "category": "建築"
+    },
+    "湖泊": {
+      "classifiers": [
+        "片",
+        "個",
+        "座",
+        "口"
+      ],
+      "category": "建築"
+    },
+    "池塘": {
+      "classifiers": [
+        "片",
+        "個",
+        "座",
+        "口"
+      ],
+      "category": "建築"
+    },
+    "森林": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "樹林": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "竹林": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "草地": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "草原": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "沙漠": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "沼澤": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "平原": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "建築"
+    },
+    "稻田": {
+      "classifiers": [
+        "片",
+        "塊",
+        "座",
+        "畝"
+      ],
+      "category": "建築"
+    },
+    "菜田": {
+      "classifiers": [
+        "片",
+        "塊",
+        "座",
+        "畝"
+      ],
+      "category": "建築"
+    },
+    "藥田": {
+      "classifiers": [
+        "片",
+        "塊",
+        "座",
+        "畝"
+      ],
+      "category": "建築"
+    },
+    "果園": {
+      "classifiers": [
+        "片",
+        "塊",
+        "座",
+        "畝"
+      ],
+      "category": "建築"
+    },
+    "燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "油燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "煤油燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "馬燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "檯燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "吊燈": {
+      "classifiers": [
+        "盞",
+        "個",
+        "根",
+        "支"
+      ],
+      "category": "光源"
+    },
+    "路燈": {
+      "classifiers": [
+        "盞",
+        "個",
+        "根",
+        "支"
+      ],
+      "category": "光源"
+    },
+    "宮燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "燈籠": {
+      "classifiers": [
+        "盞",
+        "個",
+        "串",
+        "隻"
+      ],
+      "category": "光源"
+    },
+    "提燈": {
+      "classifiers": [
+        "盞",
+        "個",
+        "串",
+        "隻"
+      ],
+      "category": "光源"
+    },
+    "燭台": {
+      "classifiers": [
+        "盞",
+        "個",
+        "座"
+      ],
+      "category": "光源"
+    },
+    "探照燈": {
+      "classifiers": [
+        "盞",
+        "個",
+        "根",
+        "支"
+      ],
+      "category": "光源"
+    },
+    "訊號燈": {
+      "classifiers": [
+        "盞",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "日光燈": {
+      "classifiers": [
+        "盞",
+        "根",
+        "支"
+      ],
+      "category": "光源"
+    },
+    "光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "光線": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "光束": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "光芒": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "陽光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "月光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "星光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "燭光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "燈光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "火光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "金光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "白光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "紅光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "聖光": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "閃電": {
+      "classifiers": [
+        "道",
+        "條"
+      ],
+      "category": "光源"
+    },
+    "雷電": {
+      "classifiers": [
+        "道",
+        "條"
+      ],
+      "category": "光源"
+    },
+    "光柱": {
+      "classifiers": [
+        "道",
+        "束",
+        "縷",
+        "條",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "彩虹": {
+      "classifiers": [
+        "道",
+        "條"
+      ],
+      "category": "光源"
+    },
+    "火": {
+      "classifiers": [
+        "團",
+        "把",
+        "朵",
+        "簇",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "火焰": {
+      "classifiers": [
+        "團",
+        "把",
+        "朵",
+        "簇",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "烈火": {
+      "classifiers": [
+        "團",
+        "把",
+        "朵",
+        "簇",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "火苗": {
+      "classifiers": [
+        "團",
+        "把",
+        "朵",
+        "簇",
+        "片"
+      ],
+      "category": "光源"
+    },
+    "火堆": {
+      "classifiers": [
+        "團",
+        "堆"
+      ],
+      "category": "光源"
+    },
+    "篝火": {
+      "classifiers": [
+        "團",
+        "堆"
+      ],
+      "category": "光源"
+    },
+    "營火": {
+      "classifiers": [
+        "團",
+        "堆"
+      ],
+      "category": "光源"
+    },
+    "鬼火": {
+      "classifiers": [
+        "團",
+        "點",
+        "朵",
+        "簇"
+      ],
+      "category": "光源"
+    },
+    "雲": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "雲朵": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "白雲": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "烏雲": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "黑雲": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "彩雲": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "浮雲": {
+      "classifiers": [
+        "朵",
+        "片",
+        "團",
+        "層"
+      ],
+      "category": "光源"
+    },
+    "煙": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "煙霧": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "黑煙": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "白煙": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "青煙": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "霧": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "濃霧": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "薄霧": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "蒸汽": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "熱氣": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "寒氣": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "黑氣": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "靈氣": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "妖氣": {
+      "classifiers": [
+        "縷",
+        "團",
+        "陣",
+        "片",
+        "股",
+        "道"
+      ],
+      "category": "光源"
+    },
+    "月亮": {
+      "classifiers": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "category": "光源"
+    },
+    "明月": {
+      "classifiers": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "category": "光源"
+    },
+    "滿月": {
+      "classifiers": [
+        "輪",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "新月": {
+      "classifiers": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "category": "光源"
+    },
+    "殘月": {
+      "classifiers": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "category": "光源"
+    },
+    "太陽": {
+      "classifiers": [
+        "輪",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "夕陽": {
+      "classifiers": [
+        "輪",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "旭日": {
+      "classifiers": [
+        "輪",
+        "個"
+      ],
+      "category": "光源"
+    },
+    "星星": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "光源"
+    },
+    "星辰": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "光源"
+    },
+    "流星": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "光源"
+    },
+    "隕石": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "光源"
+    },
+    "燈泡": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "光源"
+    },
+    "火星": {
+      "classifiers": [
+        "顆",
+        "點",
+        "簇",
+        "串"
+      ],
+      "category": "光源"
+    },
+    "火花": {
+      "classifiers": [
+        "顆",
+        "點",
+        "簇",
+        "串"
+      ],
+      "category": "光源"
+    },
+    "劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "長劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "短劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "寶劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "佩劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "木劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "鐵劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "飛劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口",
+        "支",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "靈劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口",
+        "支",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "古劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "重劍": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "匕首": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口",
+        "支",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "短刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "長刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "大刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "寶刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "砍刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "柴刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "彎刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "武士刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "唐刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "刺刀": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "戰斧": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "大斧": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "鐵鎚": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "戰鎚": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "錘子": {
+      "classifiers": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "category": "武器"
+    },
+    "槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "手槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "步槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "獵槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "短槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "機槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "衝鋒槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "狙擊槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "火槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "散彈槍": {
+      "classifiers": [
+        "把",
+        "支",
+        "枝",
+        "桿",
+        "杆"
+      ],
+      "category": "武器"
+    },
+    "長槍": {
+      "classifiers": [
+        "桿",
+        "支",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "長矛": {
+      "classifiers": [
+        "桿",
+        "支",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "矛": {
+      "classifiers": [
+        "桿",
+        "支",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "鐵矛": {
+      "classifiers": [
+        "桿",
+        "支",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "長戟": {
+      "classifiers": [
+        "桿",
+        "支",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "長棍": {
+      "classifiers": [
+        "桿",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "鐵棍": {
+      "classifiers": [
+        "桿",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "狼牙棒": {
+      "classifiers": [
+        "桿",
+        "根",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "魚叉": {
+      "classifiers": [
+        "桿",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "長鞭": {
+      "classifiers": [
+        "桿",
+        "條",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "皮鞭": {
+      "classifiers": [
+        "桿",
+        "條",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "馬鞭": {
+      "classifiers": [
+        "桿",
+        "條",
+        "把"
+      ],
+      "category": "武器"
+    },
+    "弓": {
+      "classifiers": [
+        "張",
+        "把",
+        "副"
+      ],
+      "category": "武器"
+    },
+    "長弓": {
+      "classifiers": [
+        "張",
+        "把",
+        "副"
+      ],
+      "category": "武器"
+    },
+    "短弓": {
+      "classifiers": [
+        "張",
+        "把",
+        "副"
+      ],
+      "category": "武器"
+    },
+    "獵弓": {
+      "classifiers": [
+        "張",
+        "把",
+        "副"
+      ],
+      "category": "武器"
+    },
+    "強弓": {
+      "classifiers": [
+        "張",
+        "把",
+        "副"
+      ],
+      "category": "武器"
+    },
+    "弓弩": {
+      "classifiers": [
+        "張",
+        "把",
+        "架"
+      ],
+      "category": "武器"
+    },
+    "弩": {
+      "classifiers": [
+        "張",
+        "把",
+        "架"
+      ],
+      "category": "武器"
+    },
+    "弩弓": {
+      "classifiers": [
+        "張",
+        "把",
+        "架"
+      ],
+      "category": "武器"
+    },
+    "箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "長箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "短箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "弩箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "弓箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "冷箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "毒箭": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "飛鏢": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "標槍": {
+      "classifiers": [
+        "支",
+        "枝",
+        "根",
+        "枚"
+      ],
+      "category": "武器"
+    },
+    "盾": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "盾牌": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "圓盾": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "鐵盾": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "木盾": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "巨盾": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "護盾": {
+      "classifiers": [
+        "面",
+        "個",
+        "塊"
+      ],
+      "category": "武器"
+    },
+    "子彈": {
+      "classifiers": [
+        "顆",
+        "發",
+        "枚",
+        "粒"
+      ],
+      "category": "武器"
+    },
+    "砲彈": {
+      "classifiers": [
+        "顆",
+        "發",
+        "枚",
+        "粒"
+      ],
+      "category": "武器"
+    },
+    "炮彈": {
+      "classifiers": [
+        "顆",
+        "發",
+        "枚",
+        "粒"
+      ],
+      "category": "武器"
+    },
+    "手榴彈": {
+      "classifiers": [
+        "顆",
+        "枚",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "手雷": {
+      "classifiers": [
+        "顆",
+        "枚",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "炸彈": {
+      "classifiers": [
+        "顆",
+        "枚",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "大砲": {
+      "classifiers": [
+        "門",
+        "尊",
+        "座"
+      ],
+      "category": "武器"
+    },
+    "大炮": {
+      "classifiers": [
+        "門",
+        "尊",
+        "座"
+      ],
+      "category": "武器"
+    },
+    "火砲": {
+      "classifiers": [
+        "門",
+        "尊",
+        "座"
+      ],
+      "category": "武器"
+    },
+    "迫擊砲": {
+      "classifiers": [
+        "門",
+        "尊",
+        "座"
+      ],
+      "category": "武器"
+    },
+    "投石機": {
+      "classifiers": [
+        "門",
+        "架",
+        "座",
+        "台",
+        "臺"
+      ],
+      "category": "武器"
+    },
+    "弩車": {
+      "classifiers": [
+        "門",
+        "架",
+        "座",
+        "台",
+        "臺"
+      ],
+      "category": "武器"
+    },
+    "破城車": {
+      "classifiers": [
+        "門",
+        "架",
+        "座",
+        "台",
+        "臺"
+      ],
+      "category": "武器"
+    },
+    "法寶": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "法器": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "靈器": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "神器": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "武器": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "兵器": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "兇器": {
+      "classifiers": [
+        "件",
+        "個"
+      ],
+      "category": "武器"
+    },
+    "馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "白馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "黑馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "駿馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "戰馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "烈馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "野馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "小馬": {
+      "classifiers": [
+        "匹",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "母馬": {
+      "classifiers": [
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "騾子": {
+      "classifiers": [
+        "匹",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "驢子": {
+      "classifiers": [
+        "匹",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "獨角獸": {
+      "classifiers": [
+        "匹",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "天馬": {
+      "classifiers": [
+        "匹",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "黃牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "水牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "乳牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "公牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "野牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "羊": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "山羊": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "綿羊": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "小羊": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "豬": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "小豬": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "野豬": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "大象": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "老虎": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "獅子": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "熊": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "黑熊": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "熊貓": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鹿": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "梅花鹿": {
+      "classifiers": [
+        "頭",
+        "隻",
+        "匹"
+      ],
+      "category": "動物"
+    },
+    "怪獸": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "怪物": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "妖獸": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "魔獸": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "巨獸": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "靈獸": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "恐龍": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "犀牛": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "河馬": {
+      "classifiers": [
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "駱駝": {
+      "classifiers": [
+        "峰"
+      ],
+      "category": "動物"
+    },
+    "狼": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "灰狼": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "貓": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "小貓": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "黑貓": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "野貓": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "狗": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "小狗": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "獵狗": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "狼狗": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "野狗": {
+      "classifiers": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "兔子": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "野兔": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "老鼠": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "松鼠": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "狐狸": {
+      "classifiers": [
+        "隻",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "九尾狐": {
+      "classifiers": [
+        "隻",
+        "頭"
+      ],
+      "category": "動物"
+    },
+    "刺蝟": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "水獺": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蝙蝠": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "猴子": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "猿猴": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "猩猩": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "倉鼠": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鳥": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "小鳥": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "麻雀": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "燕子": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "烏鴉": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "喜鵲": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鴿子": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "老鷹": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鷹": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "貓頭鷹": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鸚鵡": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "孔雀": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "天鵝": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "白鶴": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "大雁": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "海鷗": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鴨子": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鵝": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "雞": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "母雞": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "公雞": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鳳凰": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "螞蟻": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蜜蜂": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蝴蝶": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蜻蜓": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蚊子": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蒼蠅": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蜘蛛": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "甲蟲": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蟑螂": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蟋蟀": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "螢火蟲": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "螳螂": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蝸牛": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "青蛙": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蟾蜍": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "壁虎": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蜥蜴": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "烏龜": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鱷魚": {
+      "classifiers": [
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "螃蟹": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "龍蝦": {
+      "classifiers": [
+        "隻",
+        "條"
+      ],
+      "category": "動物"
+    },
+    "海豹": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "企鵝": {
+      "classifiers": [
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "小魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "大魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "金魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鯉魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "錦鯉": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鯊魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鰻魚": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "泥鰍": {
+      "classifiers": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "鯨魚": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "海豚": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蛇": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "毒蛇": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "青蛇": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "巨蛇": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蟒蛇": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "眼鏡蛇": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蛟龍": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "龍": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "巨龍": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "青龍": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "黑龍": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "火龍": {
+      "classifiers": [
+        "條",
+        "頭",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蚯蚓": {
+      "classifiers": [
+        "條",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "毛毛蟲": {
+      "classifiers": [
+        "條",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "蜈蚣": {
+      "classifiers": [
+        "條",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "毛蟲": {
+      "classifiers": [
+        "條",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "水蛭": {
+      "classifiers": [
+        "條",
+        "隻"
+      ],
+      "category": "動物"
+    },
+    "手": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "手掌": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "腳": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "眼睛": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "耳朵": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "手臂": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "胳膊": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "翅膀": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "爪子": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "手心": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "腳掌": {
+      "classifiers": [
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "腿": {
+      "classifiers": [
+        "條",
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "大腿": {
+      "classifiers": [
+        "條",
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "小腿": {
+      "classifiers": [
+        "條",
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "長腿": {
+      "classifiers": [
+        "條",
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "眉毛": {
+      "classifiers": [
+        "條",
+        "對",
+        "雙",
+        "道"
+      ],
+      "category": "身體"
+    },
+    "尾巴": {
+      "classifiers": [
+        "條",
+        "根"
+      ],
+      "category": "身體"
+    },
+    "血管": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "身體"
+    },
+    "青筋": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "身體"
+    },
+    "經脈": {
+      "classifiers": [
+        "條"
+      ],
+      "category": "身體"
+    },
+    "脊椎": {
+      "classifiers": [
+        "條",
+        "根",
+        "節"
+      ],
+      "category": "身體"
+    },
+    "舌頭": {
+      "classifiers": [
+        "條",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "手指": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "腳趾": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "大拇指": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "食指": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "中指": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "小指": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "白髮": {
+      "classifiers": [
+        "根",
+        "縷",
+        "撮",
+        "綹"
+      ],
+      "category": "身體"
+    },
+    "鬍子": {
+      "classifiers": [
+        "根",
+        "縷",
+        "撮",
+        "綹"
+      ],
+      "category": "身體"
+    },
+    "肋骨": {
+      "classifiers": [
+        "根",
+        "塊",
+        "截"
+      ],
+      "category": "身體"
+    },
+    "睫毛": {
+      "classifiers": [
+        "根",
+        "雙",
+        "排"
+      ],
+      "category": "身體"
+    },
+    "骨頭": {
+      "classifiers": [
+        "根",
+        "塊",
+        "截"
+      ],
+      "category": "身體"
+    },
+    "手指骨": {
+      "classifiers": [
+        "根"
+      ],
+      "category": "身體"
+    },
+    "頭": {
+      "classifiers": [
+        "顆",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "腦袋": {
+      "classifiers": [
+        "顆",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "頭顱": {
+      "classifiers": [
+        "顆",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "心臟": {
+      "classifiers": [
+        "顆",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "心": {
+      "classifiers": [
+        "顆",
+        "個",
+        "片"
+      ],
+      "category": "身體"
+    },
+    "痣": {
+      "classifiers": [
+        "顆",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "牙齒": {
+      "classifiers": [
+        "顆",
+        "副",
+        "口"
+      ],
+      "category": "身體"
+    },
+    "虎牙": {
+      "classifiers": [
+        "顆",
+        "副",
+        "口"
+      ],
+      "category": "身體"
+    },
+    "淚珠": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "身體"
+    },
+    "汗珠": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "身體"
+    },
+    "喉結": {
+      "classifiers": [
+        "顆"
+      ],
+      "category": "身體"
+    },
+    "臉": {
+      "classifiers": [
+        "張",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "臉龐": {
+      "classifiers": [
+        "張",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "面孔": {
+      "classifiers": [
+        "張",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "嘴": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "嘴巴": {
+      "classifiers": [
+        "張",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "身體": {
+      "classifiers": [
+        "副",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "身軀": {
+      "classifiers": [
+        "副",
+        "個"
+      ],
+      "category": "身體"
+    },
+    "骨架": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "身體"
+    },
+    "骨骼": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "身體"
+    },
+    "嗓子": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "身體"
+    },
+    "嗓音": {
+      "classifiers": [
+        "副"
+      ],
+      "category": "身體"
+    },
+    "嘴唇": {
+      "classifiers": [
+        "副",
+        "個",
+        "對",
+        "雙",
+        "片"
+      ],
+      "category": "身體"
+    },
+    "鼻子": {
+      "classifiers": [
+        "個",
+        "隻"
+      ],
+      "category": "身體"
+    },
+    "肚臍": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "身體"
+    },
+    "額頭": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "身體"
+    },
+    "下巴": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "身體"
+    },
+    "肩膀": {
+      "classifiers": [
+        "個",
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "肚子": {
+      "classifiers": [
+        "個",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "胃": {
+      "classifiers": [
+        "個"
+      ],
+      "category": "身體"
+    },
+    "拳頭": {
+      "classifiers": [
+        "個",
+        "雙",
+        "隻",
+        "對"
+      ],
+      "category": "身體"
+    },
+    "胸膛": {
+      "classifiers": [
+        "個",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "疤痕": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "傷疤": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "傷痕": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "傷口": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "刀傷": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "劍傷": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "皺紋": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "胎記": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "瘀青": {
+      "classifiers": [
+        "道",
+        "條",
+        "個",
+        "塊",
+        "處"
+      ],
+      "category": "身體"
+    },
+    "眼淚": {
+      "classifiers": [
+        "滴",
+        "行",
+        "串",
+        "顆"
+      ],
+      "category": "身體"
+    },
+    "淚水": {
+      "classifiers": [
+        "滴",
+        "行",
+        "串",
+        "顆"
+      ],
+      "category": "身體"
+    },
+    "汗水": {
+      "classifiers": [
+        "滴",
+        "身",
+        "頭"
+      ],
+      "category": "身體"
+    },
+    "冷汗": {
+      "classifiers": [
+        "滴",
+        "身",
+        "頭"
+      ],
+      "category": "身體"
+    },
+    "鮮血": {
+      "classifiers": [
+        "滴",
+        "灘",
+        "攤",
+        "口",
+        "縷",
+        "點"
+      ],
+      "category": "身體"
+    },
+    "血": {
+      "classifiers": [
+        "滴",
+        "灘",
+        "攤",
+        "口",
+        "縷",
+        "點"
+      ],
+      "category": "身體"
+    },
+    "口水": {
+      "classifiers": [
+        "滴"
+      ],
+      "category": "身體"
+    },
+    "角": {
+      "classifiers": [
+        "隻",
+        "對",
+        "支",
+        "根",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "牛角": {
+      "classifiers": [
+        "隻",
+        "對",
+        "支",
+        "根",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "鹿角": {
+      "classifiers": [
+        "隻",
+        "對",
+        "支",
+        "根",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "龍角": {
+      "classifiers": [
+        "隻",
+        "對",
+        "支",
+        "根",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "獠牙": {
+      "classifiers": [
+        "隻",
+        "顆",
+        "對",
+        "副"
+      ],
+      "category": "身體"
+    },
+    "鱗片": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "身體"
+    },
+    "龍鱗": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "身體"
+    },
+    "魚鱗": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "身體"
+    },
+    "指甲": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "身體"
+    },
+    "人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "男人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "女人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "男子": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "女子": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "少年": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "少女": {
+      "classifiers": [
+        "位",
+        "個",
+        "名",
+        "口"
+      ],
+      "category": "人物"
+    },
+    "青年": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "老人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "老者": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "孩子": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "小孩": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "士兵": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "將軍": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "弟子": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "徒弟": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "師父": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "老師": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "學生": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "醫生": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "郎中": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "修士": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "修仙者": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "掌門": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "長老": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "皇帝": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "公主": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "王子": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "國王": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "刺客": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "護衛": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "騎士": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "獵人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "商人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "漁夫": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "書生": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "和尚": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "道士": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "丫鬟": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "僕人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "陌生人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "客人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "敵人": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "玩家": {
+      "classifiers": [
+        "位",
+        "個",
+        "名"
+      ],
+      "category": "人物"
+    },
+    "樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "大樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "古樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "松樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "柳樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "桃樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "櫻花樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "楓樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "榕樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "槐樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "竹子": {
+      "classifiers": [
+        "棵",
+        "株",
+        "根"
+      ],
+      "category": "自然"
+    },
+    "果樹": {
+      "classifiers": [
+        "棵",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "花": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "花朵": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "玫瑰": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "蓮花": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "荷花": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "梅花": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "桃花": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "菊花": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "牡丹": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "百合": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "向日葵": {
+      "classifiers": [
+        "朵",
+        "支",
+        "束",
+        "枝",
+        "株"
+      ],
+      "category": "自然"
+    },
+    "樹葉": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "自然"
+    },
+    "葉子": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "自然"
+    },
+    "落葉": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "自然"
+    },
+    "花瓣": {
+      "classifiers": [
+        "片",
+        "枚"
+      ],
+      "category": "自然"
+    },
+    "雪花": {
+      "classifiers": [
+        "片"
+      ],
+      "category": "自然"
+    },
+    "風": {
+      "classifiers": [
+        "陣",
+        "股",
+        "道",
+        "縷"
+      ],
+      "category": "自然"
+    },
+    "微風": {
+      "classifiers": [
+        "陣",
+        "股",
+        "道",
+        "縷"
+      ],
+      "category": "自然"
+    },
+    "狂風": {
+      "classifiers": [
+        "陣",
+        "股",
+        "道",
+        "縷"
+      ],
+      "category": "自然"
+    },
+    "寒風": {
+      "classifiers": [
+        "陣",
+        "股",
+        "道",
+        "縷"
+      ],
+      "category": "自然"
+    },
+    "龍捲風": {
+      "classifiers": [
+        "陣",
+        "個",
+        "道"
+      ],
+      "category": "自然"
+    },
+    "雨": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "大雨": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "暴雨": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "細雨": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "雷雨": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "雪": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "大雪": {
+      "classifiers": [
+        "陣",
+        "場"
+      ],
+      "category": "自然"
+    },
+    "瀑布": {
+      "classifiers": [
+        "道",
+        "條",
+        "座"
+      ],
+      "category": "自然"
+    },
+    "裂縫": {
+      "classifiers": [
+        "道",
+        "條",
+        "個"
+      ],
+      "category": "自然"
+    },
+    "裂痕": {
+      "classifiers": [
+        "道",
+        "條",
+        "個"
+      ],
+      "category": "自然"
+    },
+    "縫隙": {
+      "classifiers": [
+        "道",
+        "條",
+        "個"
+      ],
+      "category": "自然"
+    },
+    "光環": {
+      "classifiers": [
+        "道",
+        "個",
+        "圈"
+      ],
+      "category": "自然"
+    },
+    "煙圈": {
+      "classifiers": [
+        "道",
+        "個",
+        "圈"
+      ],
+      "category": "自然"
+    },
+    "雨滴": {
+      "classifiers": [
+        "滴"
+      ],
+      "category": "自然"
+    },
+    "雨珠": {
+      "classifiers": [
+        "滴"
+      ],
+      "category": "自然"
+    },
+    "露珠": {
+      "classifiers": [
+        "滴"
+      ],
+      "category": "自然"
+    },
+    "水滴": {
+      "classifiers": [
+        "滴"
+      ],
+      "category": "自然"
+    },
+    "比賽": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "戰鬥": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "戰爭": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "婚禮": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "夢": {
+      "classifiers": [
+        "場",
+        "個"
+      ],
+      "category": "抽象"
+    },
+    "惡夢": {
+      "classifiers": [
+        "場",
+        "個"
+      ],
+      "category": "抽象"
+    },
+    "災難": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "大火": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "官司": {
+      "classifiers": [
+        "場",
+        "宗"
+      ],
+      "category": "抽象"
+    },
+    "會議": {
+      "classifiers": [
+        "場",
+        "次",
+        "個"
+      ],
+      "category": "抽象"
+    },
+    "表演": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "演出": {
+      "classifiers": [
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "事": {
+      "classifiers": [
+        "件",
+        "樁"
+      ],
+      "category": "抽象"
+    },
+    "事情": {
+      "classifiers": [
+        "件",
+        "樁"
+      ],
+      "category": "抽象"
+    },
+    "大事": {
+      "classifiers": [
+        "件",
+        "樁"
+      ],
+      "category": "抽象"
+    },
+    "小事": {
+      "classifiers": [
+        "件",
+        "樁"
+      ],
+      "category": "抽象"
+    },
+    "案子": {
+      "classifiers": [
+        "件",
+        "宗",
+        "樁",
+        "起"
+      ],
+      "category": "抽象"
+    },
+    "案件": {
+      "classifiers": [
+        "件",
+        "宗",
+        "樁",
+        "起"
+      ],
+      "category": "抽象"
+    },
+    "任務": {
+      "classifiers": [
+        "件",
+        "個",
+        "項"
+      ],
+      "category": "抽象"
+    },
+    "意外": {
+      "classifiers": [
+        "件",
+        "場",
+        "次"
+      ],
+      "category": "抽象"
+    },
+    "笑聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "叫聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "哭聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "腳步聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "咳嗽": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "掌聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "歡呼": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "嘆息": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "鈴聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串"
+      ],
+      "category": "抽象"
+    },
+    "雷聲": {
+      "classifiers": [
+        "陣",
+        "聲",
+        "串",
+        "道"
+      ],
+      "category": "抽象"
+    },
+    "曲子": {
+      "classifiers": [
+        "支",
+        "首",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "歌曲": {
+      "classifiers": [
+        "支",
+        "首",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "歌": {
+      "classifiers": [
+        "支",
+        "首",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "舞": {
+      "classifiers": [
+        "支",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "舞蹈": {
+      "classifiers": [
+        "支",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "軍隊": {
+      "classifiers": [
+        "支",
+        "隊"
+      ],
+      "category": "抽象"
+    },
+    "隊伍": {
+      "classifiers": [
+        "支",
+        "隊"
+      ],
+      "category": "抽象"
+    },
+    "部隊": {
+      "classifiers": [
+        "支",
+        "隊"
+      ],
+      "category": "抽象"
+    },
+    "詩": {
+      "classifiers": [
+        "首",
+        "段",
+        "篇"
+      ],
+      "category": "抽象"
+    },
+    "詩歌": {
+      "classifiers": [
+        "首",
+        "段",
+        "篇"
+      ],
+      "category": "抽象"
+    },
+    "樂曲": {
+      "classifiers": [
+        "首",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "命令": {
+      "classifiers": [
+        "道",
+        "個",
+        "條",
+        "項",
+        "則"
+      ],
+      "category": "抽象"
+    },
+    "題目": {
+      "classifiers": [
+        "道",
+        "個",
+        "則"
+      ],
+      "category": "抽象"
+    },
+    "問題": {
+      "classifiers": [
+        "道",
+        "個",
+        "則"
+      ],
+      "category": "抽象"
+    },
+    "指令": {
+      "classifiers": [
+        "道",
+        "個",
+        "條",
+        "項",
+        "則"
+      ],
+      "category": "抽象"
+    },
+    "禁令": {
+      "classifiers": [
+        "道",
+        "個",
+        "條",
+        "項",
+        "則"
+      ],
+      "category": "抽象"
+    },
+    "謎題": {
+      "classifiers": [
+        "道",
+        "個",
+        "則"
+      ],
+      "category": "抽象"
+    },
+    "法術": {
+      "classifiers": [
+        "道",
+        "個",
+        "種",
+        "段"
+      ],
+      "category": "抽象"
+    },
+    "咒語": {
+      "classifiers": [
+        "道",
+        "個",
+        "種",
+        "段"
+      ],
+      "category": "抽象"
+    }
+  },
+  "known_wrong": [
+    {
+      "noun": "馬",
+      "classifier": "把",
+      "example": "一把馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "紙",
+      "classifier": "把",
+      "example": "一把紙",
+      "suggestions": [
+        "張"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "把",
+      "example": "一把信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "把",
+      "example": "一把書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "把",
+      "example": "一把蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "把",
+      "example": "一把山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "月亮",
+      "classifier": "把",
+      "example": "一把月亮",
+      "suggestions": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "條",
+      "example": "一條蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "燈",
+      "classifier": "條",
+      "example": "一條燈",
+      "suggestions": [
+        "盞",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "油燈",
+      "classifier": "條",
+      "example": "一條油燈",
+      "suggestions": [
+        "盞",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "箭",
+      "classifier": "條",
+      "example": "一條箭",
+      "suggestions": [
+        "支",
+        "枝",
+        "根"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "條",
+      "example": "一條書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "椅子",
+      "classifier": "條",
+      "example": "一條椅子",
+      "suggestions": [
+        "把",
+        "張",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "茶杯",
+      "classifier": "條",
+      "example": "一條茶杯",
+      "suggestions": [
+        "個",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "張",
+      "example": "一張馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "水",
+      "classifier": "張",
+      "example": "一張水",
+      "suggestions": [
+        "杯",
+        "碗",
+        "壺"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "酒",
+      "classifier": "張",
+      "example": "一張酒",
+      "suggestions": [
+        "杯",
+        "碗",
+        "壺"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "張",
+      "example": "一張魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "貓",
+      "classifier": "張",
+      "example": "一張貓",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "狗",
+      "classifier": "張",
+      "example": "一張狗",
+      "suggestions": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "張",
+      "example": "一張蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "張",
+      "example": "一張劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "張",
+      "example": "一張山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "匹",
+      "example": "一匹書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "匹",
+      "example": "一匹信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "燈",
+      "classifier": "匹",
+      "example": "一匹燈",
+      "suggestions": [
+        "盞",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "匹",
+      "example": "一匹魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "杯子",
+      "classifier": "匹",
+      "example": "一匹杯子",
+      "suggestions": [
+        "個",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "紙",
+      "classifier": "匹",
+      "example": "一匹紙",
+      "suggestions": [
+        "張"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "匹",
+      "example": "一匹蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "本",
+      "example": "一本劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "本",
+      "example": "一本馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "刀",
+      "classifier": "本",
+      "example": "一本刀",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "貓",
+      "classifier": "本",
+      "example": "一本貓",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "杯子",
+      "classifier": "本",
+      "example": "一本杯子",
+      "suggestions": [
+        "個",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "鞋子",
+      "classifier": "本",
+      "example": "一本鞋子",
+      "suggestions": [
+        "雙",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "本",
+      "example": "一本蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "盞",
+      "example": "一盞馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "盞",
+      "example": "一盞劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "盞",
+      "example": "一盞書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "盞",
+      "example": "一盞蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "紙",
+      "classifier": "盞",
+      "example": "一盞紙",
+      "suggestions": [
+        "張"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "盞",
+      "example": "一盞魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "艘",
+      "example": "一艘馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "艘",
+      "example": "一艘書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "椅子",
+      "classifier": "艘",
+      "example": "一艘椅子",
+      "suggestions": [
+        "把",
+        "張",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "艘",
+      "example": "一艘劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "燈",
+      "classifier": "艘",
+      "example": "一艘燈",
+      "suggestions": [
+        "盞",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "貓",
+      "classifier": "艘",
+      "example": "一艘貓",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "輛",
+      "example": "一輛魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "鳥",
+      "classifier": "輛",
+      "example": "一輛鳥",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "輛",
+      "example": "一輛書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "輛",
+      "example": "一輛信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "輛",
+      "example": "一輛劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "燈",
+      "classifier": "輛",
+      "example": "一輛燈",
+      "suggestions": [
+        "盞",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "輛",
+      "example": "一輛山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "頂",
+      "example": "一頂魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "水",
+      "classifier": "頂",
+      "example": "一頂水",
+      "suggestions": [
+        "杯",
+        "碗",
+        "壺"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "頂",
+      "example": "一頂信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "頂",
+      "example": "一頂書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "頂",
+      "example": "一頂馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "鳥",
+      "classifier": "頂",
+      "example": "一頂鳥",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "朵",
+      "example": "一朵馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "朵",
+      "example": "一朵劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "朵",
+      "example": "一朵書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "椅子",
+      "classifier": "朵",
+      "example": "一朵椅子",
+      "suggestions": [
+        "把",
+        "張",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "汽車",
+      "classifier": "朵",
+      "example": "一朵汽車",
+      "suggestions": [
+        "輛",
+        "部",
+        "台"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "頭",
+      "example": "一頭書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "頭",
+      "example": "一頭信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "紙",
+      "classifier": "頭",
+      "example": "一頭紙",
+      "suggestions": [
+        "張"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "燈",
+      "classifier": "頭",
+      "example": "一頭燈",
+      "suggestions": [
+        "盞",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "杯子",
+      "classifier": "頭",
+      "example": "一頭杯子",
+      "suggestions": [
+        "個",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "頭",
+      "example": "一頭劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "河",
+      "classifier": "顆",
+      "example": "一顆河",
+      "suggestions": [
+        "條",
+        "段",
+        "道"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "顆",
+      "example": "一顆山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "城牆",
+      "classifier": "顆",
+      "example": "一顆城牆",
+      "suggestions": [
+        "堵",
+        "面",
+        "道"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "河流",
+      "classifier": "顆",
+      "example": "一顆河流",
+      "suggestions": [
+        "條",
+        "段",
+        "道"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "道路",
+      "classifier": "顆",
+      "example": "一顆道路",
+      "suggestions": [
+        "條",
+        "段",
+        "道"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "片",
+      "example": "一片馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "狗",
+      "classifier": "片",
+      "example": "一片狗",
+      "suggestions": [
+        "隻",
+        "條",
+        "頭"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "貓",
+      "classifier": "片",
+      "example": "一片貓",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "老虎",
+      "classifier": "片",
+      "example": "一片老虎",
+      "suggestions": [
+        "頭",
+        "隻",
+        "條"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "件",
+      "example": "一件馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "件",
+      "example": "一件魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "鳥",
+      "classifier": "件",
+      "example": "一件鳥",
+      "suggestions": [
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "件",
+      "example": "一件山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "月亮",
+      "classifier": "件",
+      "example": "一件月亮",
+      "suggestions": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "件",
+      "example": "一件蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "座",
+      "example": "一座信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "座",
+      "example": "一座蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "茶杯",
+      "classifier": "座",
+      "example": "一座茶杯",
+      "suggestions": [
+        "個",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "箭",
+      "classifier": "座",
+      "example": "一座箭",
+      "suggestions": [
+        "支",
+        "枝",
+        "根"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "頭髮",
+      "classifier": "座",
+      "example": "一座頭髮",
+      "suggestions": [
+        "根",
+        "縷",
+        "綹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "座",
+      "example": "一座魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "扇",
+      "example": "一扇馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "魚",
+      "classifier": "扇",
+      "example": "一扇魚",
+      "suggestions": [
+        "條",
+        "尾",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "扇",
+      "example": "一扇蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "杯子",
+      "classifier": "扇",
+      "example": "一扇杯子",
+      "suggestions": [
+        "個",
+        "隻"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "扇",
+      "example": "一扇信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "雙",
+      "example": "一雙山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "月亮",
+      "classifier": "雙",
+      "example": "一雙月亮",
+      "suggestions": [
+        "輪",
+        "個",
+        "彎"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "太陽",
+      "classifier": "雙",
+      "example": "一雙太陽",
+      "suggestions": [
+        "輪",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "城",
+      "classifier": "雙",
+      "example": "一雙城",
+      "suggestions": [
+        "座",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "根",
+      "example": "一根信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "根",
+      "example": "一根書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "紙",
+      "classifier": "根",
+      "example": "一根紙",
+      "suggestions": [
+        "張"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "蘋果",
+      "classifier": "根",
+      "example": "一根蘋果",
+      "suggestions": [
+        "個",
+        "顆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "燈籠",
+      "classifier": "根",
+      "example": "一根燈籠",
+      "suggestions": [
+        "盞",
+        "個",
+        "串"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "根",
+      "example": "一根馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "枚",
+      "example": "一枚馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "河",
+      "classifier": "枚",
+      "example": "一枚河",
+      "suggestions": [
+        "條",
+        "段",
+        "道"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "枚",
+      "example": "一枚山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "汽車",
+      "classifier": "枚",
+      "example": "一枚汽車",
+      "suggestions": [
+        "輛",
+        "部",
+        "台"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "書",
+      "classifier": "隻",
+      "example": "一隻書",
+      "suggestions": [
+        "本",
+        "冊",
+        "部"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "信",
+      "classifier": "隻",
+      "example": "一隻信",
+      "suggestions": [
+        "封"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "隻",
+      "example": "一隻劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "桌子",
+      "classifier": "隻",
+      "example": "一隻桌子",
+      "suggestions": [
+        "張",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "城市",
+      "classifier": "隻",
+      "example": "一隻城市",
+      "suggestions": [
+        "座",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "粒",
+      "example": "一粒馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "粒",
+      "example": "一粒山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "河",
+      "classifier": "粒",
+      "example": "一粒河",
+      "suggestions": [
+        "條",
+        "段",
+        "道"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "汽車",
+      "classifier": "粒",
+      "example": "一粒汽車",
+      "suggestions": [
+        "輛",
+        "部",
+        "台"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "城堡",
+      "classifier": "粒",
+      "example": "一粒城堡",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "馬",
+      "classifier": "瓶",
+      "example": "一瓶馬",
+      "suggestions": [
+        "匹"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "劍",
+      "classifier": "瓶",
+      "example": "一瓶劍",
+      "suggestions": [
+        "把",
+        "柄",
+        "口"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "椅子",
+      "classifier": "瓶",
+      "example": "一瓶椅子",
+      "suggestions": [
+        "把",
+        "張",
+        "個"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "山",
+      "classifier": "瓶",
+      "example": "一瓶山",
+      "suggestions": [
+        "座"
+      ],
+      "confidence": "high"
+    },
+    {
+      "noun": "桌子",
+      "classifier": "瓶",
+      "example": "一瓶桌子",
+      "suggestions": [
+        "張",
+        "個"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "generic_classifiers": [
+    "串",
+    "些",
+    "列",
+    "副組",
+    "包",
+    "堆",
+    "套",
+    "式",
+    "成",
+    "打",
+    "批",
+    "排",
+    "整",
+    "疊",
+    "盒",
+    "種",
+    "筐",
+    "箱",
+    "籃",
+    "群",
+    "行",
+    "袋",
+    "部分",
+    "類",
+    "點"
+  ],
+  "modifiers": [
+    "小",
+    "大",
+    "新",
+    "舊",
+    "老",
+    "破",
+    "長",
+    "短",
+    "厚",
+    "薄",
+    "紅",
+    "白",
+    "黑",
+    "青",
+    "綠",
+    "黃",
+    "藍",
+    "金",
+    "銀",
+    "漂亮",
+    "美麗",
+    "美麗的",
+    "漂亮的",
+    "小小的",
+    "古老的",
+    "陌生",
+    "陌生的",
+    "年輕",
+    "年輕的",
+    "乾淨的",
+    "奇怪的",
+    "巨大的",
+    "小小",
+    "高大的",
+    "破損的",
+    "明亮的",
+    "精緻的",
+    "黑色的",
+    "白色的",
+    "紅色的",
+    "古老",
+    "巨大",
+    "普通",
+    "普通的",
+    "破舊的",
+    "嶄新的",
+    "神秘的",
+    "可愛的",
+    "香噴噴的",
+    "熱騰騰的",
+    "冰涼的"
+  ],
+  "notes": [
+    "口語中的「個」很普遍；預設不將「個」判為錯配，除非列在 known_wrong。",
+    "文學比喻、專有名詞與不同詞義可能使錯誤搭配變得合理，所有標記都需複查。"
+  ]
+}

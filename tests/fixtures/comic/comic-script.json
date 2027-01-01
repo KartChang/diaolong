@@ -1,0 +1,61 @@
+{
+  "work_slug": "sample-comic",
+  "work_title": "碼頭邊的舊書店",
+  "chapter_no": 1,
+  "chapter_title": "第一章 雨停之後",
+  "format": "vertical_webtoon",
+  "panels": [
+    {
+      "panel_no": 1,
+      "characters": [
+        "陳木生"
+      ],
+      "composition": "陳木生站在巷口，抬頭看天。",
+      "balloons": [
+        {
+          "speaker": "陳木生",
+          "text": "今天的雨停了，我們去碼頭看看吧。"
+        }
+      ]
+    },
+    {
+      "panel_no": 2,
+      "characters": [
+        "陳木生"
+      ],
+      "composition": "陳木生收起藍色雨傘。",
+      "balloons": [
+        {
+          "speaker": "陳木生",
+          "text": "陳木生把藍色雨傘收進了帆布袋。"
+        }
+      ]
+    },
+    {
+      "panel_no": 3,
+      "characters": [
+        "陳木生"
+      ],
+      "composition": "巷口的路燈亮起。",
+      "balloons": [
+        {
+          "speaker": "陳木生",
+          "text": "巷口的燈一盞一盞亮起來。"
+        }
+      ]
+    },
+    {
+      "panel_no": 4,
+      "characters": [
+        "陳木生"
+      ],
+      "composition": "陳木生看著手機上的訊息。",
+      "balloons": [
+        {
+          "speaker": "陳木生",
+          "text": "「明天早上六點，在舊書店門口集合。」"
+        }
+      ]
+    }
+  ]
+}

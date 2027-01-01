@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0",
+  "language": "zh-TW",
+  "description": "連接詞誤用候選。正則語法相容 Python re；逐句比對，不跨句號。",
+  "provenance": "依所列來源的一般規則與編寫者知識整理；並非逐條查證。標記僅供複查，不自動改文。",
+  "sources": {
+    "關聯詞的因果、轉折與遞進用法": "https://www.hkfsd.gov.hk/sc/publications/elite/elite_2015_05.pdf",
+    "關聯詞：特點與常見錯誤": "https://www.newton.com.tw/wiki/%E9%97%9C%E8%81%AF%E8%A9%9E/5174145",
+    "病句知識整理": "https://www.mingyanjiaju.org/jiaoan/gaosanyuwenjiaoan/16322029221822731_3.htm"
+  },
+  "list_sources": {
+    "patterns": [
+      "關聯詞的因果、轉折與遞進用法",
+      "關聯詞：特點與常見錯誤",
+      "病句知識整理"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "conn-001",
+      "regex": "因為[，,\\s]*因為",
+      "message": "「因為」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "因為，因為大家停了下來。",
+        "good": "因為大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "因為"
+    },
+    {
+      "id": "conn-002",
+      "regex": "所以[，,\\s]*所以",
+      "message": "「所以」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "所以，所以大家停了下來。",
+        "good": "所以大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "所以"
+    },
+    {
+      "id": "conn-003",
+      "regex": "而且[，,\\s]*而且",
+      "message": "「而且」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "而且，而且大家停了下來。",
+        "good": "而且大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "而且"
+    },
+    {
+      "id": "conn-004",
+      "regex": "於是[，,\\s]*於是",
+      "message": "「於是」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "於是，於是大家停了下來。",
+        "good": "於是大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "於是"
+    },
+    {
+      "id": "conn-005",
+      "regex": "然而[，,\\s]*然而",
+      "message": "「然而」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "然而，然而大家停了下來。",
+        "good": "然而大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "然而"
+    },
+    {
+      "id": "conn-006",
+      "regex": "但是[，,\\s]*但是",
+      "message": "「但是」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "但是，但是大家停了下來。",
+        "good": "但是大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "但是"
+    },
+    {
+      "id": "conn-007",
+      "regex": "因此[，,\\s]*因此",
+      "message": "「因此」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "因此，因此大家停了下來。",
+        "good": "因此大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "因此"
+    },
+    {
+      "id": "conn-008",
+      "regex": "不過[，,\\s]*不過",
+      "message": "「不過」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "不過，不過大家停了下來。",
+        "good": "不過大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "不過"
+    },
+    {
+      "id": "conn-009",
+      "regex": "雖然[，,\\s]*雖然",
+      "message": "「雖然」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "雖然，雖然大家停了下來。",
+        "good": "雖然大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "雖然"
+    },
+    {
+      "id": "conn-010",
+      "regex": "如果[，,\\s]*如果",
+      "message": "「如果」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "如果，如果大家停了下來。",
+        "good": "如果大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "如果"
+    },
+    {
+      "id": "conn-011",
+      "regex": "並且[，,\\s]*並且",
+      "message": "「並且」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "並且，並且大家停了下來。",
+        "good": "並且大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "並且"
+    },
+    {
+      "id": "conn-012",
+      "regex": "然後[，,\\s]*然後",
+      "message": "「然後」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "然後，然後大家停了下來。",
+        "good": "然後大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "然後"
+    },
+    {
+      "id": "conn-013",
+      "regex": "接著[，,\\s]*接著",
+      "message": "「接著」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "接著，接著大家停了下來。",
+        "good": "接著大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "接著"
+    },
+    {
+      "id": "conn-014",
+      "regex": "否則[，,\\s]*否則",
+      "message": "「否則」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "否則，否則大家停了下來。",
+        "good": "否則大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "否則"
+    },
+    {
+      "id": "conn-015",
+      "regex": "即使[，,\\s]*即使",
+      "message": "「即使」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "即使，即使大家停了下來。",
+        "good": "即使大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "即使"
+    },
+    {
+      "id": "conn-016",
+      "regex": "不但[，,\\s]*不但",
+      "message": "「不但」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "不但，不但大家停了下來。",
+        "good": "不但大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "不但"
+    },
+    {
+      "id": "conn-017",
+      "regex": "由於[，,\\s]*由於",
+      "message": "「由於」緊接重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "由於，由於大家停了下來。",
+        "good": "由於大家停了下來，隊伍亂了。"
+      },
+      "exclude_regex": [],
+      "word": "由於"
+    },
+    {
+      "id": "conn-018",
+      "regex": "因為.{0,6}所以所以",
+      "message": "因果連接詞冗餘",
+      "confidence": "high",
+      "examples": {
+        "bad": "因為下雨所以所以取消。",
+        "good": "因為下雨，所以取消。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-019",
+      "regex": "因為[^。！？；!?;]{1,30}[，,]?\\s*(?:然而|但是|可是)",
+      "message": "前句用因果詞，後句改用轉折詞",
+      "confidence": "medium",
+      "examples": {
+        "bad": "因為天色已晚，然而他決定住下。",
+        "good": "因為天色已晚，所以他決定住下。"
+      },
+      "exclude_regex": [
+        "然而.*所以"
+      ]
+    },
+    {
+      "id": "conn-020",
+      "regex": "(?:雖然|儘管|縱然|縱使)[^。！？；!?;]{1,30}(?:所以|因此|於是)",
+      "message": "讓步與因果連接詞混用",
+      "confidence": "high",
+      "examples": {
+        "bad": "雖然他受了傷，所以仍然繼續前進。",
+        "good": "雖然他受了傷，但仍然繼續前進。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-021",
+      "regex": "(?:不但|不僅|不只|不只是)[^。！？；!?;]{1,30}(?:然而|但是|所以|因此)",
+      "message": "遞進關係疑似接了轉折或因果詞",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他不但學會了劍法，然而還學會了醫術。",
+        "good": "他不但學會了劍法，而且還學會了醫術。"
+      },
+      "exclude_regex": [
+        "(?:不但|不僅|不只).*(?:而且|還|也|更)"
+      ]
+    },
+    {
+      "id": "conn-022",
+      "regex": "(?:如果|假如|倘若|假若|若是)[^。！？；!?;]{1,30}(?:然而|但是|可是)",
+      "message": "假設與轉折連接詞可能不搭配",
+      "confidence": "medium",
+      "examples": {
+        "bad": "如果你願意留下，然而我就把房間讓給你。",
+        "good": "如果你願意留下，我就把房間讓給你。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-023",
+      "regex": "(?:只有)[^。！？；!?;]{1,30}(?:所以|因此|於是)",
+      "message": "必要條件與因果連接詞混用",
+      "confidence": "high",
+      "examples": {
+        "bad": "只有拿到令牌，所以才能進城。",
+        "good": "只有拿到令牌，才能進城。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-024",
+      "regex": "(?:只要)[^。！？；!?;]{1,30}(?:然而|但是|可是)",
+      "message": "條件與轉折連接詞可能不搭配",
+      "confidence": "medium",
+      "examples": {
+        "bad": "只要你肯幫忙，然而我們就能完成。",
+        "good": "只要你肯幫忙，我們就能完成。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-025",
+      "regex": "(?:即使|即便|就算|哪怕|縱使)[^。！？；!?;]{1,30}(?:因此|所以|於是)",
+      "message": "假設讓步後疑似誤接因果結果",
+      "confidence": "medium",
+      "examples": {
+        "bad": "即使下大雨，所以他還是出門了。",
+        "good": "即使下大雨，他還是出門了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-026",
+      "regex": "(?:既然)[^。！？；!?;]{1,30}(?:然而|但是|可是)",
+      "message": "推論關係疑似誤接轉折詞",
+      "confidence": "medium",
+      "examples": {
+        "bad": "既然你已經知道了，然而我就直說了。",
+        "good": "既然你已經知道了，我就直說了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-027",
+      "regex": "(?:除非)[^。！？；!?;]{1,30}(?:而且|並且)",
+      "message": "排除條件與遞進連接詞混用",
+      "confidence": "medium",
+      "examples": {
+        "bad": "除非你來幫忙，而且我才會出發。",
+        "good": "除非你來幫忙，否則我不會出發。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-028",
+      "regex": "(?:與其)[^。！？；!?;]{1,30}(?:而且|所以|於是)",
+      "message": "選擇關係缺少正確的對應詞",
+      "confidence": "high",
+      "examples": {
+        "bad": "與其在這裡等，而且不如主動出擊。",
+        "good": "與其在這裡等，不如主動出擊。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-029",
+      "regex": "(?:無論|不論|不管)[^。！？；!?;]{1,30}(?:但是|然而|所以|因此)",
+      "message": "無條件句疑似誤接轉折或因果詞",
+      "confidence": "medium",
+      "examples": {
+        "bad": "無論天氣多差，但是他都會出門。",
+        "good": "無論天氣多差，他都會出門。"
+      },
+      "exclude_regex": [
+        "(?:都|也|還是|仍然|仍)"
+      ]
+    },
+    {
+      "id": "conn-030",
+      "regex": "(?:所以|因此|於是|然而|而且|但是|可是|並且)[，,\\s]*(?:所以|因此|於是|然而|而且|但是|可是|並且)",
+      "message": "兩個連接詞直接連用",
+      "confidence": "high",
+      "examples": {
+        "bad": "雨停了，於是所以大家出了門。",
+        "good": "雨停了，於是大家出了門。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-031",
+      "regex": "(?:因為|由於)[，,\\s]*(?:如果|假如|雖然|然而|而且)",
+      "message": "引導分句的連接詞直接連用",
+      "confidence": "high",
+      "examples": {
+        "bad": "因為如果他來了，我們就出發。",
+        "good": "如果他來了，我們就出發。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-032",
+      "regex": "(?:原因|理由)(?:是|在於|乃是)?(?:因為|由於)",
+      "message": "原因與因果連接詞重複",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他遲到的原因是因為塞車。",
+        "good": "他遲到是因為塞車。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-033",
+      "regex": "(?:之所以|所以).{0,25}(?:是因為|原因是因為).{0,25}所以(?!以)",
+      "message": "複句中的因果詞可能堆疊",
+      "confidence": "low",
+      "examples": {
+        "bad": "他之所以離開是因為生氣所以不想說話。",
+        "good": "他之所以離開，是因為生氣。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-034",
+      "regex": "(?:因為|所以|而且|於是|然而|但是|因此|然後|如果|雖然)[。！？!?]",
+      "message": "句子以連接詞結束，後文可能缺漏",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他答應了，因為。",
+        "good": "他答應了，因為他想幫忙。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-035",
+      "regex": "^(?:而且|並且|況且|於是)[，,]?(?:$)",
+      "message": "孤立連接詞",
+      "confidence": "high",
+      "examples": {
+        "bad": "而且",
+        "good": "而且他還帶來了糧食。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-036",
+      "regex": "(?:不但|不僅|不只)[^。！？；]{0,20}(?:反而沒有|反而沒)",
+      "message": "遞進句疑似使用不協調的否定",
+      "confidence": "low",
+      "examples": {
+        "bad": "他不但沒有生氣，反而沒有笑了。",
+        "good": "他不但沒有生氣，反而笑了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-037",
+      "regex": "(?:不但|不僅)[^。！？；]{0,20}而是",
+      "message": "遞進與取捨連接詞混用",
+      "confidence": "medium",
+      "examples": {
+        "bad": "她不但會彈琴，而是會下棋。",
+        "good": "她不但會彈琴，而且會下棋。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-038",
+      "regex": "不是[^。！？；]{1,20}[，,][^。！？；]{0,8}而且是",
+      "message": "否定後的取捨關係宜用「而是」",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他不是商人，而且是醫生。",
+        "good": "他不是商人，而是醫生。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-039",
+      "regex": "(?:一邊)[^。！？；]{1,25}[，,][^。！？；]{0,8}(?:而且|所以|然而)(?:一邊)?",
+      "message": "同時動作的並列關係疑似錯接",
+      "confidence": "medium",
+      "examples": {
+        "bad": "她一邊走路，而且一邊看書。",
+        "good": "她一邊走路，一邊看書。"
+      },
+      "exclude_regex": [
+        "一邊.*一邊"
+      ]
+    },
+    {
+      "id": "conn-040",
+      "regex": "(?:或者)[^。！？；]{0,20}(?:或者)[^。！？；]{0,20}或者或者",
+      "message": "選擇連接詞重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "你可以或者留下或者離開或者或者等待。",
+        "good": "你可以留下，或者離開。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-041",
+      "regex": "(?:又|再)[，,]?(?:然而|但是)(?:又)?(?:所以)",
+      "message": "連接詞堆疊",
+      "confidence": "high",
+      "examples": {
+        "bad": "他再但是所以不來了。",
+        "good": "但是他不來了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-042",
+      "regex": "(?:因此|所以)(?:的話)",
+      "message": "結果詞後接假設語氣詞",
+      "confidence": "medium",
+      "examples": {
+        "bad": "所以的話，我們先走吧。",
+        "good": "如果是這樣的話，我們先走吧。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-043",
+      "regex": "(?:雖然說)[^。！？；]{0,30}(?:於是乎)",
+      "message": "讓步與順承混用",
+      "confidence": "high",
+      "examples": {
+        "bad": "雖然說他很累，於是乎他還是來了。",
+        "good": "雖然說他很累，但他還是來了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-044",
+      "regex": "(?:不但不|不僅不)[^。！？；]{0,15}而且不[^。！？；]{0,15}而且",
+      "message": "遞進連接詞堆疊",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他不但不走而且不說而且不動。",
+        "good": "他不但不走，而且一句話也不說。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-045",
+      "regex": "(?:但是|然而|可是)(?:卻){1}(?:但是|然而)",
+      "message": "轉折詞堆疊",
+      "confidence": "high",
+      "examples": {
+        "bad": "他很努力，但是卻然而失敗了。",
+        "good": "他很努力，但是失敗了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-046",
+      "regex": "(?:由於)[^。！？；]{1,30}(?:卻反而)(?:所以)",
+      "message": "因果與轉折混合",
+      "confidence": "high",
+      "examples": {
+        "bad": "由於時間不夠，卻反而所以他加快速度。",
+        "good": "由於時間不夠，所以他加快速度。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-047",
+      "regex": "(?:如果|假如).{0,20}(?:的話).{0,4}(?:的話)",
+      "message": "假設語氣重複",
+      "confidence": "high",
+      "examples": {
+        "bad": "如果你來的話的話，我就去。",
+        "good": "如果你來的話，我就去。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-048",
+      "regex": "(?:為了)[^。！？；]{0,20}(?:的原因)",
+      "message": "目的與原因混淆",
+      "confidence": "medium",
+      "examples": {
+        "bad": "為了安全的原因，大家留在屋內。",
+        "good": "為了安全，大家留在屋內。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-049",
+      "regex": "(?:以免|避免|防止|免得)[^。！？；，,]{0,8}(?:不再|不要|不會)",
+      "message": "防免詞後的否定可能造成意思相反",
+      "confidence": "medium",
+      "examples": {
+        "bad": "關好窗戶，以免雨不要打進來。",
+        "good": "關好窗戶，以免雨打進來。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-050",
+      "regex": "(?:差點|差一點|幾乎)(?:沒有)?差點",
+      "message": "重複的程度詞",
+      "confidence": "high",
+      "examples": {
+        "bad": "他差點差點跌倒。",
+        "good": "他差點跌倒。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-051",
+      "regex": "(?:而且|並且)(?:還有)?(?:另外再加上)",
+      "message": "遞進表達堆疊",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他帶了劍，而且還有另外再加上盾牌。",
+        "good": "他帶了劍，另外還帶了盾牌。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-052",
+      "regex": "(?:然後|接著|於是)(?:之後|以後)",
+      "message": "時間連接詞重複",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他吃完飯，然後之後睡了。",
+        "good": "他吃完飯，然後睡了。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-053",
+      "regex": "(?:雖然|儘管)[^。！？；]{1,30}(?:但是|可是|然而)[^。！？；]{0,10}(?:但是|可是|然而)",
+      "message": "同句多次轉折",
+      "confidence": "medium",
+      "examples": {
+        "bad": "雖然很冷，但是他但是沒穿外套。",
+        "good": "雖然很冷，但是他沒穿外套。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-054",
+      "regex": "(?:只有)[^。！？；]{1,20}(?:只要)",
+      "message": "必要條件與充分條件混用",
+      "confidence": "medium",
+      "examples": {
+        "bad": "只有努力，只要就能成功。",
+        "good": "只有努力，才能成功。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-055",
+      "regex": "(?:不是|不只)[^。！？；]{0,15}(?:不只是)[^。！？；]{0,15}(?:而且是也)",
+      "message": "並列結構雜糅",
+      "confidence": "medium",
+      "examples": {
+        "bad": "這不是不只是任務，而且是也責任。",
+        "good": "這不只是任務，也是責任。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-056",
+      "regex": "(?:明明)[^。！？；]{1,25}(?:於是|因此|所以)(?:還|仍然|仍)",
+      "message": "讓步語氣疑似誤接順承詞",
+      "confidence": "medium",
+      "examples": {
+        "bad": "明明很累，於是仍然繼續工作。",
+        "good": "明明很累，卻仍然繼續工作。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-057",
+      "regex": "(?:不但|不僅|不只)[^。！？；]{1,20}[，,](?:於是|於是乎)",
+      "message": "遞進與順承混用",
+      "confidence": "high",
+      "examples": {
+        "bad": "他不僅修好了屋頂，於是換了門。",
+        "good": "他不僅修好了屋頂，而且換了門。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-058",
+      "regex": "(?:然而|但是|可是)[，,]?(?:如果|因為)[，,]?(?:所以|因此|然而)",
+      "message": "多個連接詞連續出現",
+      "confidence": "high",
+      "examples": {
+        "bad": "他來了，然而因為所以大家散了。",
+        "good": "他來了，因為大家還沒散。"
+      },
+      "exclude_regex": []
+    },
+    {
+      "id": "conn-059",
+      "regex": "(?:之所以)[^。！？；]{1,25}(?:然而|但是)(?:是)?",
+      "message": "「之所以」後疑似缺少原因說明",
+      "confidence": "medium",
+      "examples": {
+        "bad": "他之所以留下，然而是想幫忙。",
+        "good": "他之所以留下，是想幫忙。"
+      },
+      "exclude_regex": []
+    }
+  ],
+  "notes": [
+    "對話中的口誤、結巴或刻意重複可以保留。",
+    "連接詞搭配只是提示，應由上下文判斷。"
+  ]
+}

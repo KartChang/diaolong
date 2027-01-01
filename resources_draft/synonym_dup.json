@@ -1,0 +1,4947 @@
+{
+  "schema_version": "1.0",
+  "language": "zh-TW",
+  "description": "同一句內近距離共現的近義動詞與短語。可為合理的先後動作、強調或對話，需依語境判斷。",
+  "provenance": "依所列來源的一般規則與編寫者知識整理；並非逐條查證。標記僅供複查，不自動改文。",
+  "sources": {
+    "語文常見贅餘語病舉隅": "https://www.ht88.com/article/article_24519_1.html",
+    "「凱旋歸來」的重複問題": "https://kknews.cc/education/4465xgq.html",
+    "病句類型：成分與搭配錯誤": "https://www.mingyanjiaju.org/jiaoan/gaosanyuwenjiaoan/16322029221822731_3.htm"
+  },
+  "list_sources": {
+    "pairs": [
+      "語文常見贅餘語病舉隅",
+      "「凱旋歸來」的重複問題",
+      "病句類型：成分與搭配錯誤"
+    ],
+    "fixed_patterns": [
+      "語文常見贅餘語病舉隅",
+      "「凱旋歸來」的重複問題",
+      "病句類型：成分與搭配錯誤"
+    ]
+  },
+  "pairs": [
+    {
+      "id": "dup-001",
+      "a": "道謝",
+      "b": "謝過",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「道謝」與「謝過」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-002",
+      "a": "感謝",
+      "b": "道謝",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「感謝」與「道謝」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-003",
+      "a": "感謝",
+      "b": "稱謝",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「感謝」與「稱謝」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-004",
+      "a": "道謝",
+      "b": "致謝",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「道謝」與「致謝」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-005",
+      "a": "說道",
+      "b": "說了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「說道」與「說了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-006",
+      "a": "開口",
+      "b": "說道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「開口」與「說道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-007",
+      "a": "開口說",
+      "b": "說道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「開口說」與「說道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-008",
+      "a": "出聲",
+      "b": "說道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「出聲」與「說道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-009",
+      "a": "大聲喊",
+      "b": "大叫",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「大聲喊」與「大叫」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-010",
+      "a": "大喊",
+      "b": "叫道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「大喊」與「叫道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-011",
+      "a": "驚呼",
+      "b": "叫道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「驚呼」與「叫道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-012",
+      "a": "回答",
+      "b": "回道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回答」與「回道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-013",
+      "a": "回答",
+      "b": "答道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回答」與「答道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-014",
+      "a": "回應",
+      "b": "回答",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回應」與「回答」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-015",
+      "a": "詢問",
+      "b": "問道",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「詢問」與「問道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-016",
+      "a": "提問",
+      "b": "問了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「提問」與「問了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-017",
+      "a": "點頭",
+      "b": "頷首",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「點頭」與「頷首」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-018",
+      "a": "搖頭",
+      "b": "擺了擺頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「搖頭」與「擺了擺頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-019",
+      "a": "揮手",
+      "b": "擺了擺手",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「揮手」與「擺了擺手」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-020",
+      "a": "告別",
+      "b": "道別",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「告別」與「道別」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-021",
+      "a": "道別",
+      "b": "告辭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「道別」與「告辭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-022",
+      "a": "囑咐",
+      "b": "交代",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「囑咐」與「交代」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-023",
+      "a": "叮嚀",
+      "b": "囑咐",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「叮嚀」與「囑咐」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-024",
+      "a": "勸告",
+      "b": "勸說",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「勸告」與「勸說」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-025",
+      "a": "安慰",
+      "b": "勸慰",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「安慰」與「勸慰」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-026",
+      "a": "讚美",
+      "b": "稱讚",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「讚美」與「稱讚」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-027",
+      "a": "誇獎",
+      "b": "讚揚",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「誇獎」與「讚揚」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-028",
+      "a": "嘲笑",
+      "b": "譏笑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「嘲笑」與「譏笑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-029",
+      "a": "譏諷",
+      "b": "嘲諷",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「譏諷」與「嘲諷」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-030",
+      "a": "怒罵",
+      "b": "咒罵",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「怒罵」與「咒罵」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-031",
+      "a": "責備",
+      "b": "責怪",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「責備」與「責怪」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-032",
+      "a": "斥責",
+      "b": "訓斥",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「斥責」與「訓斥」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-033",
+      "a": "道歉",
+      "b": "致歉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「道歉」與「致歉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-034",
+      "a": "賠罪",
+      "b": "道歉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「賠罪」與「道歉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-035",
+      "a": "重複",
+      "b": "再說一遍",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「重複」與「再說一遍」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-036",
+      "a": "重複",
+      "b": "重述",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「重複」與「重述」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-037",
+      "a": "重申",
+      "b": "再次強調",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「重申」與「再次強調」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-038",
+      "a": "否認",
+      "b": "不承認",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「否認」與「不承認」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-039",
+      "a": "承認",
+      "b": "坦承",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「承認」與「坦承」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-040",
+      "a": "坦白",
+      "b": "招認",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「坦白」與「招認」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-041",
+      "a": "發誓",
+      "b": "立誓",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「發誓」與「立誓」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-042",
+      "a": "保證",
+      "b": "承諾",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「保證」與「承諾」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-043",
+      "a": "答應",
+      "b": "應允",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「答應」與「應允」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-044",
+      "a": "同意",
+      "b": "應允",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「同意」與「應允」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-045",
+      "a": "拒絕",
+      "b": "不肯接受",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拒絕」與「不肯接受」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-046",
+      "a": "請求",
+      "b": "懇求",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「請求」與「懇求」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-047",
+      "a": "乞求",
+      "b": "哀求",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「乞求」與「哀求」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-048",
+      "a": "懇求",
+      "b": "哀求",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「懇求」與「哀求」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-049",
+      "a": "求助",
+      "b": "請求幫忙",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「求助」與「請求幫忙」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-050",
+      "a": "呼喚",
+      "b": "喊叫",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「呼喚」與「喊叫」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-051",
+      "a": "提醒",
+      "b": "警告",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「提醒」與「警告」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-052",
+      "a": "警告",
+      "b": "告誡",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「警告」與「告誡」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-053",
+      "a": "威脅",
+      "b": "恐嚇",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「威脅」與「恐嚇」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-054",
+      "a": "洩露",
+      "b": "透露",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「洩露」與「透露」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-055",
+      "a": "透露",
+      "b": "說出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「透露」與「說出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-056",
+      "a": "宣布",
+      "b": "宣告",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「宣布」與「宣告」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-057",
+      "a": "通知",
+      "b": "告知",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「通知」與「告知」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-058",
+      "a": "告訴",
+      "b": "告知",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「告訴」與「告知」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-059",
+      "a": "轉告",
+      "b": "轉達",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「轉告」與「轉達」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-060",
+      "a": "傳達",
+      "b": "傳遞",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「傳達」與「傳遞」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-061",
+      "a": "傾聽",
+      "b": "聽著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「傾聽」與「聽著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-062",
+      "a": "聆聽",
+      "b": "聽著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「聆聽」與「聽著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-063",
+      "a": "沉默",
+      "b": "不說話",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「沉默」與「不說話」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-064",
+      "a": "沉默",
+      "b": "一言不發",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「沉默」與「一言不發」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-065",
+      "a": "默不作聲",
+      "b": "沒有說話",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「默不作聲」與「沒有說話」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-066",
+      "a": "閉上嘴",
+      "b": "不說話了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「閉上嘴」與「不說話了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-067",
+      "a": "返回",
+      "b": "回來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「返回」與「回來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-068",
+      "a": "返回",
+      "b": "回去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「返回」與「回去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-069",
+      "a": "回來",
+      "b": "歸來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回來」與「歸來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-070",
+      "a": "回去",
+      "b": "折返",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回去」與「折返」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-071",
+      "a": "折返",
+      "b": "掉頭回去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「折返」與「掉頭回去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-072",
+      "a": "回到",
+      "b": "回來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回到」與「回來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-073",
+      "a": "回到",
+      "b": "回去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回到」與「回去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-074",
+      "a": "倒退",
+      "b": "往後退",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「倒退」與「往後退」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-075",
+      "a": "後退",
+      "b": "向後退去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「後退」與「向後退去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-076",
+      "a": "倒退",
+      "b": "退後",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「倒退」與「退後」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-077",
+      "a": "前進",
+      "b": "往前走",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「前進」與「往前走」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-078",
+      "a": "向前",
+      "b": "前進",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「向前」與「前進」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-079",
+      "a": "出發",
+      "b": "啟程",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「出發」與「啟程」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-080",
+      "a": "動身",
+      "b": "出發",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「動身」與「出發」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-081",
+      "a": "離開",
+      "b": "離去",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「離開」與「離去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-082",
+      "a": "離去",
+      "b": "走了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「離去」與「走了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-083",
+      "a": "逃走",
+      "b": "逃跑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「逃走」與「逃跑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-084",
+      "a": "逃跑",
+      "b": "奔逃",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「逃跑」與「奔逃」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-085",
+      "a": "逃竄",
+      "b": "逃跑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「逃竄」與「逃跑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-086",
+      "a": "奔跑",
+      "b": "跑著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「奔跑」與「跑著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-087",
+      "a": "飛奔",
+      "b": "快速奔跑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「飛奔」與「快速奔跑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-088",
+      "a": "狂奔",
+      "b": "拼命地跑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「狂奔」與「拼命地跑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-089",
+      "a": "疾馳",
+      "b": "快速行駛",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「疾馳」與「快速行駛」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-090",
+      "a": "漫步",
+      "b": "慢悠悠地走",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「漫步」與「慢悠悠地走」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-091",
+      "a": "散步",
+      "b": "閒逛",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「散步」與「閒逛」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-092",
+      "a": "遊蕩",
+      "b": "閒晃",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「遊蕩」與「閒晃」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-093",
+      "a": "徘徊",
+      "b": "來回走動",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「徘徊」與「來回走動」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-094",
+      "a": "跟隨",
+      "b": "跟在後面",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「跟隨」與「跟在後面」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-095",
+      "a": "跟著",
+      "b": "尾隨",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「跟著」與「尾隨」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-096",
+      "a": "尾隨",
+      "b": "跟在後面",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「尾隨」與「跟在後面」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-097",
+      "a": "追趕",
+      "b": "追了上去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「追趕」與「追了上去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-098",
+      "a": "追逐",
+      "b": "追趕",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「追逐」與「追趕」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-099",
+      "a": "追蹤",
+      "b": "跟蹤",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「追蹤」與「跟蹤」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-100",
+      "a": "進入",
+      "b": "走進去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「進入」與「走進去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-101",
+      "a": "走進",
+      "b": "進入",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「走進」與「進入」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-102",
+      "a": "出來",
+      "b": "走出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「出來」與「走出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-103",
+      "a": "出去",
+      "b": "走了出去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「出去」與「走了出去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-104",
+      "a": "上前",
+      "b": "走向前",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「上前」與「走向前」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-105",
+      "a": "靠近",
+      "b": "走近",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「靠近」與「走近」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-106",
+      "a": "靠近",
+      "b": "接近",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「靠近」與「接近」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-107",
+      "a": "接近",
+      "b": "靠攏",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「接近」與「靠攏」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-108",
+      "a": "抵達",
+      "b": "到達",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抵達」與「到達」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-109",
+      "a": "到達",
+      "b": "來到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「到達」與「來到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-110",
+      "a": "來到",
+      "b": "抵達",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「來到」與「抵達」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-111",
+      "a": "穿過",
+      "b": "穿越",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「穿過」與「穿越」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-112",
+      "a": "越過",
+      "b": "跨過",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「越過」與「跨過」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-113",
+      "a": "翻越",
+      "b": "爬過",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「翻越」與「爬過」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-114",
+      "a": "爬上",
+      "b": "登上",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「爬上」與「登上」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-115",
+      "a": "登上",
+      "b": "上升到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「登上」與「上升到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-116",
+      "a": "上升",
+      "b": "往上升",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「上升」與「往上升」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-117",
+      "a": "下降",
+      "b": "往下降",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「下降」與「往下降」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-118",
+      "a": "墜落",
+      "b": "掉落下來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「墜落」與「掉落下來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-119",
+      "a": "掉落",
+      "b": "落下",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「掉落」與「落下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-120",
+      "a": "跌倒",
+      "b": "摔倒",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「跌倒」與「摔倒」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-121",
+      "a": "跌倒",
+      "b": "倒在地上",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「跌倒」與「倒在地上」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-122",
+      "a": "摔倒",
+      "b": "倒了下去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「摔倒」與「倒了下去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-123",
+      "a": "站起來",
+      "b": "起身",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「站起來」與「起身」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-124",
+      "a": "起身",
+      "b": "站了起來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「起身」與「站了起來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-125",
+      "a": "起立",
+      "b": "站起身",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「起立」與「站起身」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-126",
+      "a": "坐下",
+      "b": "坐了下來",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「坐下」與「坐了下來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-127",
+      "a": "躺下",
+      "b": "臥倒",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「躺下」與「臥倒」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-128",
+      "a": "蹲下",
+      "b": "蹲了下去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「蹲下」與「蹲了下去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-129",
+      "a": "跪下",
+      "b": "跪倒",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「跪下」與「跪倒」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-130",
+      "a": "轉身",
+      "b": "轉過身",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「轉身」與「轉過身」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-131",
+      "a": "回頭",
+      "b": "轉過頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回頭」與「轉過頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-132",
+      "a": "扭頭",
+      "b": "回過頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「扭頭」與「回過頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-133",
+      "a": "抬頭",
+      "b": "抬起頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抬頭」與「抬起頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-134",
+      "a": "抬頭",
+      "b": "仰起頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抬頭」與「仰起頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-135",
+      "a": "仰頭",
+      "b": "抬起頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「仰頭」與「抬起頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-136",
+      "a": "低頭",
+      "b": "低下頭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「低頭」與「低下頭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-137",
+      "a": "俯身",
+      "b": "彎下腰",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「俯身」與「彎下腰」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-138",
+      "a": "彎腰",
+      "b": "弓下身",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「彎腰」與「弓下身」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-139",
+      "a": "凝視",
+      "b": "看著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「凝視」與「看著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-140",
+      "a": "凝視",
+      "b": "注視",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「凝視」與「注視」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-141",
+      "a": "注視",
+      "b": "望著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「注視」與「望著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-142",
+      "a": "注視",
+      "b": "看著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「注視」與「看著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-143",
+      "a": "盯著",
+      "b": "看著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「盯著」與「看著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-144",
+      "a": "盯著",
+      "b": "望著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「盯著」與「望著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-145",
+      "a": "看著",
+      "b": "望著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「看著」與「望著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-146",
+      "a": "張望",
+      "b": "四處看",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「張望」與「四處看」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-147",
+      "a": "環顧",
+      "b": "四下看",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「環顧」與「四下看」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-148",
+      "a": "環視",
+      "b": "看了一圈",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「環視」與「看了一圈」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-149",
+      "a": "掃視",
+      "b": "掃了一眼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「掃視」與「掃了一眼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-150",
+      "a": "瞥見",
+      "b": "瞄到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「瞥見」與「瞄到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-151",
+      "a": "偷看",
+      "b": "偷瞄",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「偷看」與「偷瞄」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-152",
+      "a": "窺視",
+      "b": "偷看",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「窺視」與「偷看」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-153",
+      "a": "觀察",
+      "b": "仔細看",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「觀察」與「仔細看」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-154",
+      "a": "端詳",
+      "b": "打量",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「端詳」與「打量」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-155",
+      "a": "打量",
+      "b": "上下看",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「打量」與「上下看」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-156",
+      "a": "眺望",
+      "b": "遠望",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「眺望」與「遠望」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-157",
+      "a": "映入眼簾",
+      "b": "出現在眼前",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「映入眼簾」與「出現在眼前」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-158",
+      "a": "睜開眼",
+      "b": "睜開雙眼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「睜開眼」與「睜開雙眼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-159",
+      "a": "閉眼",
+      "b": "合上眼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「閉眼」與「合上眼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-160",
+      "a": "閉上眼睛",
+      "b": "闔上雙眼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「閉上眼睛」與「闔上雙眼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-161",
+      "a": "尋找",
+      "b": "搜尋",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「尋找」與「搜尋」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-162",
+      "a": "尋找",
+      "b": "查找",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「尋找」與「查找」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-163",
+      "a": "搜尋",
+      "b": "搜索",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「搜尋」與「搜索」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-164",
+      "a": "檢查",
+      "b": "查看",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「檢查」與「查看」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-165",
+      "a": "檢查",
+      "b": "檢驗",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「檢查」與「檢驗」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-166",
+      "a": "確認",
+      "b": "核實",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「確認」與「核實」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-167",
+      "a": "察覺",
+      "b": "感覺到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「察覺」與「感覺到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-168",
+      "a": "感到",
+      "b": "覺得",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「感到」與「覺得」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-169",
+      "a": "感受",
+      "b": "體會到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「感受」與「體會到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-170",
+      "a": "想起",
+      "b": "回憶起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「想起」與「回憶起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-171",
+      "a": "回憶",
+      "b": "回想",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「回憶」與「回想」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-172",
+      "a": "記得",
+      "b": "牢記",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「記得」與「牢記」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-173",
+      "a": "銘記",
+      "b": "牢牢記住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「銘記」與「牢牢記住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-174",
+      "a": "忘記",
+      "b": "想不起來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「忘記」與「想不起來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-175",
+      "a": "遺忘",
+      "b": "忘記了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「遺忘」與「忘記了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-176",
+      "a": "思考",
+      "b": "思索",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「思考」與「思索」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-177",
+      "a": "思考",
+      "b": "考慮",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「思考」與「考慮」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-178",
+      "a": "考慮",
+      "b": "思量",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「考慮」與「思量」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-179",
+      "a": "猶豫",
+      "b": "遲疑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「猶豫」與「遲疑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-180",
+      "a": "猶豫",
+      "b": "拿不定主意",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「猶豫」與「拿不定主意」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-181",
+      "a": "決定",
+      "b": "下定決心",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「決定」與「下定決心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-182",
+      "a": "下定決心",
+      "b": "決心要",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「下定決心」與「決心要」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-183",
+      "a": "打算",
+      "b": "準備要",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「打算」與「準備要」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-184",
+      "a": "打算",
+      "b": "計畫要",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「打算」與「計畫要」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-185",
+      "a": "預測",
+      "b": "預先估計",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「預測」與「預先估計」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-186",
+      "a": "預料",
+      "b": "事先想到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「預料」與「事先想到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-187",
+      "a": "預感到",
+      "b": "事先感覺",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「預感到」與「事先感覺」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-188",
+      "a": "猜測",
+      "b": "推測",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「猜測」與「推測」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-189",
+      "a": "懷疑",
+      "b": "起了疑心",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「懷疑」與「起了疑心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-190",
+      "a": "相信",
+      "b": "深信",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「相信」與「深信」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-191",
+      "a": "相信",
+      "b": "信任",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「相信」與「信任」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-192",
+      "a": "理解",
+      "b": "明白",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「理解」與「明白」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-193",
+      "a": "明白",
+      "b": "清楚知道",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「明白」與「清楚知道」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-194",
+      "a": "知道",
+      "b": "了解",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「知道」與「了解」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-195",
+      "a": "懂得",
+      "b": "明白",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「懂得」與「明白」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-196",
+      "a": "領悟",
+      "b": "想通",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「領悟」與「想通」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-197",
+      "a": "意識到",
+      "b": "察覺到",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「意識到」與「察覺到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-198",
+      "a": "醒來",
+      "b": "睡醒",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「醒來」與「睡醒」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-199",
+      "a": "甦醒",
+      "b": "醒過來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「甦醒」與「醒過來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-200",
+      "a": "睡著",
+      "b": "進入夢鄉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「睡著」與「進入夢鄉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-201",
+      "a": "入睡",
+      "b": "睡著了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「入睡」與「睡著了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-202",
+      "a": "休息",
+      "b": "歇息",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「休息」與「歇息」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-203",
+      "a": "等候",
+      "b": "等待",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「等候」與「等待」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-204",
+      "a": "等待",
+      "b": "等著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「等待」與「等著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-205",
+      "a": "停止",
+      "b": "停了下來",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「停止」與「停了下來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-206",
+      "a": "中止",
+      "b": "停下來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「中止」與「停下來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-207",
+      "a": "暫停",
+      "b": "停了一下",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「暫停」與「停了一下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-208",
+      "a": "結束",
+      "b": "終止",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「結束」與「終止」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-209",
+      "a": "完成",
+      "b": "做完",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「完成」與「做完」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-210",
+      "a": "成功完成",
+      "b": "順利完成",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「成功完成」與「順利完成」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-211",
+      "a": "失敗",
+      "b": "沒能成功",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「失敗」與「沒能成功」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-212",
+      "a": "開始",
+      "b": "著手",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「開始」與「著手」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-213",
+      "a": "繼續",
+      "b": "接著繼續",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「繼續」與「接著繼續」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-214",
+      "a": "堅持",
+      "b": "持續下去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「堅持」與「持續下去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-215",
+      "a": "放棄",
+      "b": "不再堅持",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「放棄」與「不再堅持」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-216",
+      "a": "忍耐",
+      "b": "忍受",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「忍耐」與「忍受」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-217",
+      "a": "忍受",
+      "b": "承受",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「忍受」與「承受」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-218",
+      "a": "忍耐",
+      "b": "忍住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「忍耐」與「忍住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-219",
+      "a": "克制",
+      "b": "抑制",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「克制」與「抑制」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-220",
+      "a": "壓抑",
+      "b": "抑制",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「壓抑」與「抑制」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-221",
+      "a": "隱藏",
+      "b": "躲藏",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「隱藏」與「躲藏」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-222",
+      "a": "躲藏",
+      "b": "藏起來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「躲藏」與「藏起來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-223",
+      "a": "躲避",
+      "b": "避開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「躲避」與「避開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-224",
+      "a": "避開",
+      "b": "躲開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「避開」與「躲開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-225",
+      "a": "閃避",
+      "b": "躲開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「閃避」與「躲開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-226",
+      "a": "躲閃",
+      "b": "閃到一旁",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「躲閃」與「閃到一旁」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-227",
+      "a": "抵擋",
+      "b": "擋住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抵擋」與「擋住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-228",
+      "a": "防禦",
+      "b": "抵擋",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「防禦」與「抵擋」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-229",
+      "a": "阻擋",
+      "b": "攔住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「阻擋」與「攔住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-230",
+      "a": "阻攔",
+      "b": "阻止",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「阻攔」與「阻止」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-231",
+      "a": "阻止",
+      "b": "制止",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「阻止」與「制止」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-232",
+      "a": "制止",
+      "b": "攔住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「制止」與「攔住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-233",
+      "a": "守護",
+      "b": "保護",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「守護」與「保護」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-234",
+      "a": "保護",
+      "b": "庇護",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「保護」與「庇護」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-235",
+      "a": "幫助",
+      "b": "協助",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「幫助」與「協助」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-236",
+      "a": "幫忙",
+      "b": "協助",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「幫忙」與「協助」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-237",
+      "a": "支援",
+      "b": "協助",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「支援」與「協助」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-238",
+      "a": "救助",
+      "b": "拯救",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「救助」與「拯救」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-239",
+      "a": "拯救",
+      "b": "救了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拯救」與「救了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-240",
+      "a": "搶救",
+      "b": "急救",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「搶救」與「急救」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-241",
+      "a": "治療",
+      "b": "醫治",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「治療」與「醫治」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-242",
+      "a": "醫治",
+      "b": "治病",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「醫治」與「治病」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-243",
+      "a": "恢復",
+      "b": "復原",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「恢復」與「復原」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-244",
+      "a": "痊癒",
+      "b": "病好了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「痊癒」與「病好了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-245",
+      "a": "攻擊",
+      "b": "進攻",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「攻擊」與「進攻」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-246",
+      "a": "進攻",
+      "b": "發動攻擊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「進攻」與「發動攻擊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-247",
+      "a": "襲擊",
+      "b": "偷襲",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「襲擊」與「偷襲」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-248",
+      "a": "偷襲",
+      "b": "暗中攻擊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「偷襲」與「暗中攻擊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-249",
+      "a": "反擊",
+      "b": "回擊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「反擊」與「回擊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-250",
+      "a": "還擊",
+      "b": "反擊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「還擊」與「反擊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-251",
+      "a": "戰鬥",
+      "b": "交戰",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「戰鬥」與「交戰」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-252",
+      "a": "交手",
+      "b": "打鬥",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「交手」與「打鬥」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-253",
+      "a": "搏鬥",
+      "b": "打鬥",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「搏鬥」與「打鬥」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-254",
+      "a": "廝殺",
+      "b": "搏殺",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「廝殺」與「搏殺」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-255",
+      "a": "擊敗",
+      "b": "打敗",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「擊敗」與「打敗」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-256",
+      "a": "戰勝",
+      "b": "打贏",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「戰勝」與「打贏」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-257",
+      "a": "消滅",
+      "b": "毀滅",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「消滅」與「毀滅」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-258",
+      "a": "毀滅",
+      "b": "摧毀",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「毀滅」與「摧毀」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-259",
+      "a": "摧毀",
+      "b": "破壞",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「摧毀」與「破壞」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-260",
+      "a": "破壞",
+      "b": "損壞",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「破壞」與「損壞」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-261",
+      "a": "打碎",
+      "b": "砸碎",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「打碎」與「砸碎」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-262",
+      "a": "撞破",
+      "b": "撞碎",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「撞破」與「撞碎」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-263",
+      "a": "砍斷",
+      "b": "斬斷",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「砍斷」與「斬斷」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-264",
+      "a": "撕裂",
+      "b": "扯破",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「撕裂」與「扯破」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-265",
+      "a": "拔出",
+      "b": "抽出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拔出」與「抽出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-266",
+      "a": "抽出",
+      "b": "拔出劍",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抽出」與「拔出劍」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-267",
+      "a": "拿起",
+      "b": "拾起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拿起」與「拾起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-268",
+      "a": "撿起",
+      "b": "拾起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「撿起」與「拾起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-269",
+      "a": "拾起",
+      "b": "撿了起來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拾起」與「撿了起來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-270",
+      "a": "抓住",
+      "b": "握住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抓住」與「握住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-271",
+      "a": "抓住",
+      "b": "抓緊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抓住」與「抓緊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-272",
+      "a": "緊握",
+      "b": "握緊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「緊握」與「握緊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-273",
+      "a": "握著",
+      "b": "拿著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「握著」與「拿著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-274",
+      "a": "拿著",
+      "b": "手持",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拿著」與「手持」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-275",
+      "a": "手裡拿著",
+      "b": "握在手中",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「手裡拿著」與「握在手中」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-276",
+      "a": "放下",
+      "b": "擱下",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「放下」與「擱下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-277",
+      "a": "放置",
+      "b": "安放",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「放置」與「安放」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-278",
+      "a": "扔出",
+      "b": "投擲",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「扔出」與「投擲」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-279",
+      "a": "投擲",
+      "b": "拋出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「投擲」與「拋出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-280",
+      "a": "拋棄",
+      "b": "丟棄",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拋棄」與「丟棄」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-281",
+      "a": "丟棄",
+      "b": "扔掉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「丟棄」與「扔掉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-282",
+      "a": "交給",
+      "b": "遞給",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「交給」與「遞給」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-283",
+      "a": "遞交",
+      "b": "交給",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「遞交」與「交給」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-284",
+      "a": "贈送",
+      "b": "送給",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「贈送」與「送給」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-285",
+      "a": "收下",
+      "b": "接受",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「收下」與「接受」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-286",
+      "a": "接受",
+      "b": "收下了",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「接受」與「收下了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-287",
+      "a": "獲得",
+      "b": "取得",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「獲得」與「取得」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-288",
+      "a": "奪取",
+      "b": "搶走",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「奪取」與「搶走」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-289",
+      "a": "搶奪",
+      "b": "搶走",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「搶奪」與「搶走」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-290",
+      "a": "偷盜",
+      "b": "偷走",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「偷盜」與「偷走」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-291",
+      "a": "竊取",
+      "b": "偷走",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「竊取」與「偷走」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-292",
+      "a": "收藏",
+      "b": "保存",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「收藏」與「保存」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-293",
+      "a": "保存",
+      "b": "保留",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「保存」與「保留」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-294",
+      "a": "保管",
+      "b": "保存",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「保管」與「保存」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-295",
+      "a": "收集",
+      "b": "搜集",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「收集」與「搜集」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-296",
+      "a": "蒐集",
+      "b": "收集",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「蒐集」與「收集」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-297",
+      "a": "聚集",
+      "b": "匯集",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「聚集」與「匯集」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-298",
+      "a": "匯聚",
+      "b": "聚集",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「匯聚」與「聚集」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-299",
+      "a": "集合",
+      "b": "聚集在一起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「集合」與「聚集在一起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-300",
+      "a": "分散",
+      "b": "散開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「分散」與「散開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-301",
+      "a": "分離",
+      "b": "分開",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「分離」與「分開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-302",
+      "a": "分開",
+      "b": "拆散",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「分開」與「拆散」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-303",
+      "a": "連接",
+      "b": "連在一起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「連接」與「連在一起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-304",
+      "a": "結合",
+      "b": "合在一起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「結合」與「合在一起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-305",
+      "a": "合併",
+      "b": "合成一個",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「合併」與「合成一個」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-306",
+      "a": "混合",
+      "b": "摻在一起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「混合」與「摻在一起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-307",
+      "a": "攜手",
+      "b": "合作",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「攜手」與「合作」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-308",
+      "a": "包圍",
+      "b": "圍住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「包圍」與「圍住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-309",
+      "a": "圍困",
+      "b": "困住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「圍困」與「困住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-310",
+      "a": "包圍",
+      "b": "團團圍住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「包圍」與「團團圍住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-311",
+      "a": "打開",
+      "b": "開啟",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「打開」與「開啟」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-312",
+      "a": "打開",
+      "b": "揭開",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「打開」與「揭開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-313",
+      "a": "關閉",
+      "b": "關上",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「關閉」與「關上」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-314",
+      "a": "封閉",
+      "b": "封鎖",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「封閉」與「封鎖」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-315",
+      "a": "鎖上",
+      "b": "上了鎖",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「鎖上」與「上了鎖」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-316",
+      "a": "推開",
+      "b": "推了開去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「推開」與「推了開去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-317",
+      "a": "拉扯",
+      "b": "拽著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拉扯」與「拽著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-318",
+      "a": "拖著",
+      "b": "拉著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「拖著」與「拉著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-319",
+      "a": "抬起",
+      "b": "舉起",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抬起」與「舉起」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-320",
+      "a": "舉起",
+      "b": "高舉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「舉起」與「高舉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-321",
+      "a": "揮動",
+      "b": "搖擺",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「揮動」與「搖擺」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-322",
+      "a": "搖晃",
+      "b": "晃動",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「搖晃」與「晃動」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-323",
+      "a": "顫抖",
+      "b": "發抖",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「顫抖」與「發抖」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-324",
+      "a": "顫抖",
+      "b": "哆嗦",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「顫抖」與「哆嗦」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-325",
+      "a": "顫抖",
+      "b": "戰慄",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「顫抖」與「戰慄」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-326",
+      "a": "擁抱",
+      "b": "摟住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「擁抱」與「摟住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-327",
+      "a": "親吻",
+      "b": "親了一下",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「親吻」與「親了一下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-328",
+      "a": "撫摸",
+      "b": "輕撫",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「撫摸」與「輕撫」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-329",
+      "a": "觸摸",
+      "b": "摸了摸",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「觸摸」與「摸了摸」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-330",
+      "a": "擦拭",
+      "b": "擦了擦",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「擦拭」與「擦了擦」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-331",
+      "a": "清洗",
+      "b": "洗刷",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「清洗」與「洗刷」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-332",
+      "a": "洗滌",
+      "b": "清洗",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「洗滌」與「清洗」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-333",
+      "a": "整理",
+      "b": "收拾",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「整理」與「收拾」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-334",
+      "a": "收拾",
+      "b": "拾掇",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「收拾」與「拾掇」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-335",
+      "a": "修理",
+      "b": "修復",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「修理」與「修復」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-336",
+      "a": "修補",
+      "b": "補好",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「修補」與「補好」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-337",
+      "a": "建造",
+      "b": "修建",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「建造」與「修建」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-338",
+      "a": "創造",
+      "b": "創立",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「創造」與「創立」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-339",
+      "a": "製作",
+      "b": "製造",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「製作」與「製造」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-340",
+      "a": "購買",
+      "b": "買下",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「購買」與「買下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-341",
+      "a": "出售",
+      "b": "賣掉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「出售」與「賣掉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-342",
+      "a": "販賣",
+      "b": "出售",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「販賣」與「出售」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-343",
+      "a": "交換",
+      "b": "互換",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「交換」與「互換」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-344",
+      "a": "歸還",
+      "b": "還給",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「歸還」與「還給」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-345",
+      "a": "償還",
+      "b": "還清",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「償還」與「還清」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-346",
+      "a": "吃掉",
+      "b": "吞下",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「吃掉」與「吞下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-347",
+      "a": "吞嚥",
+      "b": "吞了下去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「吞嚥」與「吞了下去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-348",
+      "a": "咀嚼",
+      "b": "咬嚼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「咀嚼」與「咬嚼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-349",
+      "a": "品嘗",
+      "b": "品嚐",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「品嘗」與「品嚐」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-350",
+      "a": "喝下",
+      "b": "飲下",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「喝下」與「飲下」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-351",
+      "a": "飲用",
+      "b": "喝了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「飲用」與「喝了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-352",
+      "a": "烹煮",
+      "b": "烹調",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「烹煮」與「烹調」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-353",
+      "a": "哭泣",
+      "b": "哭了起來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「哭泣」與「哭了起來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-354",
+      "a": "哭泣",
+      "b": "流淚",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「哭泣」與「流淚」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-355",
+      "a": "流淚",
+      "b": "掉眼淚",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「流淚」與「掉眼淚」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-356",
+      "a": "痛哭",
+      "b": "嚎啕大哭",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「痛哭」與「嚎啕大哭」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-357",
+      "a": "微笑",
+      "b": "笑了笑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「微笑」與「笑了笑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-358",
+      "a": "大笑",
+      "b": "哈哈大笑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「大笑」與「哈哈大笑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-359",
+      "a": "哈哈大笑",
+      "b": "大笑起來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「哈哈大笑」與「大笑起來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-360",
+      "a": "苦笑",
+      "b": "無奈地笑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「苦笑」與「無奈地笑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-361",
+      "a": "驚訝",
+      "b": "吃驚",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「驚訝」與「吃驚」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-362",
+      "a": "吃驚",
+      "b": "驚愕",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「吃驚」與「驚愕」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-363",
+      "a": "震驚",
+      "b": "大吃一驚",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「震驚」與「大吃一驚」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-364",
+      "a": "驚恐",
+      "b": "害怕",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「驚恐」與「害怕」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-365",
+      "a": "害怕",
+      "b": "恐懼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「害怕」與「恐懼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-366",
+      "a": "恐懼",
+      "b": "畏懼",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「恐懼」與「畏懼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-367",
+      "a": "憤怒",
+      "b": "生氣",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「憤怒」與「生氣」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-368",
+      "a": "生氣",
+      "b": "發怒",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「生氣」與「發怒」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-369",
+      "a": "惱怒",
+      "b": "生氣",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「惱怒」與「生氣」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-370",
+      "a": "悲傷",
+      "b": "難過",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「悲傷」與「難過」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-371",
+      "a": "難過",
+      "b": "傷心",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「難過」與「傷心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-372",
+      "a": "哀傷",
+      "b": "悲傷",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「哀傷」與「悲傷」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-373",
+      "a": "痛苦",
+      "b": "難受",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「痛苦」與「難受」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-374",
+      "a": "高興",
+      "b": "開心",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「高興」與「開心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-375",
+      "a": "喜悅",
+      "b": "高興",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「喜悅」與「高興」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-376",
+      "a": "歡喜",
+      "b": "開心",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「歡喜」與「開心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-377",
+      "a": "興奮",
+      "b": "激動",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「興奮」與「激動」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-378",
+      "a": "著急",
+      "b": "焦急",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「著急」與「焦急」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-379",
+      "a": "焦急",
+      "b": "焦慮",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「焦急」與「焦慮」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-380",
+      "a": "擔心",
+      "b": "憂心",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「擔心」與「憂心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-381",
+      "a": "擔心",
+      "b": "擔憂",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「擔心」與「擔憂」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-382",
+      "a": "憂慮",
+      "b": "擔心",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「憂慮」與「擔心」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-383",
+      "a": "緊張",
+      "b": "不安",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「緊張」與「不安」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-384",
+      "a": "不安",
+      "b": "忐忑",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「不安」與「忐忑」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-385",
+      "a": "放鬆",
+      "b": "鬆了一口氣",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「放鬆」與「鬆了一口氣」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-386",
+      "a": "放鬆",
+      "b": "輕鬆下來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「放鬆」與「輕鬆下來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-387",
+      "a": "後悔",
+      "b": "懊悔",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「後悔」與「懊悔」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-388",
+      "a": "後悔",
+      "b": "悔恨",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「後悔」與「悔恨」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-389",
+      "a": "尷尬",
+      "b": "窘迫",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「尷尬」與「窘迫」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-390",
+      "a": "孤獨",
+      "b": "寂寞",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「孤獨」與「寂寞」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-391",
+      "a": "想念",
+      "b": "思念",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「想念」與「思念」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-392",
+      "a": "懷念",
+      "b": "思念",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「懷念」與「思念」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-393",
+      "a": "喜歡",
+      "b": "喜愛",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「喜歡」與「喜愛」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-394",
+      "a": "喜愛",
+      "b": "熱愛",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「喜愛」與「熱愛」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-395",
+      "a": "討厭",
+      "b": "厭惡",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「討厭」與「厭惡」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-396",
+      "a": "厭惡",
+      "b": "反感",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「厭惡」與「反感」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-397",
+      "a": "憎恨",
+      "b": "痛恨",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「憎恨」與「痛恨」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-398",
+      "a": "仇恨",
+      "b": "恨之入骨",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「仇恨」與「恨之入骨」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-399",
+      "a": "嫉妒",
+      "b": "妒忌",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「嫉妒」與「妒忌」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-400",
+      "a": "羨慕",
+      "b": "豔羨",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「羨慕」與「豔羨」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-401",
+      "a": "崇拜",
+      "b": "敬仰",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「崇拜」與「敬仰」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-402",
+      "a": "尊敬",
+      "b": "敬重",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「尊敬」與「敬重」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-403",
+      "a": "憐憫",
+      "b": "同情",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「憐憫」與「同情」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-404",
+      "a": "可憐",
+      "b": "同情",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「可憐」與「同情」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-405",
+      "a": "滿足",
+      "b": "滿意",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「滿足」與「滿意」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-406",
+      "a": "失望",
+      "b": "心灰意冷",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「失望」與「心灰意冷」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-407",
+      "a": "絕望",
+      "b": "失去希望",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「絕望」與「失去希望」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-408",
+      "a": "舒展",
+      "b": "展開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「舒展」與「展開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-409",
+      "a": "展開",
+      "b": "攤開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「展開」與「攤開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-410",
+      "a": "延伸",
+      "b": "伸展",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「延伸」與「伸展」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-411",
+      "a": "縮小",
+      "b": "變小",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「縮小」與「變小」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-412",
+      "a": "擴大",
+      "b": "變大",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「擴大」與「變大」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-413",
+      "a": "增加",
+      "b": "增多",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「增加」與「增多」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-414",
+      "a": "減少",
+      "b": "變少",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「減少」與「變少」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-415",
+      "a": "提高",
+      "b": "提升",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「提高」與「提升」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-416",
+      "a": "降低",
+      "b": "下降",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「降低」與「下降」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-417",
+      "a": "改變",
+      "b": "變得不同",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「改變」與「變得不同」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-418",
+      "a": "變化",
+      "b": "改變",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「變化」與「改變」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-419",
+      "a": "消失",
+      "b": "不見了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「消失」與「不見了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-420",
+      "a": "消失",
+      "b": "無影無蹤",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「消失」與「無影無蹤」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-421",
+      "a": "出現",
+      "b": "現身",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「出現」與「現身」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-422",
+      "a": "顯現",
+      "b": "出現",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「顯現」與「出現」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-423",
+      "a": "浮現",
+      "b": "顯露出來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「浮現」與「顯露出來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-424",
+      "a": "露出",
+      "b": "顯露出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「露出」與「顯露出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-425",
+      "a": "閃耀",
+      "b": "閃爍",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「閃耀」與「閃爍」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-426",
+      "a": "發光",
+      "b": "發亮",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「發光」與「發亮」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-427",
+      "a": "照亮",
+      "b": "照耀",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「照亮」與「照耀」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-428",
+      "a": "熄滅",
+      "b": "滅了",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「熄滅」與「滅了」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-429",
+      "a": "爆炸",
+      "b": "炸開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「爆炸」與「炸開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-430",
+      "a": "冒出",
+      "b": "湧出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「冒出」與「湧出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-431",
+      "a": "流出",
+      "b": "流淌出來",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「流出」與「流淌出來」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-432",
+      "a": "湧出",
+      "b": "噴出",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「湧出」與「噴出」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-433",
+      "a": "瀰漫",
+      "b": "散開",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「瀰漫」與「散開」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-434",
+      "a": "飄散",
+      "b": "散去",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「飄散」與「散去」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-435",
+      "a": "瀰漫",
+      "b": "充滿",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「瀰漫」與「充滿」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-436",
+      "a": "充滿",
+      "b": "填滿",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「充滿」與「填滿」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-437",
+      "a": "覆蓋",
+      "b": "蓋住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「覆蓋」與「蓋住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-438",
+      "a": "遮蔽",
+      "b": "擋住",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「遮蔽」與「擋住」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-439",
+      "a": "遮住",
+      "b": "擋住視線",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「遮住」與「擋住視線」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-440",
+      "a": "隔絕",
+      "b": "隔離",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「隔絕」與「隔離」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-441",
+      "a": "堆積",
+      "b": "堆疊",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「堆積」與「堆疊」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-442",
+      "a": "累積",
+      "b": "積累",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「累積」與「積累」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-443",
+      "a": "消耗",
+      "b": "耗費",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「消耗」與「耗費」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-444",
+      "a": "浪費",
+      "b": "白白耗費",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「浪費」與「白白耗費」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-445",
+      "a": "節省",
+      "b": "節約",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「節省」與「節約」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-446",
+      "a": "限制",
+      "b": "約束",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「限制」與「約束」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-447",
+      "a": "控制",
+      "b": "掌控",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「控制」與「掌控」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-448",
+      "a": "統治",
+      "b": "支配",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「統治」與「支配」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-449",
+      "a": "服從",
+      "b": "聽從",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「服從」與「聽從」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-450",
+      "a": "遵從",
+      "b": "遵守",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「遵從」與「遵守」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-451",
+      "a": "違反",
+      "b": "違背",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「違反」與「違背」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-452",
+      "a": "背叛",
+      "b": "出賣",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「背叛」與「出賣」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-453",
+      "a": "反抗",
+      "b": "抵抗",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「反抗」與「抵抗」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-454",
+      "a": "抵抗",
+      "b": "抗拒",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「抵抗」與「抗拒」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-455",
+      "a": "屈服",
+      "b": "妥協",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「屈服」與「妥協」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-456",
+      "a": "投降",
+      "b": "認輸",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「投降」與「認輸」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-457",
+      "a": "認輸",
+      "b": "承認失敗",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「認輸」與「承認失敗」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-458",
+      "a": "競爭",
+      "b": "爭奪",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「競爭」與「爭奪」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-459",
+      "a": "爭奪",
+      "b": "搶奪",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「爭奪」與「搶奪」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-460",
+      "a": "爭吵",
+      "b": "吵架",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「爭吵」與「吵架」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-461",
+      "a": "爭吵",
+      "b": "爭執",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「爭吵」與「爭執」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-462",
+      "a": "爭論",
+      "b": "爭辯",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「爭論」與「爭辯」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-463",
+      "a": "討論",
+      "b": "商議",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「討論」與「商議」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-464",
+      "a": "商議",
+      "b": "商量",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「商議」與「商量」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-465",
+      "a": "商量",
+      "b": "商討",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「商量」與「商討」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-466",
+      "a": "溝通",
+      "b": "交流",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「溝通」與「交流」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-467",
+      "a": "交流",
+      "b": "交換意見",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「交流」與「交換意見」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-468",
+      "a": "見面",
+      "b": "碰面",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「見面」與「碰面」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-469",
+      "a": "遇見",
+      "b": "碰到",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「遇見」與「碰到」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-470",
+      "a": "相遇",
+      "b": "碰面",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「相遇」與「碰面」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-471",
+      "a": "遇到",
+      "b": "遇見",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「遇到」與「遇見」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-472",
+      "a": "重逢",
+      "b": "再次見面",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「重逢」與「再次見面」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-473",
+      "a": "迎接",
+      "b": "歡迎",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「迎接」與「歡迎」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-474",
+      "a": "送別",
+      "b": "送行",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「送別」與「送行」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-475",
+      "a": "陪伴",
+      "b": "陪同",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「陪伴」與「陪同」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-476",
+      "a": "陪伴",
+      "b": "陪著",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「陪伴」與「陪著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-477",
+      "a": "依賴",
+      "b": "依靠",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「依賴」與「依靠」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-478",
+      "a": "依靠",
+      "b": "倚仗",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「依靠」與「倚仗」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-479",
+      "a": "學習",
+      "b": "習得",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「學習」與「習得」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-480",
+      "a": "學習",
+      "b": "研習",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「學習」與「研習」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-481",
+      "a": "練習",
+      "b": "操練",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「練習」與「操練」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-482",
+      "a": "練習",
+      "b": "訓練",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「練習」與「訓練」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-483",
+      "a": "鍛鍊",
+      "b": "鍛煉",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「鍛鍊」與「鍛煉」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-484",
+      "a": "修煉",
+      "b": "修行",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「修煉」與「修行」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-485",
+      "a": "教導",
+      "b": "教誨",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「教導」與「教誨」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-486",
+      "a": "傳授",
+      "b": "教給",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「傳授」與「教給」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-487",
+      "a": "指點",
+      "b": "指導",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「指點」與「指導」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-488",
+      "a": "模仿",
+      "b": "仿效",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「模仿」與「仿效」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-489",
+      "a": "試驗",
+      "b": "嘗試",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「試驗」與「嘗試」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-490",
+      "a": "試探",
+      "b": "測試",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「試探」與「測試」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-491",
+      "a": "選擇",
+      "b": "挑選",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「選擇」與「挑選」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-492",
+      "a": "挑選",
+      "b": "選取",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「挑選」與「選取」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-493",
+      "a": "比較",
+      "b": "對比",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「比較」與「對比」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-494",
+      "a": "衡量",
+      "b": "權衡",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「衡量」與「權衡」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-495",
+      "a": "計算",
+      "b": "估算",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「計算」與「估算」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-496",
+      "a": "分配",
+      "b": "分給",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「分配」與「分給」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-497",
+      "a": "分享",
+      "b": "分給大家",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「分享」與「分給大家」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-498",
+      "a": "擁有",
+      "b": "持有",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「擁有」與「持有」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-499",
+      "a": "欠缺",
+      "b": "缺少",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「欠缺」與「缺少」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-500",
+      "a": "缺乏",
+      "b": "不足",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「缺乏」與「不足」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-501",
+      "a": "需要",
+      "b": "需求",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「需要」與「需求」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-502",
+      "a": "希望",
+      "b": "期盼",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「希望」與「期盼」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-503",
+      "a": "期盼",
+      "b": "盼望",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「期盼」與「盼望」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-504",
+      "a": "期待",
+      "b": "盼著",
+      "max_gap": 12,
+      "confidence": "low",
+      "suggestion": "確認「期待」與「盼著」是否只表達同一動作；若是，保留其一。"
+    },
+    {
+      "id": "dup-505",
+      "a": "渴望",
+      "b": "渴求",
+      "max_gap": 16,
+      "confidence": "medium",
+      "suggestion": "確認「渴望」與「渴求」是否只表達同一動作；若是，保留其一。"
+    }
+  ],
+  "fixed_patterns": [
+    {
+      "id": "red-001",
+      "regex": "大約[^，,。！？；]{0,8}左右",
+      "suggestion": "約數只保留一個",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-002",
+      "regex": "大概[^，,。！？；]{0,8}左右",
+      "suggestion": "約數只保留一個",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-003",
+      "regex": "大約[^，,。！？；]{0,8}上下",
+      "suggestion": "約數只保留一個",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-004",
+      "regex": "大概[^，,。！？；]{0,8}上下",
+      "suggestion": "約數只保留一個",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-005",
+      "regex": "可能[^，,。！？；]{0,6}也許",
+      "suggestion": "刪去重複的推測詞",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-006",
+      "regex": "也許[^，,。！？；]{0,6}可能",
+      "suggestion": "刪去重複的推測詞",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-007",
+      "regex": "或許[^，,。！？；]{0,6}也許",
+      "suggestion": "刪去重複的推測詞",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-008",
+      "regex": "幾乎[^，,。！？；]{0,4}差一點",
+      "suggestion": "刪去重複的程度詞",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-009",
+      "regex": "差點[^，,。！？；]{0,4}幾乎",
+      "suggestion": "刪去重複的程度詞",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-010",
+      "regex": "恐怕[^，,。！？；]{0,4}也許",
+      "suggestion": "刪去重複的推測詞",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-011",
+      "regex": "凱旋歸來",
+      "suggestion": "凱旋已含歸來之意",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-012",
+      "regex": "忍俊不禁地?笑",
+      "suggestion": "忍俊不禁已含發笑之意",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-013",
+      "regex": "不禁忍俊不禁",
+      "suggestion": "刪去重複成分",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-014",
+      "regex": "首次首次",
+      "suggestion": "刪去重複文字",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-015",
+      "regex": "第一次初次",
+      "suggestion": "第一次或初次",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-016",
+      "regex": "初次第一次",
+      "suggestion": "第一次或初次",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-017",
+      "regex": "破天荒第[一1]次",
+      "suggestion": "破天荒或第一次",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-018",
+      "regex": "生平第一次初次",
+      "suggestion": "刪去重複成分",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-019",
+      "regex": "事先預習",
+      "suggestion": "預習",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-020",
+      "regex": "預先準備好了準備",
+      "suggestion": "準備好",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-021",
+      "regex": "事先預言",
+      "suggestion": "預言",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-022",
+      "regex": "提前預感",
+      "suggestion": "預感",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-023",
+      "regex": "過後後悔",
+      "suggestion": "後悔",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-024",
+      "regex": "完完全全全部",
+      "suggestion": "全部",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-025",
+      "regex": "全部都全",
+      "suggestion": "全部",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-026",
+      "regex": "全部所有",
+      "suggestion": "全部或所有",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-027",
+      "regex": "所有全部",
+      "suggestion": "所有或全部",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-028",
+      "regex": "大家每個人都",
+      "suggestion": "大家或每個人",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-029",
+      "regex": "眾人大家",
+      "suggestion": "眾人或大家",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-030",
+      "regex": "每個人人都",
+      "suggestion": "每個人",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-031",
+      "regex": "唯一僅有",
+      "suggestion": "唯一或僅有",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-032",
+      "regex": "唯一的一個唯一",
+      "suggestion": "唯一",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-033",
+      "regex": "非常極其",
+      "suggestion": "非常或極其",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-034",
+      "regex": "極其非常",
+      "suggestion": "極其或非常",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-035",
+      "regex": "十分非常",
+      "suggestion": "十分或非常",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-036",
+      "regex": "非常十分",
+      "suggestion": "非常或十分",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-037",
+      "regex": "格外特別地?",
+      "suggestion": "格外或特別",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-038",
+      "regex": "相當非常",
+      "suggestion": "相當或非常",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-039",
+      "regex": "特別格外",
+      "suggestion": "特別或格外",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-040",
+      "regex": "極其極度",
+      "suggestion": "極其或極度",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-041",
+      "regex": "最頂級的最高",
+      "suggestion": "最頂級",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-042",
+      "regex": "最高的頂點",
+      "suggestion": "頂點",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-043",
+      "regex": "最後的結局",
+      "suggestion": "結局",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-044",
+      "regex": "最終的結局",
+      "suggestion": "結局",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-045",
+      "regex": "突然忽然",
+      "suggestion": "突然或忽然",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-046",
+      "regex": "忽然突然",
+      "suggestion": "忽然或突然",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-047",
+      "regex": "立刻馬上",
+      "suggestion": "立刻或馬上",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-048",
+      "regex": "馬上立刻",
+      "suggestion": "馬上或立刻",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-049",
+      "regex": "立刻立即",
+      "suggestion": "立刻或立即",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-050",
+      "regex": "立即馬上",
+      "suggestion": "立即或馬上",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-051",
+      "regex": "趕緊連忙",
+      "suggestion": "趕緊或連忙",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-052",
+      "regex": "連忙趕緊",
+      "suggestion": "連忙或趕緊",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-053",
+      "regex": "急忙趕緊",
+      "suggestion": "急忙或趕緊",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-054",
+      "regex": "再次重新",
+      "suggestion": "再次或重新",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-055",
+      "regex": "重新再次",
+      "suggestion": "重新或再次",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-056",
+      "regex": "又再次",
+      "suggestion": "又或再次",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-057",
+      "regex": "再一次重新",
+      "suggestion": "重新或再一次",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-058",
+      "regex": "常常經常",
+      "suggestion": "常常或經常",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-059",
+      "regex": "經常常常",
+      "suggestion": "經常或常常",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-060",
+      "regex": "總是一直",
+      "suggestion": "總是或一直",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-061",
+      "regex": "一直始終",
+      "suggestion": "一直或始終",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-062",
+      "regex": "始終一直",
+      "suggestion": "始終或一直",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-063",
+      "regex": "從來不曾從未",
+      "suggestion": "從未",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-064",
+      "regex": "現在目前",
+      "suggestion": "現在或目前",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-065",
+      "regex": "目前現在",
+      "suggestion": "目前或現在",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-066",
+      "regex": "現階段目前",
+      "suggestion": "現階段或目前",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-067",
+      "regex": "過去以前",
+      "suggestion": "過去或以前",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-068",
+      "regex": "以前過去",
+      "suggestion": "以前或過去",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-069",
+      "regex": "未來將來",
+      "suggestion": "未來或將來",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-070",
+      "regex": "將來未來",
+      "suggestion": "將來或未來",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-071",
+      "regex": "接下來之後",
+      "suggestion": "之後或接下來",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-072",
+      "regex": "然後接著",
+      "suggestion": "然後或接著",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-073",
+      "regex": "接著然後",
+      "suggestion": "接著或然後",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-074",
+      "regex": "於是因此",
+      "suggestion": "於是或因此",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-075",
+      "regex": "親眼目睹",
+      "suggestion": "目睹或親眼看見",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-076",
+      "regex": "親口口述",
+      "suggestion": "口述或親口說",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-077",
+      "regex": "親手親手",
+      "suggestion": "刪去重複文字",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-078",
+      "regex": "共同一起",
+      "suggestion": "共同或一起",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-079",
+      "regex": "一起共同",
+      "suggestion": "一起或共同",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-080",
+      "regex": "一起合作共同",
+      "suggestion": "一起合作",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-081",
+      "regex": "互相彼此",
+      "suggestion": "互相或彼此",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-082",
+      "regex": "彼此互相",
+      "suggestion": "彼此或互相",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-083",
+      "regex": "相互彼此",
+      "suggestion": "相互或彼此",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-084",
+      "regex": "獨自一個人單獨",
+      "suggestion": "獨自一人",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-085",
+      "regex": "單單獨自",
+      "suggestion": "獨自",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-086",
+      "regex": "白白浪費",
+      "suggestion": "浪費",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-087",
+      "regex": "無謂的浪費",
+      "suggestion": "浪費",
+      "confidence": "low"
+    },
+    {
+      "id": "red-088",
+      "regex": "多餘的贅言",
+      "suggestion": "贅言",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-089",
+      "regex": "無用的廢話",
+      "suggestion": "廢話",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-090",
+      "regex": "虛假的假象",
+      "suggestion": "假象",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-091",
+      "regex": "真正的真相",
+      "suggestion": "真相",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-092",
+      "regex": "活生生的生靈",
+      "suggestion": "生靈",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-093",
+      "regex": "許多眾多",
+      "suggestion": "許多或眾多",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-094",
+      "regex": "眾多許多",
+      "suggestion": "眾多或許多",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-095",
+      "regex": "形形色色各種",
+      "suggestion": "形形色色或各種",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-096",
+      "regex": "各種形形色色",
+      "suggestion": "各種或形形色色",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-097",
+      "regex": "涉及[到及]",
+      "suggestion": "涉及",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-098",
+      "regex": "訴諸於",
+      "suggestion": "訴諸",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-099",
+      "regex": "付諸於",
+      "suggestion": "付諸",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-100",
+      "regex": "見諸於",
+      "suggestion": "見諸",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-101",
+      "regex": "來源來自",
+      "suggestion": "來自",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-102",
+      "regex": "原因是因為",
+      "suggestion": "原因是或因為",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-103",
+      "regex": "理由是因為",
+      "suggestion": "理由是或因為",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-104",
+      "regex": "目的是為了",
+      "suggestion": "目的是或為了",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-105",
+      "regex": "心裡暗自心想",
+      "suggestion": "心想",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-106",
+      "regex": "心中暗想心裡",
+      "suggestion": "暗想",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-107",
+      "regex": "心裡想著心想",
+      "suggestion": "心想",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-108",
+      "regex": "暗自在心裡",
+      "suggestion": "暗自或在心裡",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-109",
+      "regex": "心中心裡",
+      "suggestion": "心中或心裡",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-110",
+      "regex": "用眼睛親眼",
+      "suggestion": "親眼",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-111",
+      "regex": "用耳朵親耳",
+      "suggestion": "親耳",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-112",
+      "regex": "忍痛忍受",
+      "suggestion": "忍受或忍痛",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-113",
+      "regex": "屍體的死人",
+      "suggestion": "屍體",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-114",
+      "regex": "死亡身亡",
+      "suggestion": "死亡或身亡",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-115",
+      "regex": "已經早已",
+      "suggestion": "早已或已經",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-116",
+      "regex": "早已已經",
+      "suggestion": "早已或已經",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-117",
+      "regex": "已經已然",
+      "suggestion": "已經或已然",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-118",
+      "regex": "尚未還沒",
+      "suggestion": "尚未或還沒",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-119",
+      "regex": "還沒尚未",
+      "suggestion": "還沒或尚未",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-120",
+      "regex": "完全徹底",
+      "suggestion": "完全或徹底",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-121",
+      "regex": "徹底完全",
+      "suggestion": "徹底或完全",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-122",
+      "regex": "根本完全不",
+      "suggestion": "根本不或完全不",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-123",
+      "regex": "絕對一定",
+      "suggestion": "絕對或一定",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-124",
+      "regex": "一定必定",
+      "suggestion": "一定或必定",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-125",
+      "regex": "必定一定",
+      "suggestion": "必定或一定",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-126",
+      "regex": "肯定一定會",
+      "suggestion": "肯定會或一定會",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-127",
+      "regex": "如果假如",
+      "suggestion": "如果或假如",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-128",
+      "regex": "假如如果",
+      "suggestion": "假如或如果",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-129",
+      "regex": "突然間突然",
+      "suggestion": "突然間",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-130",
+      "regex": "在這同時同時",
+      "suggestion": "同時",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-131",
+      "regex": "默默地沉默不語",
+      "suggestion": "沉默不語",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-132",
+      "regex": "非常好極了",
+      "suggestion": "好極了",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-133",
+      "regex": "不由自主地不禁",
+      "suggestion": "不由自主或禁不住",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-134",
+      "regex": "不禁不由得",
+      "suggestion": "不禁或不由得",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-135",
+      "regex": "無意間無意",
+      "suggestion": "無意間",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-136",
+      "regex": "故意有意地",
+      "suggestion": "故意或有意",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-137",
+      "regex": "無意的偶然",
+      "suggestion": "偶然",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-138",
+      "regex": "過高的奢望",
+      "suggestion": "奢望",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-139",
+      "regex": "難言之隱的苦衷",
+      "suggestion": "難言之隱或苦衷",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-140",
+      "regex": "我的寒舍",
+      "suggestion": "寒舍",
+      "confidence": "low"
+    },
+    {
+      "id": "red-141",
+      "regex": "我的舍弟",
+      "suggestion": "舍弟",
+      "confidence": "low"
+    },
+    {
+      "id": "red-142",
+      "regex": "我的家父",
+      "suggestion": "家父",
+      "confidence": "low"
+    },
+    {
+      "id": "red-143",
+      "regex": "我的拙作",
+      "suggestion": "拙作",
+      "confidence": "low"
+    },
+    {
+      "id": "red-144",
+      "regex": "我的貴姓",
+      "suggestion": "貴姓",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-145",
+      "regex": "心裡感到心痛",
+      "suggestion": "感到心痛",
+      "confidence": "medium"
+    },
+    {
+      "id": "red-146",
+      "regex": "一絲一絲一絲",
+      "suggestion": "刪去重複文字",
+      "confidence": "medium"
+    }
+  ],
+  "notes": [
+    "pairs 不分先後；兩個匹配不可重疊。",
+    "同一詞若被另一個詞包含，只在兩個不同位置各自出現時才算共現。"
+  ]
+}

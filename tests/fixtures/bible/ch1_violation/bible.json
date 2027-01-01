@@ -1,0 +1,174 @@
+{
+  "schema_version": "diaolong-bible-v1",
+  "work": {
+    "title": "合成測試作品",
+    "slug": "synthetic",
+    "genre": "",
+    "author": "",
+    "planned_chapters": null,
+    "logline": "",
+    "rating": ""
+  },
+  "characters": [
+    {
+      "id": "CH01",
+      "name": "林昭陽",
+      "aliases": [],
+      "role": "主角",
+      "age": 24,
+      "gender": "男",
+      "appearance": "黑短髮，右腕內側有一道月牙淺疤",
+      "appearance_traits": [
+        "右腕內側有一道月牙淺疤"
+      ],
+      "personality": "溫和務實",
+      "speech_habits": [],
+      "ability_caps": "",
+      "identity": "宵夜攤主",
+      "valid_from": 0,
+      "valid_to": null,
+      "versions": [
+        {
+          "version": 1,
+          "valid_from": 0,
+          "valid_to": null,
+          "changed_at_chapter": null,
+          "note": "初版設定"
+        }
+      ]
+    },
+    {
+      "id": "CH02",
+      "name": "許伯",
+      "aliases": [
+        "許長青"
+      ],
+      "role": "長輩",
+      "age": 68,
+      "gender": "男",
+      "appearance": "左手永遠戴著一隻深灰棉線手套",
+      "appearance_traits": [
+        "左手永遠戴著一隻深灰棉線手套"
+      ],
+      "personality": "",
+      "speech_habits": [],
+      "ability_caps": "",
+      "identity": "退休保全",
+      "valid_from": 0,
+      "valid_to": null,
+      "versions": [
+        {
+          "version": 1,
+          "valid_from": 0,
+          "valid_to": null,
+          "changed_at_chapter": null,
+          "note": "初版設定"
+        }
+      ]
+    },
+    {
+      "id": "CH03",
+      "name": "阿灶",
+      "aliases": [],
+      "role": "靈獸",
+      "age": null,
+      "gender": "",
+      "appearance": "右後腿缺損，左耳有剪耳缺口",
+      "appearance_traits": [
+        "右後腿缺損",
+        "左耳有剪耳缺口"
+      ],
+      "personality": "",
+      "speech_habits": [],
+      "ability_caps": "",
+      "identity": "三花貓",
+      "valid_from": 0,
+      "valid_to": null,
+      "versions": [
+        {
+          "version": 1,
+          "valid_from": 0,
+          "valid_to": null,
+          "changed_at_chapter": null,
+          "note": "初版設定"
+        }
+      ]
+    }
+  ],
+  "world_rules": [
+    {
+      "id": "WR01",
+      "title": "灶火之道",
+      "rule": "灶火烹調必須使用真實人間食材，不能批量生產。",
+      "category": "world",
+      "details": [],
+      "valid_from": 0,
+      "valid_to": null,
+      "versions": [
+        {
+          "version": 1,
+          "valid_from": 0,
+          "valid_to": null,
+          "changed_at_chapter": null,
+          "note": "初版設定"
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "timeline": [],
+  "geography": [],
+  "items": [
+    {
+      "id": "IT01",
+      "name": "回春丹",
+      "aliases": [],
+      "owner": "林昭陽",
+      "state": "完好",
+      "description": "療傷用的丹藥",
+      "traits": [],
+      "valid_from": 0,
+      "valid_to": null,
+      "versions": [
+        {
+          "version": 1,
+          "valid_from": 0,
+          "valid_to": null,
+          "changed_at_chapter": null,
+          "note": "初版設定"
+        }
+      ]
+    },
+    {
+      "id": "IT02",
+      "name": "裂紋砂鍋",
+      "aliases": [],
+      "owner": "林昭陽",
+      "state": "完好",
+      "description": "外婆留下的砂鍋",
+      "traits": [],
+      "valid_from": 0,
+      "valid_to": null,
+      "versions": [
+        {
+          "version": 1,
+          "valid_from": 0,
+          "valid_to": null,
+          "changed_at_chapter": null,
+          "note": "初版設定"
+        }
+      ]
+    }
+  ],
+  "foreshadowing": [],
+  "power_system": [],
+  "visual": {
+    "palette": [],
+    "aspect_ratio": "",
+    "spoiler_boundary": "",
+    "forbidden": [],
+    "notes": []
+  },
+  "model_sheets": [],
+  "sources": []
+}

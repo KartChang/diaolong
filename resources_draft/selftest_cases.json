@@ -1,0 +1,245 @@
+{
+  "description": "固定的 40 句自編測試句；在首次執行此測試前建立。G 為正確句，B 為錯誤或指代不明句。",
+  "cases": [
+    {
+      "id": "G01",
+      "input": "院子裡拴著一匹馬。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G02",
+      "input": "桌上點著一盞油燈。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G03",
+      "input": "他從腰間拔出一把長劍。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G04",
+      "input": "她盛了一碗熱粥。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G05",
+      "input": "皇后來到山腳下，梳理著自己的頭髮。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G06",
+      "input": "這是其他人的吉他，放在台灣的桌上。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G07",
+      "input": "因為河水暴漲，所以渡船停駛了。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G08",
+      "input": "雖然天很冷，但是他沒有穿外套。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G09",
+      "input": "她不但會煮飯，而且會修理門鎖。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G10",
+      "input": "阿明打開木箱，裡頭放著一封信。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G11",
+      "input": "哥哥走進廚房，他立刻洗了手。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G12",
+      "input": "三人搭乘一艘漁船離開港口。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G13",
+      "input": "橋下有兩條小魚游來游去。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G14",
+      "input": "他先關上門，再吹熄蠟燭。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G15",
+      "input": "天空飄著幾朵白雲。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G16",
+      "input": "孩子們排成一列，慢慢地走進教室。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G17",
+      "input": "她等了大約十分鐘。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G18",
+      "input": "這一路上的風景非常漂亮。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G19",
+      "input": "他沒有回答，只是輕輕點頭。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "G20",
+      "input": "弟弟把兩本書放進書包。",
+      "expected_flag": false,
+      "expected_category": null
+    },
+    {
+      "id": "B01",
+      "input": "院子裡拴著一張馬。",
+      "expected_flag": true,
+      "expected_category": "measure_words"
+    },
+    {
+      "id": "B02",
+      "input": "牆上掛著一匹燈。",
+      "expected_flag": true,
+      "expected_category": "measure_words"
+    },
+    {
+      "id": "B03",
+      "input": "桌上放著一艘書。",
+      "expected_flag": true,
+      "expected_category": "measure_words"
+    },
+    {
+      "id": "B04",
+      "input": "他捧著一頂蘋果走進大廳。",
+      "expected_flag": true,
+      "expected_category": "measure_words"
+    },
+    {
+      "id": "B05",
+      "input": "少年向老先生道謝，謝過他的幫忙。",
+      "expected_flag": true,
+      "expected_category": "synonym_dup"
+    },
+    {
+      "id": "B06",
+      "input": "他倒退了一步，向後退去。",
+      "expected_flag": true,
+      "expected_category": "synonym_dup"
+    },
+    {
+      "id": "B07",
+      "input": "她凝視著遠方，看著遠方的山。",
+      "expected_flag": true,
+      "expected_category": "synonym_dup"
+    },
+    {
+      "id": "B08",
+      "input": "他們等待了大約二十分鐘左右。",
+      "expected_flag": true,
+      "expected_category": "synonym_dup"
+    },
+    {
+      "id": "B09",
+      "input": "將軍凱旋歸來，全城都出來迎接。",
+      "expected_flag": true,
+      "expected_category": "synonym_dup"
+    },
+    {
+      "id": "B10",
+      "input": "雖然河面結冰，所以船夫仍然出門。",
+      "expected_flag": true,
+      "expected_category": "connective_misuse"
+    },
+    {
+      "id": "B11",
+      "input": "雨停了，於是所以大家走出屋子。",
+      "expected_flag": true,
+      "expected_category": "connective_misuse"
+    },
+    {
+      "id": "B12",
+      "input": "他不僅修好了屋頂，於是換了門。",
+      "expected_flag": true,
+      "expected_category": "connective_misuse"
+    },
+    {
+      "id": "B13",
+      "input": "他遲到的原因是因為錯過了公車。",
+      "expected_flag": true,
+      "expected_category": "connective_misuse"
+    },
+    {
+      "id": "B14",
+      "input": "街上的車馬穿流不息。",
+      "expected_flag": true,
+      "expected_category": "typos"
+    },
+    {
+      "id": "B15",
+      "input": "大家聽到消息後感到十分婉惜。",
+      "expected_flag": true,
+      "expected_category": "typos"
+    },
+    {
+      "id": "B16",
+      "input": "他们站在城门口。",
+      "expected_flag": true,
+      "expected_category": "simplified"
+    },
+    {
+      "id": "B17",
+      "input": "皇後站在宮殿前。",
+      "expected_flag": true,
+      "expected_category": "conversion_errors"
+    },
+    {
+      "id": "B18",
+      "input": "她累的站不起來。",
+      "expected_flag": true,
+      "expected_category": "de_particles"
+    },
+    {
+      "id": "B19",
+      "input": "哥哥遇見弟弟時，他把傘遞給了弟弟。",
+      "expected_flag": true,
+      "expected_category": "reference_ambiguity"
+    },
+    {
+      "id": "B20",
+      "input": "桌上擺著木箱和布袋，裡頭放著一枚戒指。",
+      "expected_flag": true,
+      "expected_category": "reference_ambiguity"
+    }
+  ]
+}

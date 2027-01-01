@@ -1,0 +1,525 @@
+{
+  "schema_version": "1.0",
+  "language": "zh-TW",
+  "description": "指代候選只用於決定是否送交 AI 或人工複查，不代表已確定有錯。",
+  "provenance": "依所列來源的一般規則與編寫者知識整理；並非逐條查證。標記僅供複查，不自動改文。",
+  "sources": {
+    "指代不明的病句類型": "https://www.newton.com.tw/wiki/%E8%AA%9E%E7%97%85",
+    "DQ：臺灣中文的「他」與「她」": "https://dq.yam.com/post/16367",
+    "病句知識：指代與邏輯": "https://www.mingyanjiaju.org/jiaoan/gaosanyuwenjiaoan/16322029221822731_3.htm"
+  },
+  "list_sources": {
+    "patterns": [
+      "指代不明的病句類型",
+      "DQ：臺灣中文的「他」與「她」",
+      "病句知識：指代與邏輯"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "container_location",
+      "terms": [
+        "上方",
+        "上邊",
+        "下方",
+        "下邊",
+        "內裡",
+        "內部",
+        "其中",
+        "前頭",
+        "外面",
+        "外頭",
+        "對面",
+        "後頭",
+        "旁邊",
+        "裏邊",
+        "裡邊",
+        "裡面",
+        "裡頭",
+        "附近"
+      ],
+      "regex": "上方|上邊|下方|下邊|內裡|內部|其中|前頭|外面|外頭|對面|後頭|旁邊|裏邊|裡邊|裡面|裡頭|附近",
+      "strategy": "multiple_or_missing",
+      "question": "這個方位詞指前文哪一個容器、物體或地點？",
+      "lookahead_sentences": 2,
+      "exclude_words": [
+        "外部人士",
+        "內部工作人員"
+      ],
+      "examples": {
+        "clear": "她打開一隻木箱，裡頭放著一封信。",
+        "needs_check": "桌上擺著木箱和布袋，裡頭放著一封信。"
+      },
+      "confidence": "low",
+      "candidate_categories": [
+        "物品",
+        "建築",
+        "食物",
+        "自然"
+      ]
+    },
+    {
+      "id": "place_demonstrative",
+      "terms": [
+        "彼處",
+        "某處",
+        "此地",
+        "該地",
+        "該處",
+        "這兒",
+        "這裡",
+        "這邊",
+        "那兒",
+        "那裡",
+        "那邊"
+      ],
+      "regex": "彼處|某處|此地|該地|該處|這兒|這裡|這邊|那兒|那裡|那邊",
+      "strategy": "multiple_or_missing",
+      "question": "這個地點指示詞的先行地點是什麼？",
+      "lookahead_sentences": 2,
+      "exclude_words": [
+        "某處所"
+      ],
+      "examples": {
+        "clear": "他們走進客棧，那裡十分暖和。",
+        "needs_check": "客棧旁邊有一座寺廟，那裡十分暖和。"
+      },
+      "confidence": "low",
+      "candidate_categories": [
+        "建築",
+        "自然"
+      ]
+    },
+    {
+      "id": "paired_reference",
+      "terms": [
+        "二者",
+        "互相",
+        "兩者",
+        "前者",
+        "彼此",
+        "後者",
+        "雙方"
+      ],
+      "regex": "二者|互相|兩者|前者|彼此|後者|雙方",
+      "strategy": "paired",
+      "question": "前文是否恰好提供兩個可對應的對象？",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "阿明帶來茶葉，小華帶來糕點，前者適合沖泡。",
+        "needs_check": "阿明、小華和阿德坐在桌邊，前者先開口。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "plural_pronoun",
+      "terms": [
+        "他們",
+        "她們",
+        "它們",
+        "牠們"
+      ],
+      "regex": "他們|她們|它們|牠們",
+      "strategy": "group",
+      "question": "這個複數代名詞指的是哪一群人或物？",
+      "lookahead_sentences": 2,
+      "exclude_words": [
+        "其他們"
+      ],
+      "examples": {
+        "clear": "一群士兵守在門前，他們沒有說話。",
+        "needs_check": "士兵和商人都看著村民，他們沒有說話。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "male_pronoun",
+      "terms": [
+        "他"
+      ],
+      "regex": "他",
+      "strategy": "person",
+      "question": "前文若有多位同性人物，請確認「他」指誰；若只有女性，請檢查是否用錯性別。",
+      "lookahead_sentences": 2,
+      "exclude_words": [
+        "其他",
+        "他人",
+        "他日",
+        "他鄉",
+        "他方",
+        "排他",
+        "別他人",
+        "吉他",
+        "利他",
+        "他國",
+        "他處",
+        "他物",
+        "他用",
+        "他者"
+      ],
+      "examples": {
+        "clear": "阿明推開門，他把傘收好。",
+        "needs_check": "阿明遇見阿德時，他正拿著傘。"
+      },
+      "confidence": "low",
+      "gender": "male"
+    },
+    {
+      "id": "female_pronoun",
+      "terms": [
+        "她"
+      ],
+      "regex": "她",
+      "strategy": "person",
+      "question": "前文若有多位女性，請確認「她」指誰；若人物性別不同，請檢查一致性。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "小華回到家，她立刻燒了水。",
+        "needs_check": "小華遇見小青，她立刻燒了水。"
+      },
+      "confidence": "low",
+      "gender": "female"
+    },
+    {
+      "id": "object_animal_pronoun",
+      "terms": [
+        "它",
+        "牠"
+      ],
+      "regex": "它|牠",
+      "strategy": "object",
+      "question": "確認代名詞指向的動物或物品，並檢查動物用字是否與全文一致。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "一隻貓跳上窗臺，牠蜷著身子睡著了。",
+        "needs_check": "貓和狗同時跳上窗臺，牠蜷著身子睡著了。"
+      },
+      "confidence": "low",
+      "candidate_categories": [
+        "物品",
+        "武器",
+        "動物",
+        "食物"
+      ]
+    },
+    {
+      "id": "event_reference",
+      "terms": [
+        "上述情況",
+        "如此一來",
+        "這件事情",
+        "這種情況",
+        "那件事情",
+        "那種情況",
+        "這件事",
+        "這樣做",
+        "那件事",
+        "那樣做",
+        "此事",
+        "這事",
+        "那事"
+      ],
+      "regex": "上述情況|如此一來|這件事情|這種情況|那件事情|那種情況|這件事|這樣做|那件事|那樣做|此事|這事|那事",
+      "strategy": "multiple_events",
+      "question": "前文有多個事件時，確認這個指示詞概括的是哪一件事。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "城門在半夜被撞破了，這件事驚動了全城。",
+        "needs_check": "城門被撞破，糧倉也被燒了，這件事驚動了全城。"
+      },
+      "confidence": "low",
+      "candidate_categories": []
+    },
+    {
+      "id": "object_demonstrative",
+      "terms": [
+        "這一項",
+        "這東西",
+        "那一項",
+        "那東西",
+        "此物",
+        "此物",
+        "該物",
+        "這些",
+        "這個",
+        "那些",
+        "那個"
+      ],
+      "regex": "這一項|這東西|那一項|那東西|此物|此物|該物|這些|這個|那些|那個",
+      "strategy": "bare_demonstrative",
+      "question": "指示詞沒有直接接名詞時，確認它指前文哪個對象。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "她拿起一枚戒指，說這個很漂亮。",
+        "needs_check": "她拿起戒指和項鍊，說這個很漂亮。"
+      },
+      "confidence": "low",
+      "candidate_categories": [
+        "物品",
+        "武器",
+        "食物",
+        "動物",
+        "光源"
+      ]
+    },
+    {
+      "id": "person_demonstrative",
+      "terms": [
+        "此人",
+        "此女",
+        "該人",
+        "該女",
+        "這人",
+        "這位",
+        "這名",
+        "那人",
+        "那位",
+        "那名"
+      ],
+      "regex": "此人|此女|該人|該女|這人|這位|這名|那人|那位|那名",
+      "strategy": "person",
+      "question": "確認人物指示詞對應前文哪一個人。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "一名道士走進院子，此人背著長劍。",
+        "needs_check": "道士和書生走進院子，此人背著長劍。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "reflexive",
+      "terms": [
+        "本人",
+        "自己",
+        "自身",
+        "親自"
+      ],
+      "regex": "本人|自己|自身|親自",
+      "strategy": "reflexive",
+      "question": "一句中若有多個主體，確認「自己」等反身詞指誰。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "阿明責備自己太粗心。",
+        "needs_check": "阿明告訴阿德，自己太粗心了。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "time_reference",
+      "terms": [
+        "那天晚上",
+        "前一天",
+        "次日",
+        "此時",
+        "當天",
+        "當時",
+        "翌日",
+        "這天",
+        "這時",
+        "那天",
+        "那時",
+        "隔天"
+      ],
+      "regex": "那天晚上|前一天|次日|此時|當天|當時|翌日|這天|這時|那天|那時|隔天",
+      "strategy": "time",
+      "question": "前後時間標記若互相衝突，確認敘事時間線。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "他們在黃昏抵達村莊，當時天色漸暗。",
+        "needs_check": "他想起三年前的婚禮，又看著眼前的葬禮，當時十分難過。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "opponent_reference",
+      "terms": [
+        "前者所說",
+        "後者所說",
+        "敵人那邊",
+        "對方"
+      ],
+      "regex": "前者所說|後者所說|敵人那邊|對方",
+      "strategy": "person",
+      "question": "確認「對方」指哪個對立人物或團體。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "阿明盯著眼前的刺客，對方舉起了刀。",
+        "needs_check": "阿明和阿德看著刺客與守衛，對方舉起了刀。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "subset_reference",
+      "terms": [
+        "其中一個人",
+        "其中一人",
+        "其中一個",
+        "其中之一",
+        "一部分",
+        "其餘的",
+        "剩下的"
+      ],
+      "regex": "其中一個人|其中一人|其中一個|其中之一|一部分|其餘的|剩下的",
+      "strategy": "group",
+      "question": "部分指涉需要前文有可分割的集合。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "三名弟子站在院中，其中一人走上前來。",
+        "needs_check": "老師和弟子們遇見了幾位商人，其中一人走上前來。"
+      },
+      "confidence": "low"
+    },
+    {
+      "id": "discourse_reference",
+      "terms": [
+        "前面提到",
+        "如上所述",
+        "後文提到",
+        "正如上述",
+        "前述"
+      ],
+      "regex": "前面提到|如上所述|後文提到|正如上述|前述",
+      "strategy": "multiple_or_missing",
+      "question": "確認前文是否真的交代過所指內容。",
+      "lookahead_sentences": 2,
+      "exclude_words": [],
+      "examples": {
+        "clear": "城中缺少糧食，如上所述，必須儘快運糧。",
+        "needs_check": "城中缺少糧食，山外又下大雪，如上所述，必須儘快處理。"
+      },
+      "confidence": "low",
+      "candidate_categories": [
+        "物品",
+        "食物",
+        "建築"
+      ]
+    }
+  ],
+  "person_lexicon": {
+    "male": [
+      "男人",
+      "男子",
+      "少年",
+      "老者",
+      "老頭",
+      "父親",
+      "爸爸",
+      "哥哥",
+      "弟弟",
+      "兒子",
+      "丈夫",
+      "先生",
+      "男孩",
+      "爺爺",
+      "公公",
+      "叔叔",
+      "伯父",
+      "舅舅",
+      "皇帝",
+      "王子",
+      "國王",
+      "和尚",
+      "男人",
+      "男僕",
+      "師兄",
+      "師弟",
+      "師伯",
+      "丈夫",
+      "新郎",
+      "男主人",
+      "店小二",
+      "老翁"
+    ],
+    "female": [
+      "女人",
+      "女子",
+      "少女",
+      "女孩",
+      "母親",
+      "媽媽",
+      "姐姐",
+      "姊姊",
+      "妹妹",
+      "女兒",
+      "妻子",
+      "太太",
+      "夫人",
+      "奶奶",
+      "婆婆",
+      "阿姨",
+      "姑媽",
+      "皇后",
+      "公主",
+      "女王",
+      "尼姑",
+      "丫鬟",
+      "師姐",
+      "師妹",
+      "姑娘",
+      "婦人",
+      "新娘",
+      "老婦",
+      "女僕"
+    ],
+    "neutral": [
+      "人",
+      "孩子",
+      "小孩",
+      "朋友",
+      "敵人",
+      "老師",
+      "師父",
+      "學生",
+      "醫生",
+      "客人",
+      "陌生人",
+      "弟子",
+      "士兵",
+      "將軍",
+      "掌門",
+      "長老",
+      "商人",
+      "騎士",
+      "護衛",
+      "漁夫"
+    ]
+  },
+  "context_window_sentences": 2,
+  "plural_markers": [
+    "一群",
+    "一隊",
+    "幾名",
+    "幾位",
+    "幾個",
+    "眾人",
+    "大家",
+    "士兵們",
+    "弟子們",
+    "朋友們",
+    "村民",
+    "人們",
+    "二人",
+    "三人",
+    "兩人",
+    "三人",
+    "們",
+    "三名",
+    "兩名"
+  ],
+  "notes": [
+    "可透過 scan(text, names=...) 傳入已知人名及性別；工具本身不從任意文本可靠地辨識人名。",
+    "「他」在臺灣中文也可泛指不分性別的人，不應直接判定性別錯誤。",
+    "對話中以現場事物為指涉對象是正常現象。",
+    "「其他人」「別人」常泛指未特定的人，不列入必須尋找先行詞的指代詞。"
+  ]
+}

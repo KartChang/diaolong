@@ -1,0 +1,26 @@
+# 雕龍（Diaolong）設定檔範本
+# 複製為 config.toml 後依需求修改，config.toml 已列入 .gitignore，不會被提交到 Git。
+# 所有 API 金鑰一律透過環境變數傳入，請勿填寫在這個檔案裡。
+
+[general]
+out_dir = "./out"
+token_budget = 12000
+packet_mode = "unified"
+vectors = false
+prose_sweep = false
+
+[ai]
+# 任何支援 OpenAI Chat Completions 格式的端點都可以使用，例如：
+# OpenAI: https://api.openai.com/v1
+# 本機 Ollama: http://localhost:11434/v1
+api_base = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+# 實際金鑰請放在這個名稱的環境變數裡
+api_key_env = "DIAOLONG_API_KEY"
+timeout_sec = 120
+temperature = 0.1
+
+[comic_vision]
+# 留空時預設使用 modules_draft/comic_vision/models/
+models_dir = ""
+use_tesseract = true

@@ -1,0 +1,5 @@
+{"content_hash": "60379d5e18d5c879", "check_code": "N-UNIFIED-CHUNK", "location": "Ch.2 P.1", "diagnostics": []}
+{"content_hash": "57006f68d0f294ae", "check_code": "N-UNIFIED-CHUNK", "location": "Ch.3 P.1", "diagnostics": [{"code": "N-H4-TIMELINE", "severity": "error", "location": "Ch.3 P.1", "quote_anchor": "三月二日，下午三點。", "message": "第 3 章開頭是三月二日，比第 2 章開頭的三月四日更早，閱讀順序上的日期倒退了。"}, {"code": "N-LEDGER-ITEM", "severity": "error", "location": "Ch.3 P.4", "quote_anchor": "拿出那把銀色鑰匙", "message": "第 1 章和第 2 章寫的都是黃銅鑰匙，這裡卻寫成銀色鑰匙，材質前後不一致。"}]}
+{"content_hash": "fa00a9dbea95c01d", "check_code": "N-UNIFIED-CHUNK", "location": "Ch.4 P.1", "diagnostics": [{"code": "N-R2-STYLE", "severity": "warning", "location": "Ch.4 P.2", "quote_anchor": "最上面那只信封", "message": "「只」在這裡是量詞，台灣繁體應寫作「隻」。"}]}
+{"content_hash": "ef4887b22fb9b2f6", "check_code": "N-UNIFIED-CHUNK", "location": "Ch.1 P.1", "diagnostics": []}
+{"content_hash": "8cc2df3d039a230e", "check_code": "N-UNIFIED-CHUNK", "location": "Ch.5 P.1", "diagnostics": [{"code": "N-H4-RELTIME", "severity": "warning", "location": "Ch.5 P.3", "quote_anchor": "你昨天說，十年前你根本沒來過碼頭", "message": "陳木生說自己沒來過碼頭是在第 2 章（三月四日），第 5 章已是四月一日，不該說成「昨天」。"}]}

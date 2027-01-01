@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diaolong"
+version = "0.13.0"
+description = "雕龍（Diaolong）— 面向長篇小說、條漫與動畫分鏡的交錯式「程式與 AI」審稿編譯器"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==2.6.0",
+  "onnxruntime==1.32.0",
+  "huggingface-hub==2.9.0",
+  "tokenizers==1.0.1",
+]
+
+[project.optional-dependencies]
+vision = [
+  "numpy==2.6.0",
+  "onnxruntime==1.32.0",
+  "pillow==13.0.0",
+  "scipy==1.18.1",
+  "rapidocr-onnxruntime==1.4.4",
+  "opencv-python==5.1.0.95",
+  "pyclipper==1.4.0",
+  "shapely==2.2.0",
+  "PyYAML==6.0.5",
+]
+
+[project.scripts]
+diaolong = "diaolong_pkg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["diaolong_pkg*", "modules_draft*", "resources_draft*"]

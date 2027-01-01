@@ -1,0 +1,4821 @@
+{
+  "schema_version": "1.0",
+  "language": "zh-TW",
+  "description": "錯別字、簡體字殘留、簡繁轉換誤用，以及的／地／得候選。",
+  "provenance": "依所列來源的一般規則與編寫者知識整理；並非逐條查證。標記僅供複查，不自動改文。",
+  "sources": {
+    "學博教育：常見錯別字": "https://learnsmart.edu.hk/blog/%E5%B8%B8%E8%A6%8B%E9%8C%AF%E5%88%A5%E5%AD%97",
+    "常見錯別字整理": "https://www.jendow.com.tw/wiki/%E5%B8%B8%E8%A6%8B%E9%8C%AF%E5%88%A5%E5%AD%97",
+    "OpenCC 簡繁字元對照（Apache-2.0）": "https://github.com/BYVoid/OpenCC/blob/master/data/dictionary/STCharacters.txt",
+    "簡繁轉換一對多字": "https://www.pongo.com.tw/simplified-traditional-chinese-conversion/",
+    "教育部《異體字字典》": "https://dict.variants.moe.edu.tw/page.jsp?ID=2&la=0",
+    "的、地、得用法（引述教育部辭典）": "https://www.merit-times.com.tw/NewsPage.aspx?unid=58906"
+  },
+  "list_sources": {
+    "typos": [
+      "學博教育：常見錯別字",
+      "常見錯別字整理",
+      "教育部《異體字字典》"
+    ],
+    "simplified": [
+      "OpenCC 簡繁字元對照（Apache-2.0）",
+      "教育部《異體字字典》"
+    ],
+    "conversion_errors": [
+      "OpenCC 簡繁字元對照（Apache-2.0）",
+      "簡繁轉換一對多字",
+      "教育部《異體字字典》"
+    ],
+    "de_particles": [
+      "的、地、得用法（引述教育部辭典）"
+    ]
+  },
+  "typos": [
+    {
+      "wrong": "按步就班",
+      "correct": "按部就班",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "再接再勵",
+      "correct": "再接再厲",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "穿流不息",
+      "correct": "川流不息",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一愁莫展",
+      "correct": "一籌莫展",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "甘敗下風",
+      "correct": "甘拜下風",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "自抱自棄",
+      "correct": "自暴自棄",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "走頭無路",
+      "correct": "走投無路",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "言簡意駭",
+      "correct": "言簡意賅",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一股作氣",
+      "correct": "一鼓作氣",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "墨守城規",
+      "correct": "墨守成規",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "默守成規",
+      "correct": "墨守成規",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "草管人命",
+      "correct": "草菅人命",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一諾千斤",
+      "correct": "一諾千金",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "變本加利",
+      "correct": "變本加厲",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "出奇不意",
+      "correct": "出其不意",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "金壁輝煌",
+      "correct": "金碧輝煌",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "不落巢臼",
+      "correct": "不落窠臼",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "蛛絲螞跡",
+      "correct": "蛛絲馬跡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "美侖美奐",
+      "correct": "美輪美奐",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "食不裹腹",
+      "correct": "食不果腹",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "天翻地復",
+      "correct": "天翻地覆",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "濫芋充數",
+      "correct": "濫竽充數",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "破斧沉舟",
+      "correct": "破釜沉舟",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "針貶",
+      "correct": "針砭",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "鬼鬼崇崇",
+      "correct": "鬼鬼祟祟",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "作崇",
+      "correct": "作祟",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一如繼往",
+      "correct": "一如既往",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "半途而費",
+      "correct": "半途而廢",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "措手不急",
+      "correct": "措手不及",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "刻不容暖",
+      "correct": "刻不容緩",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "不徑而走",
+      "correct": "不脛而走",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "震憾",
+      "correct": "震撼",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "婉惜",
+      "correct": "惋惜",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "鬆馳",
+      "correct": "鬆弛",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "糟塌",
+      "correct": "糟蹋",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "通輯",
+      "correct": "通緝",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "防礙",
+      "correct": "妨礙",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "幅射",
+      "correct": "輻射",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "泊來品",
+      "correct": "舶來品",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "脈膊",
+      "correct": "脈搏",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "殺戳",
+      "correct": "殺戮",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "沉緬",
+      "correct": "沉湎",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "名信片",
+      "correct": "明信片",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "萎糜不振",
+      "correct": "萎靡不振",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "己經",
+      "correct": "已經",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "既使",
+      "correct": "即使",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "即然",
+      "correct": "既然",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "必竟",
+      "correct": "畢竟",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "真像大白",
+      "correct": "真相大白",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "愛昧",
+      "correct": "曖昧",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "暖昧",
+      "correct": "曖昧",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "模胡",
+      "correct": "模糊",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "清淅",
+      "correct": "清晰",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "爆燥",
+      "correct": "暴躁",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "急燥",
+      "correct": "急躁",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "祥細",
+      "correct": "詳細",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "祥盡",
+      "correct": "詳盡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "恐俱",
+      "correct": "恐懼",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "決擇",
+      "correct": "抉擇",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "報歉",
+      "correct": "抱歉",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "遺感",
+      "correct": "遺憾",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "覆雜",
+      "correct": "複雜",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "覆習",
+      "correct": "複習",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "複蓋",
+      "correct": "覆蓋",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "扞衛",
+      "correct": "捍衛",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "因該",
+      "correct": "應該",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "在三考慮",
+      "correct": "再三考慮",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "再家裡",
+      "correct": "在家裡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "再屋裡",
+      "correct": "在屋裡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "再房間裡",
+      "correct": "在房間裡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "再門口",
+      "correct": "在門口",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "再桌上",
+      "correct": "在桌上",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "即時趕到",
+      "correct": "及時趕到",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "竟爭",
+      "correct": "競爭",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "究競",
+      "correct": "究竟",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "辨公室",
+      "correct": "辦公室",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "辨法",
+      "correct": "辦法",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "辦別是非",
+      "correct": "辨別是非",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "辨護律師",
+      "correct": "辯護律師",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "作月子",
+      "correct": "坐月子",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "座在椅子上",
+      "correct": "坐在椅子上",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "帶眼鏡",
+      "correct": "戴眼鏡",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "帶上帽子",
+      "correct": "戴上帽子",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "帶手套",
+      "correct": "戴手套",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "提共",
+      "correct": "提供",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "有條不紋",
+      "correct": "有條不紊",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一踏糊塗",
+      "correct": "一塌糊塗",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "無動於中",
+      "correct": "無動於衷",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "言不由中",
+      "correct": "言不由衷",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "情不自盡",
+      "correct": "情不自禁",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "忍俊不盡",
+      "correct": "忍俊不禁",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "興高彩烈",
+      "correct": "興高采烈",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "神彩奕奕",
+      "correct": "神采奕奕",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "忘恩付義",
+      "correct": "忘恩負義",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "事半功陪",
+      "correct": "事半功倍",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "百折不繞",
+      "correct": "百折不撓",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "不屈不繞",
+      "correct": "不屈不撓",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "萬念具灰",
+      "correct": "萬念俱灰",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "迫不急待",
+      "correct": "迫不及待",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "侯車室",
+      "correct": "候車室",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "侯選人",
+      "correct": "候選人",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "等侯",
+      "correct": "等候",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "恭侯",
+      "correct": "恭候",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "時侯",
+      "correct": "時候",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "峻工",
+      "correct": "竣工",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "鼎立相助",
+      "correct": "鼎力相助",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "穩操勝卷",
+      "correct": "穩操勝券",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "按裝",
+      "correct": "安裝",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "按排",
+      "correct": "安排",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "裝璜",
+      "correct": "裝潢",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "慷概",
+      "correct": "慷慨",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "氣慨",
+      "correct": "氣概",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "感概",
+      "correct": "感慨",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "撿查",
+      "correct": "檢查",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "撿討",
+      "correct": "檢討",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "和靄",
+      "correct": "和藹",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "嬌揉造作",
+      "correct": "矯揉造作",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "不可思義",
+      "correct": "不可思議",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "匪伊所思",
+      "correct": "匪夷所思",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "莫明奇妙",
+      "correct": "莫名其妙",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "莫明其妙",
+      "correct": "莫名其妙",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "名列前矛",
+      "correct": "名列前茅",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "目不轉晴",
+      "correct": "目不轉睛",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "發人深醒",
+      "correct": "發人深省",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "汗流夾背",
+      "correct": "汗流浹背",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "趨之若騖",
+      "correct": "趨之若鶩",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "走投无路",
+      "correct": "走投無路",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "毫無倦顧",
+      "correct": "毫無眷顧",
+      "confidence": "high",
+      "exclude_words": []
+    }
+  ],
+  "simplified": [
+    {
+      "wrong": "们",
+      "correct": "們",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "这",
+      "correct": "這",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "说",
+      "correct": "說",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "话",
+      "correct": "話",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "时",
+      "correct": "時",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "间",
+      "correct": "間",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "问",
+      "correct": "問",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "门",
+      "correct": "門",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "见",
+      "correct": "見",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "现",
+      "correct": "現",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "觉",
+      "correct": "覺",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "观",
+      "correct": "觀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闻",
+      "correct": "聞",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "读",
+      "correct": "讀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "写",
+      "correct": "寫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "语",
+      "correct": "語",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "请",
+      "correct": "請",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "让",
+      "correct": "讓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "认",
+      "correct": "認",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "识",
+      "correct": "識",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "记",
+      "correct": "記",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "议",
+      "correct": "議",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "论",
+      "correct": "論",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "试",
+      "correct": "試",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "误",
+      "correct": "誤",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谁",
+      "correct": "誰",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "课",
+      "correct": "課",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "调",
+      "correct": "調",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谢",
+      "correct": "謝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "讲",
+      "correct": "講",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谈",
+      "correct": "談",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "证",
+      "correct": "證",
+      "alternatives": [
+        "証"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "评",
+      "correct": "評",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诉",
+      "correct": "訴",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "详",
+      "correct": "詳",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "该",
+      "correct": "該",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "许",
+      "correct": "許",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "设",
+      "correct": "設",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "计",
+      "correct": "計",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "询",
+      "correct": "詢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "译",
+      "correct": "譯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诗",
+      "correct": "詩",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "词",
+      "correct": "詞",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诚",
+      "correct": "誠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谦",
+      "correct": "謙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谨",
+      "correct": "謹",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谜",
+      "correct": "謎",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谣",
+      "correct": "謠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "骗",
+      "correct": "騙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "驱",
+      "correct": "驅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "骑",
+      "correct": "騎",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "马",
+      "correct": "馬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "驴",
+      "correct": "驢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "鱼",
+      "correct": "魚",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "鸟",
+      "correct": "鳥",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "鸡",
+      "correct": "雞",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "鸭",
+      "correct": "鴨",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "鹅",
+      "correct": "鵝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "龙",
+      "correct": "龍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "凤",
+      "correct": "鳳",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贝",
+      "correct": "貝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "财",
+      "correct": "財",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "货",
+      "correct": "貨",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贵",
+      "correct": "貴",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "费",
+      "correct": "費",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "买",
+      "correct": "買",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "卖",
+      "correct": "賣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "钱",
+      "correct": "錢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "银",
+      "correct": "銀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "铁",
+      "correct": "鐵",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "铜",
+      "correct": "銅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "钢",
+      "correct": "鋼",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "针",
+      "correct": "針",
+      "alternatives": [
+        "鍼"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "镜",
+      "correct": "鏡",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "钥",
+      "correct": "鑰",
+      "alternatives": [
+        "鈅"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "锁",
+      "correct": "鎖",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "链",
+      "correct": "鏈",
+      "alternatives": [
+        "鍊"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "锦",
+      "correct": "錦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "镇",
+      "correct": "鎮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "铃",
+      "correct": "鈴",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "剑",
+      "correct": "劍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "枪",
+      "correct": "槍",
+      "alternatives": [
+        "鎗"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "弹",
+      "correct": "彈",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "车",
+      "correct": "車",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "轮",
+      "correct": "輪",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "转",
+      "correct": "轉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "轻",
+      "correct": "輕",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "载",
+      "correct": "載",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "较",
+      "correct": "較",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "辆",
+      "correct": "輛",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "软",
+      "correct": "軟",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "连",
+      "correct": "連",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "迟",
+      "correct": "遲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "过",
+      "correct": "過",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "还",
+      "correct": "還",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "进",
+      "correct": "進",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "远",
+      "correct": "遠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "达",
+      "correct": "達",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "运",
+      "correct": "運",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "选",
+      "correct": "選",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "边",
+      "correct": "邊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "迁",
+      "correct": "遷",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "逊",
+      "correct": "遜",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "递",
+      "correct": "遞",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "逻",
+      "correct": "邏",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "遗",
+      "correct": "遺",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "夺",
+      "correct": "奪",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "奋",
+      "correct": "奮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "击",
+      "correct": "擊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "战",
+      "correct": "戰",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "戏",
+      "correct": "戲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "爱",
+      "correct": "愛",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "欢",
+      "correct": "歡",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "乐",
+      "correct": "樂",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "兴",
+      "correct": "興",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "举",
+      "correct": "舉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "东",
+      "correct": "東",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "兰",
+      "correct": "蘭",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "华",
+      "correct": "華",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "国",
+      "correct": "國",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "园",
+      "correct": "園",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "图",
+      "correct": "圖",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "团",
+      "correct": "團",
+      "alternatives": [
+        "糰"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "圆",
+      "correct": "圓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "围",
+      "correct": "圍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "场",
+      "correct": "場",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "块",
+      "correct": "塊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "坚",
+      "correct": "堅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "墙",
+      "correct": "牆",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "声",
+      "correct": "聲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "处",
+      "correct": "處",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "备",
+      "correct": "備",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "头",
+      "correct": "頭",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "实",
+      "correct": "實",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "宝",
+      "correct": "寶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "宽",
+      "correct": "寬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "宾",
+      "correct": "賓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "对",
+      "correct": "對",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "寻",
+      "correct": "尋",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "导",
+      "correct": "導",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "将",
+      "correct": "將",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "层",
+      "correct": "層",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "岛",
+      "correct": "島",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "师",
+      "correct": "師",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "帮",
+      "correct": "幫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "带",
+      "correct": "帶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "帐",
+      "correct": "帳",
+      "alternatives": [],
+      "confidence": "low",
+      "note": "可能是異體字，只作字形提示。"
+    },
+    {
+      "wrong": "广",
+      "correct": "廣",
+      "alternatives": [
+        "广"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "庆",
+      "correct": "慶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "应",
+      "correct": "應",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "庐",
+      "correct": "廬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "库",
+      "correct": "庫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "废",
+      "correct": "廢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "开",
+      "correct": "開",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闭",
+      "correct": "閉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "关",
+      "correct": "關",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闯",
+      "correct": "闖",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闲",
+      "correct": "閒",
+      "alternatives": [
+        "閑"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闹",
+      "correct": "鬧",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "阁",
+      "correct": "閣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "阅",
+      "correct": "閱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "队",
+      "correct": "隊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "阳",
+      "correct": "陽",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "阴",
+      "correct": "陰",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "阵",
+      "correct": "陣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "阶",
+      "correct": "階",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "际",
+      "correct": "際",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "陆",
+      "correct": "陸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "陈",
+      "correct": "陳",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "险",
+      "correct": "險",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "隐",
+      "correct": "隱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "随",
+      "correct": "隨",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "难",
+      "correct": "難",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "虽",
+      "correct": "雖",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "双",
+      "correct": "雙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "飞",
+      "correct": "飛",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "风",
+      "correct": "風",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "雾",
+      "correct": "霧",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "电",
+      "correct": "電",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "页",
+      "correct": "頁",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "顶",
+      "correct": "頂",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "顺",
+      "correct": "順",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "顾",
+      "correct": "顧",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "预",
+      "correct": "預",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "领",
+      "correct": "領",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "频",
+      "correct": "頻",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "题",
+      "correct": "題",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "颜",
+      "correct": "顏",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "额",
+      "correct": "額",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "颗",
+      "correct": "顆",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "肤",
+      "correct": "膚",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "脸",
+      "correct": "臉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "脑",
+      "correct": "腦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "脚",
+      "correct": "腳",
+      "alternatives": [],
+      "confidence": "low",
+      "note": "可能是異體字，只作字形提示。"
+    },
+    {
+      "wrong": "肠",
+      "correct": "腸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "脏",
+      "correct": "髒",
+      "alternatives": [
+        "臟"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "齿",
+      "correct": "齒",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "龄",
+      "correct": "齡",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "学",
+      "correct": "學",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "岁",
+      "correct": "歲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "继",
+      "correct": "繼",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "续",
+      "correct": "續",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "结",
+      "correct": "結",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "给",
+      "correct": "給",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "经",
+      "correct": "經",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "级",
+      "correct": "級",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "纪",
+      "correct": "紀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "纸",
+      "correct": "紙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "线",
+      "correct": "線",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "组",
+      "correct": "組",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "织",
+      "correct": "織",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "终",
+      "correct": "終",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "练",
+      "correct": "練",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "绿",
+      "correct": "綠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "红",
+      "correct": "紅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "纯",
+      "correct": "純",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "纳",
+      "correct": "納",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "纷",
+      "correct": "紛",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "绝",
+      "correct": "絕",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "统",
+      "correct": "統",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "绢",
+      "correct": "絹",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "维",
+      "correct": "維",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "绵",
+      "correct": "綿",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "编",
+      "correct": "編",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "缘",
+      "correct": "緣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "缓",
+      "correct": "緩",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "缩",
+      "correct": "縮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "罗",
+      "correct": "羅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "罚",
+      "correct": "罰",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "罢",
+      "correct": "罷",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "义",
+      "correct": "義",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "为",
+      "correct": "為",
+      "alternatives": [
+        "爲"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "乌",
+      "correct": "烏",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "无",
+      "correct": "無",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "产",
+      "correct": "產",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "亲",
+      "correct": "親",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "从",
+      "correct": "從",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "众",
+      "correct": "眾",
+      "alternatives": [
+        "衆"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "来",
+      "correct": "來",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "俩",
+      "correct": "倆",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "仅",
+      "correct": "僅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "仪",
+      "correct": "儀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "传",
+      "correct": "傳",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "伤",
+      "correct": "傷",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "伦",
+      "correct": "倫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "伪",
+      "correct": "偽",
+      "alternatives": [
+        "僞"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "伟",
+      "correct": "偉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "侧",
+      "correct": "側",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "侦",
+      "correct": "偵",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "倾",
+      "correct": "傾",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "偿",
+      "correct": "償",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "储",
+      "correct": "儲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "养",
+      "correct": "養",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "兽",
+      "correct": "獸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "军",
+      "correct": "軍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "农",
+      "correct": "農",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "冻",
+      "correct": "凍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "减",
+      "correct": "減",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "凑",
+      "correct": "湊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "凭",
+      "correct": "憑",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "凯",
+      "correct": "凱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "刚",
+      "correct": "剛",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "创",
+      "correct": "創",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "剂",
+      "correct": "劑",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "剧",
+      "correct": "劇",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "劝",
+      "correct": "勸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "办",
+      "correct": "辦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "动",
+      "correct": "動",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "劳",
+      "correct": "勞",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "势",
+      "correct": "勢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "务",
+      "correct": "務",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "区",
+      "correct": "區",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "医",
+      "correct": "醫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "协",
+      "correct": "協",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "单",
+      "correct": "單",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "卫",
+      "correct": "衛",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "厅",
+      "correct": "廳",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "厉",
+      "correct": "厲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "压",
+      "correct": "壓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "厌",
+      "correct": "厭",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "县",
+      "correct": "縣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "参",
+      "correct": "參",
+      "alternatives": [
+        "蔘"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "吓",
+      "correct": "嚇",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "吗",
+      "correct": "嗎",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "启",
+      "correct": "啟",
+      "alternatives": [
+        "啓"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "员",
+      "correct": "員",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "响",
+      "correct": "響",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "唤",
+      "correct": "喚",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "啰",
+      "correct": "囉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "啸",
+      "correct": "嘯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "喷",
+      "correct": "噴",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "嘱",
+      "correct": "囑",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "垒",
+      "correct": "壘",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "垫",
+      "correct": "墊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "尘",
+      "correct": "塵",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "壳",
+      "correct": "殼",
+      "alternatives": [],
+      "confidence": "low",
+      "note": "可能是異體字，只作字形提示。"
+    },
+    {
+      "wrong": "壶",
+      "correct": "壺",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "够",
+      "correct": "夠",
+      "alternatives": [],
+      "confidence": "low",
+      "note": "可能是異體字，只作字形提示。"
+    },
+    {
+      "wrong": "夹",
+      "correct": "夾",
+      "alternatives": [
+        "袷"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "妇",
+      "correct": "婦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "妈",
+      "correct": "媽",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "婶",
+      "correct": "嬸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "孙",
+      "correct": "孫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "审",
+      "correct": "審",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "宫",
+      "correct": "宮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "尽",
+      "correct": "盡",
+      "alternatives": [
+        "儘"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "尝",
+      "correct": "嘗",
+      "alternatives": [
+        "嚐"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "岂",
+      "correct": "豈",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "岗",
+      "correct": "崗",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "币",
+      "correct": "幣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "帅",
+      "correct": "帥",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "庙",
+      "correct": "廟",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "弃",
+      "correct": "棄",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "张",
+      "correct": "張",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "弥",
+      "correct": "彌",
+      "alternatives": [
+        "瀰"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "弯",
+      "correct": "彎",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "归",
+      "correct": "歸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "录",
+      "correct": "錄",
+      "alternatives": [
+        "彔"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "彻",
+      "correct": "徹",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "径",
+      "correct": "徑",
+      "alternatives": [
+        "逕"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "忆",
+      "correct": "憶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "忧",
+      "correct": "憂",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "态",
+      "correct": "態",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "总",
+      "correct": "總",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "恋",
+      "correct": "戀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "惧",
+      "correct": "懼",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "惨",
+      "correct": "慘",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "惯",
+      "correct": "慣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "恼",
+      "correct": "惱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "恶",
+      "correct": "惡",
+      "alternatives": [
+        "噁"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "惩",
+      "correct": "懲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "悬",
+      "correct": "懸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "慑",
+      "correct": "懾",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "户",
+      "correct": "戶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "执",
+      "correct": "執",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "扩",
+      "correct": "擴",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "扫",
+      "correct": "掃",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "扬",
+      "correct": "揚",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "抚",
+      "correct": "撫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "护",
+      "correct": "護",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "报",
+      "correct": "報",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "担",
+      "correct": "擔",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "拟",
+      "correct": "擬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "拥",
+      "correct": "擁",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "择",
+      "correct": "擇",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "挤",
+      "correct": "擠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "挥",
+      "correct": "揮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "损",
+      "correct": "損",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "掷",
+      "correct": "擲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "揽",
+      "correct": "攬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "摆",
+      "correct": "擺",
+      "alternatives": [
+        "襬"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "摇",
+      "correct": "搖",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "撑",
+      "correct": "撐",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "敌",
+      "correct": "敵",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "数",
+      "correct": "數",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "斩",
+      "correct": "斬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "断",
+      "correct": "斷",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "旧",
+      "correct": "舊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "显",
+      "correct": "顯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "晓",
+      "correct": "曉",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "暂",
+      "correct": "暫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "术",
+      "correct": "術",
+      "alternatives": [
+        "朮"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "杀",
+      "correct": "殺",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "杂",
+      "correct": "雜",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "权",
+      "correct": "權",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "条",
+      "correct": "條",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "标",
+      "correct": "標",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "树",
+      "correct": "樹",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "样",
+      "correct": "樣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "桥",
+      "correct": "橋",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "梦",
+      "correct": "夢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "检",
+      "correct": "檢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "楼",
+      "correct": "樓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "欧",
+      "correct": "歐",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "残",
+      "correct": "殘",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "毙",
+      "correct": "斃",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "汇",
+      "correct": "匯",
+      "alternatives": [
+        "彙",
+        "滙"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "汉",
+      "correct": "漢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "汤",
+      "correct": "湯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "沟",
+      "correct": "溝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "没",
+      "correct": "沒",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "沦",
+      "correct": "淪",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "泽",
+      "correct": "澤",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "泼",
+      "correct": "潑",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "测",
+      "correct": "測",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "济",
+      "correct": "濟",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "浓",
+      "correct": "濃",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "涨",
+      "correct": "漲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "渐",
+      "correct": "漸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "湾",
+      "correct": "灣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "湿",
+      "correct": "濕",
+      "alternatives": [
+        "溼"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "灭",
+      "correct": "滅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "灯",
+      "correct": "燈",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "灵",
+      "correct": "靈",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "灾",
+      "correct": "災",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "炉",
+      "correct": "爐",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "点",
+      "correct": "點",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "烧",
+      "correct": "燒",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "热",
+      "correct": "熱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "焕",
+      "correct": "煥",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "爷",
+      "correct": "爺",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "状",
+      "correct": "狀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "独",
+      "correct": "獨",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "猫",
+      "correct": "貓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "献",
+      "correct": "獻",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "环",
+      "correct": "環",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "琼",
+      "correct": "瓊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "画",
+      "correct": "畫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "畅",
+      "correct": "暢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "疗",
+      "correct": "療",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "疯",
+      "correct": "瘋",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "瘾",
+      "correct": "癮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "监",
+      "correct": "監",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "盘",
+      "correct": "盤",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "盖",
+      "correct": "蓋",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "瞩",
+      "correct": "矚",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "矿",
+      "correct": "礦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "码",
+      "correct": "碼",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "砖",
+      "correct": "磚",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "础",
+      "correct": "礎",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "碍",
+      "correct": "礙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "礼",
+      "correct": "禮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "祷",
+      "correct": "禱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "祸",
+      "correct": "禍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "积",
+      "correct": "積",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "称",
+      "correct": "稱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "稳",
+      "correct": "穩",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "穷",
+      "correct": "窮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "窜",
+      "correct": "竄",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "竞",
+      "correct": "競",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "笔",
+      "correct": "筆",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "筛",
+      "correct": "篩",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "筹",
+      "correct": "籌",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "简",
+      "correct": "簡",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "篮",
+      "correct": "籃",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "类",
+      "correct": "類",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "粮",
+      "correct": "糧",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "紧",
+      "correct": "緊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "约",
+      "correct": "約",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "络",
+      "correct": "絡",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "绩",
+      "correct": "績",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "缴",
+      "correct": "繳",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "翘",
+      "correct": "翹",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "聂",
+      "correct": "聶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "职",
+      "correct": "職",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "联",
+      "correct": "聯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "肃",
+      "correct": "肅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "胁",
+      "correct": "脅",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "肾",
+      "correct": "腎",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "胶",
+      "correct": "膠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "舆",
+      "correct": "輿",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "舰",
+      "correct": "艦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "舱",
+      "correct": "艙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "艰",
+      "correct": "艱",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "艺",
+      "correct": "藝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "节",
+      "correct": "節",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "苏",
+      "correct": "蘇",
+      "alternatives": [
+        "甦",
+        "囌"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "荣",
+      "correct": "榮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "药",
+      "correct": "藥",
+      "alternatives": [
+        "葯"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "获",
+      "correct": "獲",
+      "alternatives": [
+        "穫"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "营",
+      "correct": "營",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "蓝",
+      "correct": "藍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "虾",
+      "correct": "蝦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "蝉",
+      "correct": "蟬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "补",
+      "correct": "補",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "衬",
+      "correct": "襯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "袜",
+      "correct": "襪",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "装",
+      "correct": "裝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "裤",
+      "correct": "褲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "览",
+      "correct": "覽",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "订",
+      "correct": "訂",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "讨",
+      "correct": "討",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "训",
+      "correct": "訓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "讯",
+      "correct": "訊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "访",
+      "correct": "訪",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诀",
+      "correct": "訣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诈",
+      "correct": "詐",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诊",
+      "correct": "診",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诸",
+      "correct": "諸",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "诺",
+      "correct": "諾",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谊",
+      "correct": "誼",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谋",
+      "correct": "謀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "谱",
+      "correct": "譜",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "负",
+      "correct": "負",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贡",
+      "correct": "貢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "责",
+      "correct": "責",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贤",
+      "correct": "賢",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "败",
+      "correct": "敗",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "账",
+      "correct": "賬",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "质",
+      "correct": "質",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贩",
+      "correct": "販",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贪",
+      "correct": "貪",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贫",
+      "correct": "貧",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "购",
+      "correct": "購",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贯",
+      "correct": "貫",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "贺",
+      "correct": "賀",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "资",
+      "correct": "資",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赋",
+      "correct": "賦",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赔",
+      "correct": "賠",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赛",
+      "correct": "賽",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赞",
+      "correct": "贊",
+      "alternatives": [
+        "讚"
+      ],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赠",
+      "correct": "贈",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赢",
+      "correct": "贏",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "赵",
+      "correct": "趙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "跃",
+      "correct": "躍",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "践",
+      "correct": "踐",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "轨",
+      "correct": "軌",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "辈",
+      "correct": "輩",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "辉",
+      "correct": "輝",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "辞",
+      "correct": "辭",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "辩",
+      "correct": "辯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "辽",
+      "correct": "遼",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "迈",
+      "correct": "邁",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "违",
+      "correct": "違",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "遥",
+      "correct": "遙",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "邮",
+      "correct": "郵",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "邻",
+      "correct": "鄰",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "郑",
+      "correct": "鄭",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "释",
+      "correct": "釋",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "钓",
+      "correct": "釣",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "错",
+      "correct": "錯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "长",
+      "correct": "長",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闪",
+      "correct": "閃",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "闷",
+      "correct": "悶",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "静",
+      "correct": "靜",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "项",
+      "correct": "項",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "顿",
+      "correct": "頓",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "飘",
+      "correct": "飄",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "饭",
+      "correct": "飯",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "饮",
+      "correct": "飲",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "馆",
+      "correct": "館",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "驾",
+      "correct": "駕",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "鲜",
+      "correct": "鮮",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "黄",
+      "correct": "黃",
+      "alternatives": [],
+      "confidence": "low",
+      "note": "可能是異體字，只作字形提示。"
+    },
+    {
+      "wrong": "齐",
+      "correct": "齊",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "龟",
+      "correct": "龜",
+      "alternatives": [],
+      "confidence": "high"
+    },
+    {
+      "wrong": "听",
+      "correct": "聽",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "适",
+      "correct": "適",
+      "alternatives": [
+        "适"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "圣",
+      "correct": "聖",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "坏",
+      "correct": "壞",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "离",
+      "correct": "離",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "体",
+      "correct": "體",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "网",
+      "correct": "網",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "优",
+      "correct": "優",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "儿",
+      "correct": "兒",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "党",
+      "correct": "黨",
+      "alternatives": [
+        "党"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "异",
+      "correct": "異",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "怀",
+      "correct": "懷",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "怜",
+      "correct": "憐",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "惊",
+      "correct": "驚",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "扰",
+      "correct": "擾",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "挂",
+      "correct": "掛",
+      "alternatives": [
+        "挂"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "据",
+      "correct": "據",
+      "alternatives": [
+        "据"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "机",
+      "correct": "機",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "极",
+      "correct": "極",
+      "alternatives": [
+        "极"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "构",
+      "correct": "構",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "柜",
+      "correct": "櫃",
+      "alternatives": [
+        "柜"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "气",
+      "correct": "氣",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "洁",
+      "correct": "潔",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "确",
+      "correct": "確",
+      "alternatives": [
+        "确"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "种",
+      "correct": "種",
+      "alternatives": [
+        "种"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "胜",
+      "correct": "勝",
+      "alternatives": [
+        "胜"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "荐",
+      "correct": "薦",
+      "alternatives": [
+        "荐"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "蜡",
+      "correct": "蠟",
+      "alternatives": [
+        "蜡"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "触",
+      "correct": "觸",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "赶",
+      "correct": "趕",
+      "alternatives": [],
+      "confidence": "medium"
+    },
+    {
+      "wrong": "钟",
+      "correct": "鍾",
+      "alternatives": [
+        "鐘",
+        "鈡"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "conversion_errors": [
+    {
+      "wrong": "皇後",
+      "correct": "皇后",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "頭發",
+      "correct": "頭髮",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "理發",
+      "correct": "理髮",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "髮展",
+      "correct": "發展",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "髮生",
+      "correct": "發生",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "令人發指",
+      "correct": "令人髮指",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "發型",
+      "correct": "髮型",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "發夾",
+      "correct": "髮夾",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "面條",
+      "correct": "麵條",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "面包",
+      "correct": "麵包",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "里面",
+      "correct": "裡面",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "这里",
+      "correct": "這裡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "那里",
+      "correct": "那裡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "屋里",
+      "correct": "屋裡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "心里",
+      "correct": "心裡",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "以后",
+      "correct": "以後",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "然后",
+      "correct": "然後",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "后来",
+      "correct": "後來",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "后面",
+      "correct": "後面",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "从前",
+      "correct": "從前",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "干淨",
+      "correct": "乾淨",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "干凈",
+      "correct": "乾淨",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "干净",
+      "correct": "乾淨",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "干燥",
+      "correct": "乾燥",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "餅干",
+      "correct": "餅乾",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "干部",
+      "correct": "幹部",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "骨干",
+      "correct": "骨幹",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "树干",
+      "correct": "樹幹",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "机會",
+      "correct": "機會",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "余下",
+      "correct": "餘下",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "有余",
+      "correct": "有餘",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "余額",
+      "correct": "餘額",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "余錢",
+      "correct": "餘錢",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一只貓",
+      "correct": "一隻貓",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一只狗",
+      "correct": "一隻狗",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一只鳥",
+      "correct": "一隻鳥",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一只手",
+      "correct": "一隻手",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "一只眼",
+      "correct": "一隻眼",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "两只",
+      "correct": "兩隻",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "两个人",
+      "correct": "兩個人",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "制作",
+      "correct": "製作",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "制造",
+      "correct": "製造",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "松開",
+      "correct": "鬆開",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "放松",
+      "correct": "放鬆",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "轻松",
+      "correct": "輕鬆",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "松手",
+      "correct": "鬆手",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "松散",
+      "correct": "鬆散",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "准備",
+      "correct": "準備",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "特征",
+      "correct": "特徵",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "游戲",
+      "correct": "遊戲",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "旅游",
+      "correct": "旅遊",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "历史",
+      "correct": "歷史",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "范圍",
+      "correct": "範圍",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "范围",
+      "correct": "範圍",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "示范",
+      "correct": "示範",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "愿意",
+      "correct": "願意",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "斗爭",
+      "correct": "鬥爭",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "爭斗",
+      "correct": "爭鬥",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "战斗",
+      "correct": "戰鬥",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "谷物",
+      "correct": "穀物",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "稻谷",
+      "correct": "稻穀",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "丰富",
+      "correct": "豐富",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "丑陋",
+      "correct": "醜陋",
+      "confidence": "medium",
+      "exclude_words": []
+    },
+    {
+      "wrong": "丑惡",
+      "correct": "醜惡",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "云朵",
+      "correct": "雲朵",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "白云",
+      "correct": "白雲",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "烏云",
+      "correct": "烏雲",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "千万",
+      "correct": "千萬",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "萬裏",
+      "correct": "萬里",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "幾裏路",
+      "correct": "幾里路",
+      "confidence": "high",
+      "exclude_words": []
+    },
+    {
+      "wrong": "采取",
+      "correct": "採取",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "采納",
+      "correct": "採納",
+      "confidence": "low",
+      "exclude_words": []
+    },
+    {
+      "wrong": "采用",
+      "correct": "採用",
+      "confidence": "low",
+      "exclude_words": []
+    }
+  ],
+  "de_particles": [
+    {
+      "id": "de-001",
+      "regex": "高興德(?!到)",
+      "suggestion": "高興得",
+      "example": "他高興德跳了起來。",
+      "confidence": "high"
+    },
+    {
+      "id": "de-002",
+      "regex": "(?:跑|走|寫|說|唱|笑|哭|打|睡|吃|學|做)的(?:很|非常|十分|特別|極|太)(?:快|慢|好|壞|大聲|清楚|厲害|開心|高興|糟糕)",
+      "suggestion": "將補語前的「的」改為「得」",
+      "example": "他跑的很快。",
+      "confidence": "low"
+    },
+    {
+      "id": "de-003",
+      "regex": "(?:高興|開心|難過|傷心|憤怒|驚訝|緊張|害怕|累|餓|疼)的(?:說不出話|說不出來|睡不著|站不起來|哭了|跳了起來)",
+      "suggestion": "將結果補語前的「的」改為「得」",
+      "example": "她累的站不起來。",
+      "confidence": "medium"
+    },
+    {
+      "id": "de-004",
+      "regex": "(?:我|你|他|她|我們|你們|他們)地(?:書|衣服|家|母親|父親|朋友|劍|房間)",
+      "suggestion": "將所有格的「地」改為「的」",
+      "example": "他把他地劍放在桌上。",
+      "confidence": "medium"
+    },
+    {
+      "id": "de-005",
+      "regex": "(?:我|你|他|她)得(?:書|衣服|母親|父親|朋友|房間)",
+      "suggestion": "將所有格的「得」改為「的」",
+      "example": "這是我得書。",
+      "confidence": "medium"
+    },
+    {
+      "id": "de-006",
+      "regex": "(?:紅色|藍色|綠色|黑色|白色|漂亮|美麗)地(?:花|衣服|房子|天空|眼睛|頭髮)",
+      "suggestion": "將名詞前的定語標記「地」改為「的」",
+      "example": "她穿著紅色地衣服。",
+      "confidence": "medium"
+    },
+    {
+      "id": "de-007",
+      "regex": "(?:慢慢|悄悄|靜靜|輕輕|默默|急忙|突然|認真|仔細)得(?:走|跑|說|看|回答|離開|打開|轉身)",
+      "suggestion": "將狀語標記「得」改為「地」",
+      "example": "他慢慢得走開了。",
+      "confidence": "medium"
+    },
+    {
+      "id": "de-008",
+      "regex": "(?<![地天])的的",
+      "suggestion": "刪去重複的「的」",
+      "example": "這是我的的書。",
+      "confidence": "high"
+    },
+    {
+      "id": "de-009",
+      "regex": "得得(?!到)",
+      "suggestion": "檢查是否重複寫了「得」",
+      "example": "他跑得得很快。",
+      "confidence": "low"
+    },
+    {
+      "id": "de-010",
+      "regex": "(?:紅|藍|綠|黑|白|漂亮|美麗)得(?:花|衣服|房子|天空)",
+      "suggestion": "將名詞前的「得」改為「的」",
+      "example": "她看見一朵紅得花。",
+      "confidence": "medium"
+    },
+    {
+      "id": "de-011",
+      "regex": "(?:真的|目的|標的|確的)地地",
+      "suggestion": "檢查重複助詞",
+      "example": "他真的地地走開。",
+      "confidence": "low"
+    }
+  ],
+  "notes": [
+    "台灣可用的「台／臺」「裡／裏」「著／着」等變體不一律判錯。",
+    "Big5 也收錄部分簡體同形字；其中常見簡體字補回為中信心候選。Big5 篩選不等同教育部字表。"
+  ],
+  "source_data_sha256": "12db6e837e7c68a3055360aa7cb49e80e23e0ea4704fdce78a7ccda3730b4016"
+}

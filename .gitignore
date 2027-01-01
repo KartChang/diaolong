@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# 本機設定與私密資訊
+.env
+.env.*
+!.env.example
+config.toml
+*.key
+*.pem
+
+# 審稿輸出與快取
+out/
+output/
+packet_groups/
+ai_cache.json
+.chapter_hashes.json
+*.sqlite
+*.db
+
+# 模型大檔與快取（超過 20MB 不納入版控）
+modules_draft/comic_vision/models/cnclip_quantized.onnx
+.hf_cache/
