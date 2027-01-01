@@ -1,2 +1,2 @@
-"""雕龍 (Diaolong) — 文組用創作編譯器."""
-__version__ = "1.0.0"
+"""雕龍 (Diaolong) — Hybrid Deterministic + AI Review Compiler for Novels, Comics & Animation."""
+__version__ = "0.14.0"

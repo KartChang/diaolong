@@ -3,7 +3,10 @@ import json
 import subprocess
 import sys
 import tempfile
+import importlib.util
 import unittest
+
+_HAS_PIL = importlib.util.find_spec('PIL') is not None
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +31,7 @@ class ComicVisionFlagTests(unittest.TestCase):
             self.assertNotIn("comic_vision", report)
             self.assertFalse((out / "comic_vision").exists())
 
+    @unittest.skipUnless(_HAS_PIL, '需要選用套件 Pillow（comic_vision）')
     def test_flag_on_without_panels_is_blocked(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
@@ -36,6 +40,7 @@ class ComicVisionFlagTests(unittest.TestCase):
             report = json.loads((out / "lint.json").read_text("utf-8"))
             self.assertEqual(report["comic_vision"]["status"], "BLOCKED")
 
+    @unittest.skipUnless(_HAS_PIL, '需要選用套件 Pillow（comic_vision）')
     def test_trait_checklist_flag_writes_questions(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)

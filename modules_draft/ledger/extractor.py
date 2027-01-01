@@ -152,10 +152,10 @@ _ITEM_USE_RE = re.compile(
     rf"(?:掏出|拿出|舉起|揮舞|亮出|打開|戴上|穿上|使用|催動|服下|喝下|吃下|點燃|握緊|抽出|拔出)[^。\n]{{0,8}}?(?:那(?:把|柄|支|張|顆|粒|瓶|個|隻|塊|面|盞|封|本|條|件|枚)|([一二兩三四五六七八九十\d]+)(?:把|柄|支|張|顆|粒|瓶|個|隻|塊|面|盞|封|本|條|件|枚))?[^。\n]{{0,6}}?{_ITEM_NOUN}"
 )
 _ITEM_LOSS_RE = re.compile(
-    rf"{_ITEM_NOUN}[^。\n]{{0,16}}(?:用完了|用光了|耗盡了|喝光了|吃光了|燒毀了|燒成灰|碎了|摔碎|砸碎|斷成兩截|徹底毀了|毀了|丟了|遺失|弄丟|被搶走|被奪走|交出去了|送人了|賣掉了|沉入河底|化為飛灰)"
+    rf"{_ITEM_NOUN}[^，。！？；：\n]{{0,16}}(?:用完了|用光了|耗盡了|喝光了|吃光了|燒毀了|燒成灰|碎了|摔碎|砸碎|斷成兩截|徹底毀了|毀了|丟了|遺失|弄丟|被搶走|被奪走|交出去了|送人了|賣掉了|沉入河底|化為飛灰)"
 )
 _ITEM_LOSS_PREFIX_RE = re.compile(
-    rf"(?:用完|用光|耗盡|喝光|吃光|燒毀|摔碎|砸碎|弄丟|遺失|丟掉|扔掉|毀掉|交出|送走|賣掉)了?[^。\n]{{0,8}}?{_ITEM_NOUN}"
+    rf"(?:用完|用光|耗盡|喝光|吃光|燒毀|摔碎|砸碎|弄丟|遺失|丟掉|扔掉|毀掉|交出|送走|賣掉)了?[^，。！？；：\n]{{0,8}}?{_ITEM_NOUN}"
 )
 _ITEM_COUNT_RE = re.compile(
     rf"(?:剩下|還有|共有|一共|只剩|手裡有|兜裡有|帶著)[^。\n]{{0,6}}?([一二兩三四五六七八九十\d]+)(?:把|柄|支|張|顆|粒|瓶|個|隻|塊|面|盞|封|本|條|件|枚)[^。\n]{{0,4}}?{_ITEM_NOUN}"
@@ -243,12 +243,82 @@ _MODIFIER_PREFIX_RE = re.compile(
 )
 
 
+_ENTITY_DEMONSTRATIVE_RE = re.compile(
+    r"^(?:那|這|該|原本的?|原來的?|那扇|這扇|那道|這道|那把|這把|那張|這張|那隻|這隻|那個|這個|那根|這根|那條|這條|那座|這座|那間|這間|那棟|這棟)+"
+)
+_DISAMBIG_TYPE_SUFFIXES = (
+    "渡口", "上游", "下游", "後門", "前門", "大門", "側門", "鐵門", "木門", "玻璃門",
+    "縣", "鎮", "村", "鄉", "幫", "派", "門", "閣", "樓", "店", "坊", "巷", "街", "橋", "廟", "院", "館", "堂", "府", "港", "站", "窗",
+)
+
+
 def _canonical_entity_name(raw: str) -> str:
     s = (raw or "").strip()
     if not s:
         return ""
+    s = _ENTITY_DEMONSTRATIVE_RE.sub("", s).strip()
+    # Strip leading material/color modifier only if it does NOT destroy a disambiguating place/org suffix
     s2 = _MODIFIER_PREFIX_RE.sub("", s).strip()
+    # Remove possessive 「的」 inside compound entity names like 「烘焙坊的後門」 -> 「烘焙坊後門」
+    s2 = re.sub(r"([\u4e00-\u9fff]{2,5})的(後門|前門|大門|側門|門口|窗戶|鑰匙|招牌|屋頂|地板|牆面|圍牆|櫃檯|桌子)", r"\1\2", s2)
     return s2 if len(s2) >= 2 else s
+
+
+def _register_entity_alias(ledger: StoryLedger, canonical: str, raw: str) -> None:
+    if not canonical or not raw:
+        return
+    aliases = ledger.entity_aliases.setdefault(canonical, [])
+    if raw not in aliases:
+        aliases.append(raw)
+
+
+_V14_PLACE_LEAD_VERB_RE = re.compile(r"^[\u4e00-\u9fff]{0,3}?(?:推開|拉開|關上|打開|走進|走出|來到|回到|望著|看著|盯著|走向|經過|穿過|離開|站在|坐在|停在|回到|從|在|到|進|出)")
+_V14_COMPOUND_MAT_NOUN_RE = re.compile(
+    r"(?:([\u4e00-\u9fff]{2,6}?(?:坊|店|館|院|樓|屋|房|寺|廟|廳|室|倉|庫|宅|府|巷|街|橋))的?)?"
+    r"(?:那扇|這扇|那道|這道|那把|這把|那張|這張|那座|這座|那只|這只|那個|這個)?"
+    r"(木質|木頭|木板|木製|木|玻璃|鐵製|鐵皮|鐵|黃銅|銅製|銅|銀色|銀製|銀|金色|金製|塑膠皮|塑膠|布面|帆布|牛皮|皮革|石頭|石板|石製|石|水泥|陶瓷|紙板|紙質|不鏽鋼|竹製|竹)的?"
+    r"(後門|前門|大門|側門|木門|門|窗戶|窗|鑰匙|箱子|盒子|桌子|椅子|橋|欄杆|圍牆|招牌|牌子|燈籠|燈罩|櫃檯|地板|屋頂|牆面|名牌|令牌|護身符)"
+)
+_V14_PREDICATE_MAT_RE = re.compile(
+    r"([\u4e00-\u9fff]{2,6}?(?:後門|前門|大門|側門|大廳|門口|窗戶|鑰匙|招牌|名牌|木牌|箱子|保溫箱|巡邏簿|筆記本|燈罩|燈籠|屋頂|地板|櫃檯|桌子|圍牆|橋))"
+    r"(?:原本|本來|一直|其實|向來|明明)?(?:是|為|改成|換成|變成|用|由|採用)"
+    r"(?:一扇|一道|一把|一張|一塊|一座|一個)?(?:厚重的?|老舊的?|斑駁的?|透明的?|磨砂的?|冰冷的?|沉重的?|漆黑的?|暗紅的?)?"
+    r"(木頭|木質|木板|木製|木|玻璃|鐵製|鐵皮|鐵|黃銅|銅製|銅|銀色|銀製|銀|金色|金|塑膠皮|塑膠|布面|帆布|牛皮|皮革|石頭|石板|石製|石|水泥|陶瓷|紙質|紙板|不鏽鋼|竹製|竹)(?:做的|製的|造的|打造|材質|門|窗|的)?"
+)
+_V14_LEFT_RIGHT_RE = re.compile(
+    r"(左|右)(手|臂|肩|耳|眼|臉|頰|眉|腿|腳|膝|掌|腕|指)(?:掌心|背|側|邊|上|裡|中)?[^，。！？；\n]{0,10}(胎記|疤痕|傷疤|刀疤|缺指|斷指|少了一根指頭|刺青|紋身|耳環|耳釘|黑痣|紅痣|痣|失明|瞎了|瘸了)"
+)
+_V14_COUNT_LIMIT_RE = re.compile(
+    r"([\u4e00-\u9fff]{2,6}?)(?:最多|至多|上限(?:是|為)?|一共只有|總共只有|只有|共有|限)(?:能容納|能放|能坐|能進)?([0-9一二兩三四五六七八九十百]+)(?:個|名|人|把|扇|張|隻|件|枚|條|次|間|層|把鑰匙|扇門)"
+)
+_V14_STATE_CHANGE_RE = re.compile(
+    r"([\u4e00-\u9fff]{2,8}?(?:後門|前門|大門|側門|門|窗戶|窗|鑰匙|招牌|木牌|箱子|保溫箱|巡邏簿|筆記本|燈罩|燈籠|屋頂|地板|櫃檯|桌子|圍牆|橋|房子|店面|烘焙坊))"
+    r"[^，。！？；\n]{0,14}(燒毀|燒掉|失火|被火燒|重建|重修|改建|翻修|換成|更換|改換|重漆|重新粉刷|重做|打破|砸碎|碎裂|拆掉|拆毀|替換|重新打造)"
+)
+
+
+def _normalize_material_value(val: str) -> str:
+    v = (val or "").strip()
+    mapping = [
+        (("木質", "木頭", "木板", "木製", "木"), "木"),
+        (("玻璃",), "玻璃"),
+        (("不鏽鋼", "鐵製", "鐵皮", "鐵"), "鐵"),
+        (("黃銅", "銅製", "銅"), "銅"),
+        (("銀色", "銀製", "銀"), "銀"),
+        (("金色", "金製", "金"), "金"),
+        (("塑膠皮", "塑膠"), "塑膠"),
+        (("布面", "布料", "帆布"), "布"),
+        (("牛皮", "皮革", "皮面", "皮質"), "皮"),
+        (("石頭", "石板", "石磚", "石製", "石"), "石"),
+        (("水泥",), "水泥"),
+        (("陶瓷",), "陶瓷"),
+        (("紙質", "紙板", "牛皮紙"), "紙"),
+        (("竹製", "竹"), "竹"),
+    ]
+    for keys, norm in mapping:
+        if any(k in v for k in keys):
+            return norm
+    return v
 
 
 _R13_LOC_NOUN_RE = re.compile(
@@ -353,6 +423,109 @@ def _extract_r13_chapter_facts(ledger: StoryLedger, seq: int, paras: Sequence[st
                     "chapter": seq, "paragraph": pi, "quote": quote,
                 })
                 counts["fixed_traits"] += 1
+        # V14 fixed traits: compound material+structure nouns (e.g. 烘焙坊那扇玻璃後門, 黃銅鑰匙)
+        for _cm in _V14_COMPOUND_MAT_NOUN_RE.finditer(p):
+            _place_pfx = _V14_PLACE_LEAD_VERB_RE.sub("", (_cm.group(1) or "").strip()).strip()
+            _mat_raw = (_cm.group(2) or "").strip()
+            _noun = (_cm.group(3) or "").strip()
+            if not _mat_raw or not _noun:
+                continue
+            # Avoid false matches like 「木門」 being matched as mat=木 noun=木門 -> normalize noun to 門
+            if _noun == "木門":
+                _noun = "門"
+            # Try to inherit nearby place prefix in same clause if not directly attached
+            if not _place_pfx:
+                _cstart = max(p.rfind("，", 0, _cm.start()), p.rfind("。", 0, _cm.start()), 0)
+                _pm = re.search(r"([\u4e00-\u9fff]{2,5}(?:坊|店|館|院|樓|屋|房|寺|廟|廳|室|倉|庫|宅|府))", p[_cstart:_cm.start()])
+                if _pm:
+                    _place_pfx = _pm.group(1)
+            _raw_ent = f"{_place_pfx}{_noun}" if _place_pfx else _noun
+            _canon = _canonical_entity_name(_raw_ent)
+            _norm_mat = _normalize_material_value(_mat_raw)
+            _register_entity_alias(ledger, _canon, _cm.group(0))
+            _key = (_canon, "material", _norm_mat)
+            if len(_canon) >= 2 and _key not in seen_traits:
+                seen_traits.add(_key)
+                ledger.fixed_traits.append({
+                    "entity": _raw_ent, "canonical": _canon, "kind": "structure_or_item",
+                    "trait_type": "material", "value": _norm_mat, "raw_value": _mat_raw,
+                    "chapter": seq, "paragraph": pi, "quote": quote,
+                })
+                counts["fixed_traits"] += 1
+
+        # V14 fixed traits: predicate material statements (e.g. 烘焙坊的後門是木門 / 鑰匙是黃銅的)
+        for _pm2 in _V14_PREDICATE_MAT_RE.finditer(p):
+            _raw_ent = (_pm2.group(1) or "").strip()
+            _mat_raw = (_pm2.group(2) or "").strip()
+            _canon = _canonical_entity_name(_raw_ent)
+            _norm_mat = _normalize_material_value(_mat_raw)
+            _register_entity_alias(ledger, _canon, _raw_ent)
+            _key = (_canon, "material", _norm_mat)
+            if len(_canon) >= 2 and _key not in seen_traits:
+                seen_traits.add(_key)
+                ledger.fixed_traits.append({
+                    "entity": _raw_ent, "canonical": _canon, "kind": "structure_or_item",
+                    "trait_type": "material", "value": _norm_mat, "raw_value": _mat_raw,
+                    "chapter": seq, "paragraph": pi, "quote": quote,
+                })
+                counts["fixed_traits"] += 1
+
+        # V14 fixed traits: character left/right permanent features (scar, birthmark, missing finger, etc.)
+        for _lr in _V14_LEFT_RIGHT_RE.finditer(p):
+            _side, _part, _feat = _lr.group(1), _lr.group(2), _lr.group(3)
+            _s_start = max(p.rfind("。", 0, _lr.start()), p.rfind("！", 0, _lr.start()), p.rfind("？", 0, _lr.start())) + 1
+            _s_pre = p[_s_start:_lr.start()]
+            _pool = list(dict.fromkeys(list(active_chars) + list(ledger.characters.keys())))
+            _ch_nm = ""
+            _hits = [(_s_pre.rfind(cn), cn) for cn in _pool if cn in _s_pre]
+            if _hits:
+                _hits.sort(key=lambda x: (-x[0], -len(x[1])))
+                _ch_nm = _hits[0][1]
+            else:
+                _nm = re.match(r"\s*([\u4e00-\u9fff]{2,3})(?:抬起|伸出|舉起|露出|低頭|看著|摸著|撫著|的|在|左|右)", _s_pre)
+                if _nm and _is_valid_char_name(_nm.group(1)):
+                    _ch_nm = _nm.group(1)
+            if not _ch_nm:
+                continue
+            _canon = f"{_ch_nm}:{_part}:{_feat}"
+            _key = (_canon, "left_right", _side)
+            if _key not in seen_traits:
+                seen_traits.add(_key)
+                ledger.fixed_traits.append({
+                    "entity": _ch_nm, "canonical": _canon, "kind": "character",
+                    "trait_type": "left_right", "value": f"{_side}{_part}{_feat}",
+                    "side": _side, "chapter": seq, "paragraph": pi, "quote": quote,
+                })
+                counts["fixed_traits"] += 1
+
+        # V14 fixed traits: count limits / capacities
+        for _cl in _V14_COUNT_LIMIT_RE.finditer(p):
+            _raw_ent = _cl.group(1).strip()
+            _num_v = _parse_num(_cl.group(2))
+            if _num_v is None or len(_raw_ent) < 2:
+                continue
+            _canon = _canonical_entity_name(_raw_ent)
+            _key = (_canon, "count_limit", str(_num_v))
+            if _key not in seen_traits:
+                seen_traits.add(_key)
+                ledger.fixed_traits.append({
+                    "entity": _raw_ent, "canonical": _canon, "kind": "rule",
+                    "trait_type": "count_limit", "value": str(_num_v), "raw_value": _cl.group(2),
+                    "chapter": seq, "paragraph": pi, "quote": quote,
+                })
+                counts["fixed_traits"] += 1
+
+        # V14 state-changing events (burn/rebuild/replace/repaint -> cancels fixed-attribute conflict across event)
+        for _sc in _V14_STATE_CHANGE_RE.finditer(p):
+            _raw_ent = re.sub(r"^[\u4e00-\u9fff]{0,4}?(?:把|將|讓|令|使|連|將那|把那)", "", _sc.group(1).strip()).strip()
+            _verb = _sc.group(2).strip()
+            _canon = _canonical_entity_name(_raw_ent)
+            if len(_canon) >= 2:
+                ledger.state_changes.append({
+                    "entity": _raw_ent, "canonical": _canon, "verb": _verb,
+                    "chapter": seq, "paragraph": pi, "quote": quote,
+                })
+
         # Fixed traits: diagram / mark part names (e.g. 箭頭 + 尖端 / 筆尖)
         dm = _R13_DIAGRAM_PART_RE.search(p)
         if dm:
@@ -610,12 +783,32 @@ def extract_chapter(ledger: StoryLedger, chapter: Dict[str, Any]) -> Dict[str, i
                 )
                 it.properties.append({"prop": prop, "chapter": seq, "paragraph": pi, "quote": quote})
 
+        def _pick_clause_actor(pos: int) -> str:
+            # Restrict to the same sentence/clause before pos first so another character's realm isn't blamed on 主角
+            clause_start = max(p.rfind("。", 0, pos), p.rfind("！", 0, pos), p.rfind("？", 0, pos), p.rfind("；", 0, pos)) + 1
+            clause_end_candidates = [idx for idx in (p.find("。", pos), p.find("！", pos), p.find("？", pos), p.find("；", pos)) if idx != -1]
+            clause_end = min(clause_end_candidates) if clause_end_candidates else len(p)
+            sub_clause_start = max(clause_start, p.rfind("，", 0, pos) + 1)
+            local_before = p[sub_clause_start:pos]
+            sent_before = p[clause_start:pos]
+            sent_all = p[clause_start:clause_end]
+            known_pool = list(dict.fromkeys(list(active_chars) + list(ledger.characters.keys())))
+            for region in (local_before, sent_before, sent_all):
+                hits = [(region.rfind(cn), cn) for cn in known_pool if cn in region]
+                if hits:
+                    hits.sort(key=lambda x: (-x[0], -len(x[1])))
+                    return hits[0][1]
+            # Fallback: look for a plausible 2-3 char Chinese name right before the realm cue in the same sentence
+            nm_m = re.search(r"([\u4e00-\u9fff]{2,3})(?:早已|已|已經|剛|剛剛|才|竟然|竟|突破|達到|停在|邁入|晉升|是|乃|為|修為|境界|如今)[^，。！？；\n]{0,6}$", sent_before)
+            if nm_m and _is_valid_char_name(nm_m.group(1)):
+                return nm_m.group(1)
+            return next((cn for cn in active_chars if cn in p), "主角")
+
         # Abilities / Cultivation / Stats
         for m in _CULT_RE.finditer(p):
             realm, sub = m.group(1), m.group(2)
             val = _extract_cult_val(realm, sub)
-            # Attribute to nearest mentioned character or "主角"
-            ent = next((cn for cn in active_chars if cn in p), "主角")
+            ent = _pick_clause_actor(m.start())
             key = f"{ent}:cultivation:修為"
             st = ledger.abilities.setdefault(key, AbilityStatState(entity=ent, kind="cultivation", name="修為"))
             st.history.append({"value": val, "raw": m.group(0), "chapter": seq, "paragraph": pi, "quote": quote})
@@ -624,7 +817,7 @@ def extract_chapter(ledger: StoryLedger, chapter: Dict[str, Any]) -> Dict[str, i
         for m in _GAME_LV_RE.finditer(p):
             lv = int(m.group(1) or m.group(2))
             if 1 <= lv <= 999:
-                ent = next((cn for cn in active_chars if cn in p), "主角")
+                ent = _pick_clause_actor(m.start())
                 key = f"{ent}:game_level:等級"
                 st = ledger.abilities.setdefault(key, AbilityStatState(entity=ent, kind="game_level", name="等級"))
                 st.history.append({"value": lv, "raw": m.group(0), "chapter": seq, "paragraph": pi, "quote": quote})

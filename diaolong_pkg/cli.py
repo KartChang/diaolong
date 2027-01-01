@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import anim, comic, novel
+from . import __version__, anim, comic, novel
 from .core import (
     ToolBox,
     content_hash,
@@ -61,7 +61,8 @@ def build_cost_log(chapters: List[Dict[str, Any]], result: Dict[str, Any], uncha
     ai_chars_sent = result["hybrid_stats"].get("ai_chars_sent", 0)
     total_decisions = max(1, rule_diags + ai_reqs)
     code_share = rule_diags / total_decisions
-    savings_pct = (1.0 - (est_ai_tokens / max(1, naive_tokens))) * 100.0
+    raw_savings_pct = (1.0 - (est_ai_tokens / max(1, naive_tokens))) * 100.0
+    savings_pct = max(0.0, raw_savings_pct)
     return {
         "chapters_total": len(chapters),
         "chapters_unchanged_skipped": unchanged_count,
@@ -84,6 +85,9 @@ def build_cost_log(chapters: List[Dict[str, Any]], result: Dict[str, Any], uncha
         "naive_full_llm_estimated_tokens": naive_tokens,
         "naive_tokens_per_chapter": round(naive_tokens / n_ch, 1),
         "estimated_token_savings_pct": round(savings_pct, 2),
+        "raw_token_delta_pct": round(raw_savings_pct, 2),
+        "packet_expansion_ratio": round(ai_chars_sent / max(1, active_chars), 3),
+        "queue_stats": ((result.get("hybrid_stats") or {}).get("coverage_report") or {}).get("queue_stats", {}),
     }
 
 
@@ -484,7 +488,7 @@ def main() -> None:
         res = run_hybrid_checks("novel", ctx, toolbox=tb, cache_path=cache_path, token_budget=args.token_budget, packet_mode=args.packet_mode)
         cost_log = build_cost_log(chapters, res, unchanged_count=unchanged, active_seqs=active_seqs)
         report = {
-            "compiler": "雕龍 (Diaolong) v1.2-round6",
+            "compiler": f"雕龍 (Diaolong) v{__version__}",
             "module": "novel",
             "work_title": work_title,
             "chapter_count": len(chapters),
@@ -538,7 +542,7 @@ def main() -> None:
             spec["_bible_visual_reference"] = visual_ref
             write_visual_reference(visual_ref, out_dir / "model_sheet_refs.json")
         res = run_hybrid_checks("comic", spec, cache_path=cache_path, token_budget=args.token_budget)
-        report = {"compiler": "雕龍 (Diaolong) v1.1-round5", "module": "comic", "source": str(args.path), **res}
+        report = {"compiler": f"雕龍 (Diaolong) v{__version__}", "module": "comic", "source": str(args.path), **res}
         if visual_ref is not None:
             report["bible_visual_reference"] = {"subjects": {k: len(v["model_sheets"]) for k, v in visual_ref["subjects"].items()}, "model_sheet_count": len(visual_ref["all_model_sheets"]), "missing_files": visual_ref["missing_files"], "vision_module": visual_ref["vision_module"], "file": str(out_dir / "model_sheet_refs.json")}
         if getattr(args, "comic_vision", False):
@@ -562,7 +566,7 @@ def main() -> None:
             spec["_bible_visual_reference"] = visual_ref
             write_visual_reference(visual_ref, out_dir / "model_sheet_refs.json")
         res = run_hybrid_checks("anim", spec, cache_path=cache_path, token_budget=args.token_budget)
-        report = {"compiler": "雕龍 (Diaolong) v1.1-round5", "module": "anim", "source": str(args.path), **res}
+        report = {"compiler": f"雕龍 (Diaolong) v{__version__}", "module": "anim", "source": str(args.path), **res}
         if visual_ref is not None:
             report["bible_visual_reference"] = {"subjects": {k: len(v["model_sheets"]) for k, v in visual_ref["subjects"].items()}, "model_sheet_count": len(visual_ref["all_model_sheets"]), "missing_files": visual_ref["missing_files"], "vision_module": visual_ref["vision_module"], "file": str(out_dir / "model_sheet_refs.json")}
         (out_dir / "lint.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), "utf-8")

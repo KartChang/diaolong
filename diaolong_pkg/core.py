@@ -263,6 +263,8 @@ def run_hybrid_checks(
         coverage_report["raw_candidates_before_dedupe"] = raw_candidate_count
         coverage_report["unified_packets_emitted"] = len(scheduled_reqs)
         coverage_report["deduped_candidates"] = max(0, raw_candidate_count - len(scheduled_reqs))
+        if isinstance(u_cov, dict) and "queue_stats" in u_cov:
+            coverage_report["queue_stats"] = u_cov["queue_stats"]
 
     # Global priority ordering so targeted high/medium/low candidates always precede sweep batches
     prio_rank = {"high": 0, "medium": 1, "low": 2, "sweep": 3}
@@ -403,14 +405,37 @@ def verify_and_merge_ai_responses(
     cache_path: Optional[Path] = None,
     out_path: Optional[Path] = None,
     refine_out_path: Optional[Path] = None,
+    ai_requests_path: Optional[Path] = None,
+    strict_exclusion_check: bool = False,
 ) -> Dict[str, Any]:
-    """Verify headless AI responses with code; merge verified ones and emit refinement requests for contradicted ones."""
+    """Verify headless AI responses with code; merge verified ones and emit refinement requests for contradicted or unchecked hard items."""
     report = json.loads(lint_json_path.read_text("utf-8"))
     cache = load_ai_cache(cache_path)
     existing = report.get("diagnostics", [])
     verified_added = 0
     ai_judged_positive = 0
     refine_requests: List[Dict[str, Any]] = []
+
+    req_hard_map: Dict[str, List[Dict[str, Any]]] = {}
+    eff_req_path = ai_requests_path
+    if eff_req_path is None:
+        cand_req = lint_json_path.parent / "ai_requests.jsonl"
+        if cand_req.exists():
+            eff_req_path = cand_req
+    if eff_req_path is not None and eff_req_path.exists():
+        for rline in eff_req_path.read_text("utf-8").splitlines():
+            rline = rline.strip()
+            if not rline:
+                continue
+            try:
+                robj = json.loads(rline)
+                rid = robj.get("request_id", "")
+                tc = robj.get("tool_context") or {}
+                rhc = tc.get("required_hard_checks") or []
+                if rid and rhc:
+                    req_hard_map[rid] = rhc
+            except Exception:
+                continue
 
     if ai_responses_path.exists():
         for line in ai_responses_path.read_text("utf-8").splitlines():
@@ -434,14 +459,38 @@ def verify_and_merge_ai_responses(
                     verified_added += 1
                 else:
                     contradictions.append({"diagnostic": d, "reason": reason})
-            if contradictions:
+            # V14 Exclusion-evidence check: if AI returned no diagnostics for a packet with required hard checks,
+            # verify checked_items when strict_exclusion_check=True or when checked_items is supplied.
+            rid = item.get("request_id", "refine")
+            req_hards = req_hard_map.get(rid) or []
+            unchecked_hards: List[Dict[str, Any]] = []
+            if not diags and req_hards and (strict_exclusion_check or "checked_items" in item):
+                checked_raw = item.get("checked_items") or []
+                checked_ids = set()
+                for ci_obj in checked_raw:
+                    if isinstance(ci_obj, dict):
+                        cid = str(ci_obj.get("id") or ci_obj.get("check_id") or "").strip()
+                        ev = str(ci_obj.get("evidence") or ci_obj.get("ledger_cell") or ci_obj.get("sentence") or "").strip()
+                        if cid and ev:
+                            checked_ids.add(cid)
+                    elif isinstance(ci_obj, str) and ci_obj.strip():
+                        checked_ids.add(ci_obj.strip())
+                for rh in req_hards:
+                    if rh.get("id") not in checked_ids:
+                        unchecked_hards.append(rh)
+
+            if contradictions or unchecked_hards:
+                reasons = [c["reason"] for c in contradictions]
+                if unchecked_hards:
+                    reasons.append(f"未提出排除舉證的硬帳候選：{', '.join(u['id'] for u in unchecked_hards)}")
                 refine_requests.append({
-                    "request_id": item.get("request_id", "refine"),
+                    "request_id": rid,
                     "content_hash": h,
                     "attempt": int(item.get("attempt", 1)) + 1,
-                    "prior_contradiction": "; ".join(c["reason"] for c in contradictions),
-                    "question": "程式反向核驗發現前一輪 AI 斷言與原文資料矛盾，請修正章號、短引錨或重新判讀。",
+                    "prior_contradiction": "; ".join(reasons),
+                    "question": "程式核驗發現引文不符或硬帳候選未附逐項排除舉證，請補充核對並重新判讀。",
                     "contradicted_items": contradictions,
+                    "unchecked_hard_checks": unchecked_hards,
                 })
             elif h:
                 cache[h] = valid_diags

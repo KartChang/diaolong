@@ -514,7 +514,14 @@ def run_continuity_checks(
         for pi, p in enumerate(ch.get("paragraphs") or [], 1):
             # 4a. Era/tech anachronism
             if ledger.era == "ancient":
-                m = ANCIENT_ANACHRONISMS.search(p)
+                m = None
+                for _am in ANCIENT_ANACHRONISMS.finditer(p):
+                    if _am.group(1) == "冷氣":
+                        _pre = p[max(0, _am.start() - 8):_am.start()]
+                        if re.search(r"(?:倒抽|倒吸|吸了|抽了|冒|冒出|散發|透出|一陣|一股|森然|陰森|寒意|陣陣)", _pre):
+                            continue
+                    m = _am
+                    break
                 if m:
                     rules_hit = index.retrieve_world_rules(p, before_seq=seq, top_k=1)
                     pkt = _build_packet(

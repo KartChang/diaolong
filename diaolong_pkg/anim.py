@@ -304,3 +304,69 @@ def check_an_fidelity(spec: Dict[str, Any]) -> List[Diagnostic]:
                 suggestion="確認改編原創加戲或章節對應是否正確",
             ))
     return diags
+
+@register_rule("anim", "AN-FIXED-TRAIT", "動畫分鏡跨鏡固定屬性衝突檢查（材質／左右／數量上限，支援狀態變更事件取消）")
+def check_an_fixed_trait(spec: Dict[str, Any]) -> Tuple[List[Diagnostic], List[AIRequest]]:
+    """V14: Reuse StoryLedger fixed-attribute extraction + state-change cancellation across animation shots."""
+    diags: List[Diagnostic] = []
+    reqs: List[AIRequest] = []
+    shots = spec.get("shots") or []
+    if len(shots) < 2:
+        return diags, reqs
+    try:
+        from modules_draft.ledger.extractor import extract_chapter
+        from modules_draft.ledger.schema import StoryLedger
+        from .novel import _has_state_change_between
+    except Exception:
+        return diags, reqs
+
+    led = StoryLedger(work_id=str(spec.get("work_id") or spec.get("title") or "anim"))
+    for idx, sh in enumerate(shots, start=1):
+        parts = [
+            str(sh.get("prompt") or ""),
+            str(sh.get("scene") or ""),
+            str(sh.get("dialogue") or ""),
+            str(sh.get("subtitle") or ""),
+            str(sh.get("action") or ""),
+        ]
+        paras = [t.strip() for t in parts if t.strip()]
+        if paras:
+            extract_chapter(led, {"seq": idx, "paragraphs": paras})
+
+    grouped: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for ft in led.fixed_traits:
+        k = (str(ft.get("canonical") or ""), str(ft.get("trait_type") or ""))
+        if k[0] and k[1] and ft.get("value"):
+            grouped.setdefault(k, []).append(ft)
+
+    for (canon, ttype) in sorted(grouped.keys()):
+        items = sorted(grouped[(canon, ttype)], key=lambda x: (int(x.get("chapter", 0)), int(x.get("paragraph", 0))))
+        if len(items) < 2:
+            continue
+        prev = items[0]
+        for cur in items[1:]:
+            p_idx = int(prev.get("chapter", 0))
+            c_idx = int(cur.get("chapter", 0))
+            if c_idx <= p_idx or str(cur.get("value")) == str(prev.get("value")):
+                continue
+            if _has_state_change_between(led.state_changes, canon, p_idx, c_idx, int(cur.get("paragraph", 1))):
+                prev = cur
+                continue
+            span = (
+                f"動畫分鏡固定屬性跨鏡衝突［{canon}｜{ttype}］：\n"
+                f"Shot {p_idx}（值：{prev.get('value')}）：「{str(prev.get('quote', ''))[:140]}」\n"
+                f"Shot {c_idx}（值：{cur.get('value')}）：「{str(cur.get('quote', ''))[:140]}」"
+            )
+            reqs.append(AIRequest(
+                request_id=f"AN-FIXED-TRAIT-S{p_idx}-S{c_idx}-{canon}",
+                check_code="AN-FIXED-TRAIT",
+                checklist_code="分鏡一致性",
+                module="anim",
+                priority="high",
+                location=f"Shot {c_idx}",
+                span=span,
+                question=f"實體「{canon}」的固定屬性（{ttype}）在 Shot {p_idx} 為「{prev.get('value')}」，在 Shot {c_idx} 為「{cur.get('value')}」。請核對是否為同一物件／特徵且構成跨鏡矛盾。",
+                tool_context={"entity": canon, "trait_type": ttype, "prev_shot": p_idx, "cur_shot": c_idx},
+                allowed_tools=[],
+            ))
+    return diags, reqs

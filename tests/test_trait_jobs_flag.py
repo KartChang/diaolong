@@ -3,7 +3,10 @@ import json
 import subprocess
 import sys
 import tempfile
+import importlib.util
 import unittest
+
+_HAS_PIL = importlib.util.find_spec('PIL') is not None
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +16,7 @@ PANELS = FIXTURE / "panels"
 SHEETS = FIXTURE / "model-sheet"
 
 
+@unittest.skipUnless(_HAS_PIL, '需要選用套件 Pillow（comic_vision）')
 class TraitJobsFlagTests(unittest.TestCase):
     def test_trait_jobs_flag_writes_small_jobs(self):
         with tempfile.TemporaryDirectory() as td:

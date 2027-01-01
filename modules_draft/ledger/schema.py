@@ -175,7 +175,9 @@ class StoryLedger:
     fixed_traits: List[Dict[str, Any]] = field(default_factory=list)
     cognition_events: List[Dict[str, Any]] = field(default_factory=list)
     event_dates: List[Dict[str, Any]] = field(default_factory=list)
-    version: str = "ledger-v1.0"
+    entity_aliases: Dict[str, List[str]] = field(default_factory=dict)
+    state_changes: List[Dict[str, Any]] = field(default_factory=list)
+    version: str = "ledger-v1.4"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -204,6 +206,8 @@ class StoryLedger:
             "fixed_traits": list(self.fixed_traits),
             "cognition_events": list(self.cognition_events),
             "event_dates": list(self.event_dates),
+            "entity_aliases": {k: list(v) for k, v in self.entity_aliases.items()},
+            "state_changes": list(self.state_changes),
         }
 
     @classmethod
@@ -234,6 +238,8 @@ class StoryLedger:
             fixed_traits=list(d.get("fixed_traits", [])),
             cognition_events=list(d.get("cognition_events", [])),
             event_dates=list(d.get("event_dates", [])),
+            entity_aliases={k: list(v) for k, v in d.get("entity_aliases", {}).items()},
+            state_changes=list(d.get("state_changes", [])),
         )
 
     def save(self, path: Path | str) -> Path:
@@ -259,4 +265,7 @@ class StoryLedger:
             "attributes": len(self.attributes),
             "graph_edges": len(self.graph_edges),
             "graph_alerts": len(self.graph_alerts),
+            "fixed_traits": len(self.fixed_traits),
+            "entity_aliases": len(self.entity_aliases),
+            "state_changes": len(self.state_changes),
         }

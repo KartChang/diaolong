@@ -652,6 +652,12 @@ def check_h6_warn(ctx: NovelContext) -> List[Diagnostic]:
             continue
         rating = (c.get("rating") or "").strip()
         warnings = (c.get("warnings") or "").strip()
+        # Bug fix (v14): do not emit rating/warning mismatch if chapter has no rating or warning header at all
+        if not rating and not warnings:
+            continue
+        _work_text_sample = " ".join((c.get("chapter_title") or "", c.get("work_title") or "", " ".join((c.get("paragraphs") or [])[:5])))
+        _is_forensic = bool(re.search(r"仵作|驗屍|法醫|刑偵|命案|屍檢|衙門|捕快", _work_text_sample))
+        _is_xianxia = bool(re.search(r"修仙|修真|靈氣|煉氣|築基|金丹|仙門|魔修|劍氣|法寶|飛劍|武林|俠客", _work_text_sample))
         seen_cats = set()
         for pi, p in enumerate(c.get("paragraphs", []), start=1):
             for wcat, kws in WARNING_KEYWORDS.items():
@@ -659,8 +665,10 @@ def check_h6_warn(ctx: NovelContext) -> List[Diagnostic]:
                     continue
                 for kw in kws:
                     if kw in p:
-                        # 「斬斷他的線／斬斷魚線」 is cutting a fishing line, not bloody violence
-                        if kw == "斬斷" and re.search(r"斬斷[^。]{0,6}(線|魚線|繩)", p):
+                        if kw == "屍體" and _is_forensic:
+                            continue
+                        # 「斬斷他的線／斬斷魚線」 or xianxia/wuxia sword combat is not unexpected graphic gore
+                        if kw == "斬斷" and (re.search(r"斬斷[^。]{0,6}(線|魚線|繩|枷鎖|念頭|因果|靈脈|觸手)", p) or _is_xianxia):
                             continue
                         smoke_sev = None
                         if wcat == "抽菸":
@@ -1495,6 +1503,9 @@ def check_cont_firsttime(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIRe
     incidental_stop = {
         "三遍", "兩遍", "一遍", "幾遍", "一次", "兩次", "三次", "幾次", "一下", "一點", "一些",
         "樣子", "時候", "地方", "東西", "表情", "反應", "感覺", "語氣", "動作",
+        "安靜", "發抖", "沉默", "微笑", "緊張", "害怕", "奇怪", "熟悉", "冰冷", "溫暖",
+        "聲音", "目光", "眼神", "空氣", "呼吸", "心跳", "點頭", "搖頭", "轉身", "抬頭",
+        "低頭", "開口", "說話", "看著", "望著", "聽著", "心裡", "心中", "微微", "輕輕",
     }
     micro_expr_re = re.compile(r"(皺起?眉頭?|皺眉|挑眉|眨眼|愣住|笑出聲|嘆氣|抿嘴|點頭|搖頭|發呆|失神)")
     idx = getattr(ctx, "_ledger_index", None)
@@ -1559,10 +1570,10 @@ def check_cont_firsttime(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIRe
                         return
                     ov = ent_ov + ct_ov
                 else:
-                    if len(ct_ov) < 1 and not (micro_root and micro_root in ht):
+                    if len(ct_ov) < 2 and not (micro_root and micro_root in ht):
                         return
                     score = len(ct_ov)
-                    ov = ct_ov
+                    ov = sorted(ct_ov)
                 hits.append((score, int(hch), int(hpi), ht, ov))
 
             if idx is not None:
@@ -2086,6 +2097,9 @@ def check_logic_num(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIRequest
             p_grams = _grams(p)
             for cat, rx in unit_cats:
                 for m in rx.finditer(p):
+                    # Skip idiomatic body-movement steps (退後一步 / 往前兩步 / 跨出一步) which are not spatial measurements
+                    if m.group(3) == "步" and re.search(r"(?:退|進|走|跨|邁|移|停|讓|慢|快|搶|踏|後退|上前|往前|退後|挪)[^，。！？\n]{0,2}$", p[max(0, m.start() - 4):m.start()]):
+                        continue
                     v1 = _to_float(m.group(1))
                     if v1 is None or v1 <= 0:
                         continue
@@ -2124,7 +2138,7 @@ def check_logic_num(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIRequest
                     if ratio < 1.5:
                         continue
                     shared = {g for g in (g1 & g2) if not any(c in "的了是在有和與把被讓給對就也都還又再才這那我你他她個些大約概左右多近超過不到上下一二兩三四五六七八九十百千0123456789公尺米分里丈寸步坪斤噸分鐘小時秒" for c in g)}
-                    if len(shared) < 2:
+                    if len(_distinct_shared_units(shared)) < 2:
                         continue
                     seen_pairs.add((p1, p2))
                     span = (
@@ -2434,8 +2448,78 @@ def check_h4_said(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIRequest]]
     return [], reqs
 
 
-_REL = re.compile(r"昨天|前天|大前天|[二三四五兩]天前")
+_REL = re.compile(r"昨天|昨日|昨晚|昨夜|前天|前夜|前晚|前兩夜|前兩晚|大前天|[一二兩三四五六七八九十\d]+[天日夜晚]前")
 _DAYMARK = re.compile(r"臘月[初]?[一二三四五六七八九十廿]+|正月[初]?[一二三四五六七八九十]+|[一二三四五六七八九十]+月[一二三四五六七八九十]+日|隔天|第二天|翌日|次日|隔日|第[二三四五]天|[兩三四五]天後|隔天下午|那天傍晚|當天夜裡")
+
+
+_CAL_MONTH_DAY_RE = re.compile(r"([0-9一二三四五六七八九十]+)月(?:初([一二三四五六七八九十])|([0-9一二三四五六七八九十廿]+)[日號])")
+_STORY_DAY_NUM_RE = re.compile(r"第([0-9一二三四五六七八九十百]+)[天日]")
+_NEXT_DAY_ADVANCE_RE = re.compile(r"(?:隔天|隔日|翌日|次日|第二天|轉天|明早|明天早上)")
+_N_DAYS_LATER_RE = re.compile(r"(?:過了|經過|相隔|隔了)?([0-9一二三四五六七八九十]+)(?:天|日)(?:後|以後|之後|過去)")
+_MONTH_DAYS_APPROX = {1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
+
+
+def _parse_calendar_day_ordinal(text: str) -> Optional[int]:
+    m = _CAL_MONTH_DAY_RE.search(text or "")
+    if not m:
+        return None
+    mo = _cn_int(m.group(1))
+    dy = _cn_int(m.group(2) or m.group(3))
+    if mo is None or dy is None or not (1 <= mo <= 12) or not (1 <= dy <= 31):
+        return None
+    return sum(_MONTH_DAYS_APPROX[i] for i in range(1, mo)) + dy
+
+
+def _parse_relative_day_offset(phrase: str) -> Optional[int]:
+    p = (phrase or "").strip()
+    if any(k in p for k in ("大前天", "大前夜", "大前晚")):
+        return 3
+    if any(k in p for k in ("前天", "前夜", "前晚", "前兩夜", "前兩晚", "兩天前", "兩日前", "二天前", "二日前")):
+        return 2
+    if any(k in p for k in ("昨天", "昨日", "昨晚", "昨夜", "前一晚", "前一夜", "一天前", "一日前")):
+        return 1
+    m = re.search(r"([0-9一二兩三四五六七八九十]+)(?:天|日|夜|晚)前", p)
+    if m:
+        return _cn_int(m.group(1))
+    return None
+
+
+def _build_story_day_map(chapters: Sequence[Dict[str, Any]]) -> Dict[int, int]:
+    """Normalize chapter dates and day-advance cues into integer story-day indices."""
+    story_days: Dict[int, int] = {}
+    cur_day: Optional[int] = None
+    base_cal: Optional[int] = None
+    for c_ in chapters:
+        seq = c_["seq"]
+        head_paras = (c_.get("paragraphs") or [])[:3]
+        head_txt = "\n".join(head_paras)
+        cal_ord = _parse_calendar_day_ordinal(head_txt)
+        if cal_ord is not None:
+            if base_cal is None:
+                base_cal = cal_ord
+                cur_day = 1
+            else:
+                delta = cal_ord - base_cal
+                if delta < -180:  # year wrap
+                    delta += 365
+                cur_day = 1 + delta
+        else:
+            dm = _STORY_DAY_NUM_RE.search(head_txt)
+            if dm:
+                v = _cn_int(dm.group(1))
+                if v is not None:
+                    cur_day = v
+            elif cur_day is not None:
+                nm = _N_DAYS_LATER_RE.search(head_txt)
+                if nm:
+                    dv = _cn_int(nm.group(1))
+                    if dv is not None and 1 <= dv <= 365:
+                        cur_day += dv
+                elif _NEXT_DAY_ADVANCE_RE.search(head_txt):
+                    cur_day += 1
+        if cur_day is not None:
+            story_days[seq] = cur_day
+    return story_days
 
 
 @register_rule("novel", "N-H4-RELTIME", "相對時間詞（昨天／前天／N天前）與故事經過時間對照")
@@ -2453,6 +2537,7 @@ def check_h4_reltime(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIReques
             if dm:
                 ch_dates[c_["seq"]] = dm.group(0)
                 break
+    story_days = _build_story_day_map(ctx.chapters)
 
     for idx, (seq, pi, p) in enumerate(flat):
         if not ctx.is_active(seq):
@@ -2487,21 +2572,143 @@ def check_h4_reltime(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIReques
                     if key != prev:
                         marks.append(f"Ch{s2} P{p2}「{dm.group(0)}」")
                         prev = key
-            ev_lines = [
-                f"事件原發 Ch{s2} P{p2}" + (f"（原發章節日期：{ch_dates[s2]}）" if s2 in ch_dates else "") + f": {q}"
-                for _, s2, p2, q in scored[:4]
-            ]
+            rel_offset = _parse_relative_day_offset(mm.group(0))
+            cur_sday = story_days.get(seq)
+            day_math_notes: List[str] = []
+            day_mismatch = False
+            ev_lines = []
+            for _, s2, p2, q in scored[:4]:
+                ev_sday = story_days.get(s2)
+                d_info = []
+                if s2 in ch_dates:
+                    d_info.append(f"日期：{ch_dates[s2]}")
+                if ev_sday is not None:
+                    d_info.append(f"故事第 {ev_sday} 天")
+                if rel_offset is not None and cur_sday is not None and ev_sday is not None:
+                    expected_day = cur_sday - rel_offset
+                    actual_delta = cur_sday - ev_sday
+                    if actual_delta != rel_offset:
+                        day_mismatch = True
+                        day_math_notes.append(
+                            f"本章為故事第 {cur_sday} 天，「{mm.group(0)}」應指向第 {expected_day} 天，但 Ch.{s2} P.{p2} 發生在第 {ev_sday} 天（實距 {actual_delta} 天，相差 {abs(actual_delta - rel_offset)} 天）"
+                        )
+                ev_lines.append(f"事件原發 Ch{s2} P{p2}" + (f"（{'；'.join(d_info)}）" if d_info else "") + f": {q}")
+            day_math_block = ("\n【相對時間換算衝突】" + "；".join(day_math_notes)) if day_math_notes else ""
             span = (
-                f"相對時間句 Ch{seq} P{pi}" + (f"（本章日期：{cur_date}）" if cur_date else "") + f": {p[:220]}\n"
-                f"前文事件原發段落與日期：\n" + "\n".join(ev_lines) +
+                f"相對時間句 Ch{seq} P{pi}"
+                + (f"（本章日期：{cur_date}）" if cur_date else "")
+                + (f"（故事第 {cur_sday} 天）" if cur_sday is not None else "")
+                + f": {p[:220]}\n"
+                f"前文事件原發段落與日期：\n" + "\n".join(ev_lines) + day_math_block +
                 "\n日期／經過標記：" + "；".join(marks[-14:])
             )
             reqs.append(_mk_req(
                 "N-H4-RELTIME", "H4", seq, pi, span=span,
-                question=f"此處用「{mm.group(0)}」指涉先前的事。請直接對照本章日期與事件原發章節的日期，判斷：(1) 所指事件距離現在是否確實是「{mm.group(0)}」；(2) 句中對先前事件的描述是否與前文一致。兩者皆無問題則回傳空 diagnostics；有矛盾則判定 H4 並引用矛盾的前文位置。",
-                priority="medium" if cur_date else "low",
+                question=f"此處用「{mm.group(0)}」指涉先前的事。請直接對照本章故事天數／日期與事件原發章節的天數／日期，判斷：(1) 所指事件距離現在是否確實是「{mm.group(0)}」；(2) 句中對先前事件的描述是否與前文一致。兩者皆無問題則回傳空 diagnostics；有矛盾則判定 H4 並引用矛盾的前文位置。",
+                priority="high" if day_mismatch else ("medium" if cur_date else "low"),
             ))
             break
+    return [], reqs
+
+
+def _has_state_change_between(
+    state_changes: Sequence[Dict[str, Any]],
+    canon: str,
+    prev_ch: int,
+    cur_ch: int,
+    cur_para: int,
+) -> Optional[Dict[str, Any]]:
+    """Return a state-changing event (burned/rebuilt/replaced) on canon between prev_ch and cur_ch if any."""
+    for sc in state_changes:
+        sc_ch = int(sc.get("chapter", 0) or 0)
+        sc_para = int(sc.get("paragraph", 0) or 0)
+        if not (prev_ch <= sc_ch <= cur_ch):
+            continue
+        if sc_ch == cur_ch and sc_para > cur_para:
+            continue
+        sc_canon = str(sc.get("canonical", "") or "")
+        if not sc_canon:
+            continue
+        if sc_canon == canon or (len(sc_canon) >= 2 and len(canon) >= 2 and (sc_canon in canon or canon in sc_canon)):
+            return sc
+    return None
+
+
+@register_rule("novel", "N-H4-FIXED-TRAIT", "固定屬性跨章衝突主動比對（材質／左右／數量上限，支援狀態變更事件取消）")
+def check_h4_fixed_trait(ctx: NovelContext) -> Tuple[List[Diagnostic], List[AIRequest]]:
+    """V14: Programmatically pull and compare fixed attributes across arbitrary chapter distances without cue words."""
+    reqs: List[AIRequest] = []
+    led = getattr(ctx, "_ledger", None)
+    if led is None:
+        try:
+            _try_external_ledger_check(ctx)
+            led = getattr(ctx, "_ledger", None)
+        except Exception:
+            led = None
+    if led is None:
+        return [], reqs
+    ft_list = list(getattr(led, "fixed_traits", []) or [])
+    state_changes = list(getattr(led, "state_changes", []) or [])
+    if not ft_list:
+        return [], reqs
+
+    # Group fixed traits by (canonical, trait_type) ordered by (chapter, paragraph)
+    grouped: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for ft in ft_list:
+        canon = str(ft.get("canonical", "") or "").strip()
+        ttype = str(ft.get("trait_type", "") or "").strip()
+        val = str(ft.get("value", "") or "").strip()
+        if not canon or not ttype or not val:
+            continue
+        grouped.setdefault((canon, ttype), []).append(ft)
+
+    cancelled_count = 0
+    seen_conflicts = set()
+    for (canon, ttype) in sorted(grouped.keys()):
+        items = sorted(grouped[(canon, ttype)], key=lambda x: (int(x.get("chapter", 0) or 0), int(x.get("paragraph", 0) or 0)))
+        if len(items) < 2:
+            continue
+        first_by_work: Dict[str, Dict[str, Any]] = {}
+        for ft in items:
+            ch = int(ft.get("chapter", 0) or 0)
+            wk = _work_key_map(ctx).get(ch, "")
+            prev = first_by_work.get(wk)
+            if prev is None:
+                first_by_work[wk] = ft
+                continue
+            prev_ch = int(prev.get("chapter", 0) or 0)
+            if ch <= prev_ch:
+                continue
+            if not ctx.is_active(ch):
+                continue
+            prev_val = str(prev.get("value", "") or "").strip()
+            cur_val = str(ft.get("value", "") or "").strip()
+            if prev_val == cur_val:
+                continue
+            # Check state-changing event cancellation between prev_ch and ch
+            cur_para = int(ft.get("paragraph", 1) or 1)
+            sc = _has_state_change_between(state_changes, canon, prev_ch, ch, cur_para)
+            if sc is not None:
+                cancelled_count += 1
+                # Update baseline to the post-change trait value
+                first_by_work[wk] = ft
+                continue
+            ckey = (canon, ttype, ch, cur_para, cur_val)
+            if ckey in seen_conflicts:
+                continue
+            seen_conflicts.add(ckey)
+            span = (
+                f"固定屬性跨章衝突候選［{canon}｜{ttype}］：\n"
+                f"前文首見 Ch.{prev_ch} P.{prev.get('paragraph', 1)}（值：{prev_val}）：「{str(prev.get('quote', ''))[:160]}」\n"
+                f"本章記載 Ch.{ch} P.{cur_para}（值：{cur_val}）：「{str(ft.get('quote', ''))[:160]}」"
+            )
+            reqs.append(_mk_req(
+                "N-H4-FIXED-TRAIT", "H4", ch, cur_para, span=span,
+                question=f"實體「{canon}」的固定屬性（{ttype}）在 Ch.{prev_ch} 記為「{prev_val}」，但在 Ch.{ch} 記為「{cur_val}」，中間未檢出重建或更換事件。請比對兩處原文，確認是否為同一實體且構成設定矛盾；若為不同物件或前文另有交代變更，請引用原文說明排除理由。",
+                priority="high",
+                extra={"entity": canon, "trait_type": ttype, "prev_chapter": prev_ch, "prev_value": prev_val, "cur_value": cur_val},
+            ))
+    ctx._fixed_trait_cancelled = cancelled_count
     return [], reqs
 
 
@@ -3707,14 +3914,14 @@ _PRECISION_RULE = (
     "都必須引用能直接消解矛盾的具體原文原句（附 Ch.X P.Y）；若沒有原文直接支持，不可僅以「讀者可自行腦補／合理推測／期間可能發生過」為由排除 CONT、TIME 或 LOGIC 問題。"
     "此外，凡是正文用語已直接蘊含當下持有或穿著狀態（例如「身上那件」「手上的」「口袋裡的」），若要排除與同章或前文時間點的矛盾，必須證明該狀態在那一刻確實為真，不可僅因句子沒有另寫『當時正穿著／拿著』而排除。"
     "【逐項排除對照規則】排除任何回指、矛盾、絕對語句或時間線候選時，必須逐項列出前文與本章各自的「主詞、對象、原因／條件、結果／內容、時間範圍」；確認每一項都相容才能排除，不可只核對前半句就忽略後半句，也不可只確認物件相同就忽略規則或結果不同。"
-    "【逐句核對全段規則】在排除任何候選或完成某段審稿前，必須逐句核對整個段落的每一個分句，不可只看完候選標出的那一句就跳過同段其餘句子（同段常同時藏有材質、部位稱呼、認知或日期錯誤）。"
+    "【逐句核對全段規則】在排除任何候選或完成某段審稿前，必須逐句核對整個段落的每一個分句，不可只看完候選標出的那一句就跳過同段其餘句子（同段常同時藏有材質、部位稱呼、認知或日期錯誤）。對【硬帳候選】若判定無矛盾，須在回覆中以 checked_items 列出核對過的句子、帳本欄位與原文依據；未核對的硬帳候選會退回重判。"
     "【實質矛盾與合併規則】若前者屬文學對比（非同一對象或期間），或角色已從知情者轉述得知該事件、只是敘述未逐一寫出轉述時的附帶細節，不應回報。同一根本原因造成的多處問題，應合併為一筆回報並列出所有位置。"
 )
 
 _HARD_CHECKLIST_ITEM = "(1)硬性錯誤：上方【程式已判定硬性錯誤】不可自行排除，除非引出正文明確倒敘標示句；"
 
 _UNIFIED_CHECKLIST_PROMPT = (
-    "【雕龍v1.3整合清單】請讀完整章節原文並檢查："
+    "【雕龍v1.4整合清單】請讀完整章節原文並檢查："
     + _HARD_CHECKLIST_ITEM
     + "(2)回指查證：逐條比對【回指前文強制查證】與前文原文（物件細節/位置/車型/數量/頁數/年資/書寫工具/住院與事件日期/等級/重複發現）；"
     "(3)跨章設定與連續性(CONT)：姿勢動作銜接、物品收放消耗、未進門卻有室內痕跡、稱謂口吻、設定集與快照衝突；"
@@ -3933,7 +4140,7 @@ def _build_chunk_ledger_provenance(
 
     # 1b. Direct-trigger provenance (event-date, repeat-quote, cognition, reltime) first so it is never crowded out
     for r in chunk_reqs:
-        if r.check_code in ("N-H4-EVENTDATE", "N-LOGIC-REPEAT-QUOTE", "N-CONT-REALIZATION", "N-H4-RELTIME"):
+        if r.check_code in ("N-H4-FIXED-TRAIT", "N-H4-EVENTDATE", "N-LOGIC-REPEAT-QUOTE", "N-CONT-REALIZATION", "N-H4-RELTIME"):
             prov = _extract_provenance_snippet(r)
             if prov:
                 _add(prov)
@@ -4631,6 +4838,18 @@ def _checklist_for_packet(has_hard: bool) -> str:
     return txt + _PRECISION_RULE
 
 
+SOFT_RULE_CODES = {
+    "N-R2-FLUENCY", "N-R2-STYLE", "N-R2-TERM", "N-R2-PROSE-SWEEP",
+    "N-R3-RESTATE", "N-R3-SYNONYM", "N-R3-PAD", "N-R3-LEN",
+    "N-SENSE", "N-DIALOG",
+}
+
+
+def classify_candidate_queue(check_code: str) -> str:
+    """V14 dual-queue classifier: hard (cross-chapter/fact/time contradictions) vs soft (style/repetition)."""
+    return "soft" if check_code in SOFT_RULE_CODES else "hard"
+
+
 def _novel_build_unified_packets(
     self: NovelContext,
     raw_reqs: List[AIRequest],
@@ -4706,17 +4925,35 @@ def _novel_build_unified_packets(
                 p_start = ch_paras[0][0]
                 p_end = ch_paras[-1][0]
                 chunk_reqs: List[AIRequest] = []
+                hard_chunk_reqs: List[AIRequest] = []
+                soft_chunk_reqs: List[AIRequest] = []
                 flagged_pis: set = set()
-                cues_by_pi: Dict[int, List[str]] = {}
+                hard_cues_by_pi: Dict[int, List[str]] = {}
+                soft_cues_by_pi: Dict[int, List[str]] = {}
+                required_hard_checks: List[Dict[str, Any]] = []
                 for r_pi, r in chap_reqs:
                     if (r_pi is None and ci == 1) or (r_pi is not None and p_start <= r_pi <= p_end):
                         chunk_reqs.append(r)
                         key_pi = r_pi if r_pi is not None else p_start
                         flagged_pis.add(key_pi)
+                        q_kind = classify_candidate_queue(r.check_code)
                         c_sum = _compact_cue_summary(r, full=(depth_mode == "full"))
-                        lst = cues_by_pi.setdefault(key_pi, [])
-                        if c_sum not in lst:
-                            lst.append(c_sum)
+                        if q_kind == "hard":
+                            hard_chunk_reqs.append(r)
+                            lst = hard_cues_by_pi.setdefault(key_pi, [])
+                            if c_sum not in lst:
+                                lst.append(c_sum)
+                            required_hard_checks.append({
+                                "id": f"{r.check_code}@Ch.{seq}P.{key_pi}",
+                                "code": r.check_code,
+                                "para": key_pi,
+                                "summary": c_sum[:120],
+                            })
+                        else:
+                            soft_chunk_reqs.append(r)
+                            lst = soft_cues_by_pi.setdefault(key_pi, [])
+                            if c_sum not in lst:
+                                lst.append(c_sum)
 
                 allow_bold_panel = _work_uses_bold_system_panels(self, seq)
                 body_lines: List[str] = []
@@ -4759,28 +4996,34 @@ def _novel_build_unified_packets(
                     bible_block = _build_chunk_bible_and_state_block(self, seq, raw_chunk_text, depth_mode)
                     if bible_block:
                         sections.append(bible_block)
-                    cue_lines = []
-                    for kpi in sorted(cues_by_pi.keys()):
-                        cues = cues_by_pi[kpi]
-                        if depth_mode != "full":
-                            cues = cues[:4]
-                        cue_lines.append(f"P{kpi}: " + "; ".join(cues))
-                    if depth_mode == "full":
-                        # Full mode keeps every clue complete, one paragraph per line.
-                        cue_block = "\n".join(cue_lines)
-                        if cue_block:
-                            sections.append("【程式預掃線索】\n" + cue_block)
-                    else:
-                        kept = []
-                        for ln in cue_lines:
-                            if len(" | ".join(kept + [ln])) > cue_cap:
-                                break
-                            kept.append(ln)
-                        omitted = len(cue_lines) - len(kept)
-                        if omitted:
-                            kept.append(f"（另有 {omitted} 段的完整線索因篇幅未列出，可用工具查詢。）")
-                        if kept:
-                            sections.append("【程式預掃線索】" + " | ".join(kept))
+                    # V14 Dual-Queue Rendering: Hard queue gets full dedicated budget; Soft queue is compressed and capped independently
+                    prescan_parts: List[str] = []
+                    hard_lines = []
+                    for kpi in sorted(hard_cues_by_pi.keys()):
+                        hard_lines.append(f"P{kpi}: " + "; ".join(hard_cues_by_pi[kpi]))
+                    if hard_lines:
+                        prescan_parts.append("[硬帳候選（高優先，必查）]\n" + "\n".join(hard_lines))
+                    soft_cap = 3200 if depth_mode == "full" else 220
+                    soft_max_items = 20 if depth_mode == "full" else 4
+                    soft_lines = []
+                    soft_kept_count = 0
+                    soft_total_count = sum(len(v) for v in soft_cues_by_pi.values())
+                    soft_used = 0
+                    for kpi in sorted(soft_cues_by_pi.keys()):
+                        dedup_soft = soft_cues_by_pi[kpi][:2]
+                        ln = f"P{kpi}: " + "; ".join(dedup_soft)
+                        if (soft_used + len(ln) + 1 > soft_cap or soft_kept_count >= soft_max_items) and soft_lines:
+                            break
+                        soft_lines.append(ln)
+                        soft_used += len(ln) + 1
+                        soft_kept_count += len(dedup_soft)
+                    soft_omitted = max(0, soft_total_count - soft_kept_count)
+                    if soft_lines:
+                        if soft_omitted:
+                            soft_lines.append(f"（軟帳另已壓縮略過 {soft_omitted} 條重複／文風提示，不影響硬帳預算。）")
+                        prescan_parts.append("[軟帳提示（文風／重複，抽樣參考）]\n" + "\n".join(soft_lines))
+                    if prescan_parts:
+                        sections.append("【程式預掃線索】\n" + "\n".join(prescan_parts))
 
                 fmt_findings = _chapter_fmt_findings(self, seq, p_start, p_end)
                 if fmt_findings:
@@ -4828,6 +5071,9 @@ def _novel_build_unified_packets(
                         "blind_stage": blind_stage,
                         "merged_rule_codes": sorted({r.check_code for r in chunk_reqs}),
                         "merged_candidate_count": len(chunk_reqs),
+                        "hard_candidate_count": len(hard_chunk_reqs),
+                        "soft_candidate_count": len(soft_chunk_reqs),
+                        "required_hard_checks": required_hard_checks,
                     },
                     allowed_tools=["find_mentions", "chapter_stats", "entity_state_at", "verify_quote"],
                 ))
@@ -4835,8 +5081,15 @@ def _novel_build_unified_packets(
 
     full_pkts, full_uncov = _assemble("full")
     full_est = sum(max(120, int((len(p.span) + len(p.question)) / 1.4)) for p in full_pkts)
+    _q_hard = sum(1 for r in raw_reqs if r.check_code != "N-R2-PROSE-SWEEP" and classify_candidate_queue(r.check_code) == "hard")
+    _q_soft = sum(1 for r in raw_reqs if r.check_code != "N-R2-PROSE-SWEEP" and classify_candidate_queue(r.check_code) == "soft")
+    _queue_stats = {
+        "hard_candidates": _q_hard,
+        "soft_candidates": _q_soft,
+        "fixed_trait_cancelled_by_state_change": int(getattr(self, "_fixed_trait_cancelled", 0) or 0),
+    }
     if token_budget is None or full_est <= token_budget:
-        return full_pkts, {"depth_mode": "full", "uncovered_spans": full_uncov, "depth_warning": ""}
+        return full_pkts, {"depth_mode": "full", "uncovered_spans": full_uncov, "depth_warning": "", "queue_stats": _queue_stats}
 
     chosen_mode = "full"
     chosen_packets: List[AIRequest] = full_pkts
@@ -4858,6 +5111,7 @@ def _novel_build_unified_packets(
         "depth_mode": chosen_mode,
         "uncovered_spans": chosen_uncovered,
         "depth_warning": warning,
+        "queue_stats": _queue_stats,
     }
 
 
