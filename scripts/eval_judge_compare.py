@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import statistics
 import time
 from pathlib import Path
 from typing import Any, Dict, List
@@ -47,6 +48,7 @@ def eval_model_on_suite(
                 if not case["is_positive"]:
                     fp_clean = len(diags)
                     clean_s = dt
+                    ch_fp_counts = [sum(1 for d in diags if d.location.startswith(f"Ch.{c['seq']} ")) for c in case["chapters"]]
                 else:
                     hit = any(d.location == ak["error_loc"] for d in diags)
                     if hit:
@@ -59,6 +61,8 @@ def eval_model_on_suite(
             report["sets"]["xiuxian-wenji"] = {
                 "clean_9ch_elapsed_s": clean_s,
                 "clean_fp": fp_clean,
+                "median_clean_fp_per_ch": statistics.median(ch_fp_counts) if ch_fp_counts else 0,
+                "max_clean_fp_per_ch": max(ch_fp_counts) if ch_fp_counts else 0,
                 "tp_exact": tp,
                 "fn": fn,
                 "fp_on_pos": fp_pos,
@@ -109,7 +113,7 @@ def main() -> None:
     ap.add_argument("--finetuned-model", required=True, help="Fine-tuned GGUF 模型路徑")
     ap.add_argument("--xiuxian-dir", default="/workspace/niyi/novels/xiuxian-wenji/chapters")
     ap.add_argument("--r17-dir", default="/workspace/niyi/novels/nupin-lingzhi/snapshots/r17")
-    ap.add_argument("--aimake-heldout-dir", default="/workspace/diaolong-train/heldout-aimake")
+    ap.add_argument("--aimake-heldout-dir", default="/workspace/diaolong-train-expanded/heldout", help="預設使用擴充版 6 部 aimake 保留作品")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--skip-r17", action="store_true")
     ap.add_argument("--skip-aimake", action="store_true")

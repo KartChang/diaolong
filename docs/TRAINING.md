@@ -1,0 +1,210 @@
+# 雕龍（Diaolong）本地語意覆核模型微調手冊（v17 M4）
+
+本文件為完整交接手冊，供後續開發者或自動化代理人（如 Codex）在無需回溯對話紀錄的情況下，從零重現資料集建置、零洩漏檢查、免費 GPU（Colab / Kaggle）QLoRA 微調、GGUF 匯出與本機 `llama.cpp` 評測流程。
+
+> **嚴格規範**：本文件與 Git 倉庫**絕不包含任何私人小說內文與任何 API Token／金鑰**。所有訓練資料與保留測試原文僅存於本機 `/workspace/diaolong-train*`，上傳至雲端訓練平台時必須維持 **private**。
+
+---
+
+## 1. 目標
+
+雕龍的規則與帳本層（v16 + v17 M2）可穩定捕捉確定性矛盾，但對高階語意硬傷（銘文名稱錯置、秘密揭露無反應、束縛物件異地受損、物理尺度矛盾等）召回率偏低。
+本階段目標是以 **免費開源 Apache-2.0 小模型（主目標 `Qwen3.5-4B`，備援 `Qwen3.5-2B`）** 搭配 QLoRA 微調，打造專用於雕龍 `--judge local` Pass 2 的本機 CPU 語意覆核器：
+- 在保留集上顯著提升真實語意矛盾召回率；
+- 同時維持乾淨章節低誤報（目標接近 0 FP/章），壓制過度字面解讀、合法回憶、比喻、撒謊與合理解釋造成的誤報。
+
+---
+
+## 2. 資料生成腳本與指令
+
+### 2.1 預設訓練資料（推薦使用擴充現代小說版）
+預設訓練資料位於 `/workspace/diaolong-train-expanded/data/`（`train.jsonl` 4,480 筆、`dev.jsonl` 350 筆、`stats.json`），已打包為不含保留集的純訓練壓縮檔：
+- Colab 上傳包：`/workspace/diaolong-train/colab/diaolong_data.zip`（8.41 MB，僅含 `train.jsonl`、`dev.jsonl`、`stats.json`）。
+
+### 2.2 基礎資料生成腳本（可重現參考）
+```bash
+# 位於本倉庫 scripts/build_judge_dataset.py（seed=42，7 大類別 50/50 平衡 + 硬負例）
+/workspace/diaolong-venv/bin/python /workspace/diaolong-dev/scripts/build_judge_dataset.py
+```
+- 7 大類別（各 50% `contradiction` / 50% `consistent`）：
+  1. `object_location`（物件位置／容器／持有者）
+  2. `perception`（光源、距離、感官模態）
+  3. `knowledge_secret`（知識來源／秘密揭露反應）
+  4. `scale_physics`（尺度／物理可行性）
+  5. `name_swap`（具名實體／銘文名稱錯置）
+  6. `time_arith`（時辰算術／時間間隔）
+  7. `body_ability`（傷勢／身體與能力限制）
+- 硬負例（全數歸入 `consistent`）：合法回憶（`memory`）、角色撒謊或吹噓（`lie_bluff`）、比喻修辭（`metaphor`）、推測語氣（`hedge_guess`）、場景內合理解釋（`in_scene_explanation`）、正常跨章推進（`normal_progression`）。
+
+### 2.3 預設資料集分布（`/workspace/diaolong-train-expanded/data/stats.json`）
+- **訓練集 4,480 筆**（2,240 contradiction / 2,240 consistent，7 類各 640 筆）：
+  - aimake.tw 主站現代小說（12 部作品）：**3,544 筆（79.1%）**
+  - 自有非保留小說（`dushi-yinxiu`、`wangyou-tiaoji`）：**499 筆（11.1%）**
+  - Project Gutenberg 公領域古典名著（《西遊記》#23962、《水滸傳》#23863、《三國志演義》#23950）：**437 筆（9.8%）**
+- **開發集 350 筆**（175 / 175，7 類各 50 筆）：主站 277 筆、自有 32 筆、古典 41 筆。
+
+---
+
+## 3. 來源與切分規則（嚴格按整部作品切分）
+
+1. **按整部作品切分（By Work）**：同一部作品的章節只能全部在訓練集或全部在保留集，嚴禁同書跨 split。
+2. **嚴格保留測試集（Held-Out，絕不可進入訓練或開發集）**：
+   - `/workspace/niyi/novels/xiuxian-wenji/chapters/`（第 1–9 章）
+   - `/workspace/niyi/novels/nupin-lingzhi/snapshots/r17/`（連帶 `nupin-lingzhi` 全系列皆不進訓練，避免與 r17 重疊）
+   - `/workspace/diaolong-train-expanded/heldout/`（6 部跨作者 aimake.tw 作品：`grok-bot-1214iry`、`huiwenzhen-1u8e1tr`、`shiguang-18pb2z2`、`wanle-1hhi7q3`、`xiaozhu-1h4okj1`、`yian-chen-1ax9nsw`）
+   - `/workspace/diaolong-train/heldout-aimake/`（前述 6 部中的原 3 部子集）
+3. **阿金盲測保留章節禁令**：**絕對不可使用阿金作品（特別是 185–189、195–199、205–209 等盲測章節）作為訓練或開發來源**。
+4. **授權紀錄**：
+   - Project Gutenberg 古典名著：Public Domain。
+   - 自有小說：Author-owned（僅本機與私人訓練使用）。
+   - aimake.tw 主站作品：已獲准用於本機私人微調，**嚴禁外流、公開或提交至 GitHub**。
+
+---
+
+## 4. 零洩漏檢查（Leakage Check）
+
+每次重建或更換訓練資料後，必須以 30 字 sliding shingle 對比全部 4 個保留目錄，確認 `leakage_hits` 全為 `0` 且 `train` / `dev` 無完全相同輸入：
+
+```bash
+/workspace/diaolong-venv/bin/python - << 'EOF'
+import hashlib, json, re
+from pathlib import Path
+
+DATA_DIR = Path("/workspace/diaolong-train-expanded/data")
+HELDOUTS = [
+    ("xiuxian-wenji", Path("/workspace/niyi/novels/xiuxian-wenji/chapters")),
+    ("nupin-lingzhi-r17", Path("/workspace/niyi/novels/nupin-lingzhi/snapshots/r17")),
+    ("aimake-heldout-orig", Path("/workspace/diaolong-train/heldout-aimake")),
+    ("aimake-heldout-expanded", Path("/workspace/diaolong-train-expanded/heldout")),
+]
+shingles = {}
+for name, root in HELDOUTS:
+    s = set()
+    if root.exists():
+        for fp in sorted(root.rglob("*.md")):
+            txt = re.sub(r"\s+", "", fp.read_text(encoding="utf-8", errors="ignore"))
+            for i in range(0, max(0, len(txt) - 30 + 1), 15):
+                s.add(txt[i : i + 30])
+    shingles[name] = s
+
+hits = {k: 0 for k in shingles}
+for fn in ("train.jsonl", "dev.jsonl"):
+    for line in (DATA_DIR / fn).open(encoding="utf-8"):
+        comp = re.sub(r"\s+", "", json.loads(line)["messages"][1]["content"])
+        for name, sh in shingles.items():
+            if any(comp[i : i + 30] in sh for i in range(0, max(0, len(comp) - 30 + 1), 15)):
+                hits[name] += 1
+print("leakage_hits:", hits)
+assert all(v == 0 for v in hits.values())
+EOF
+```
+
+**實測驗證結果（2027-01-01）**：`xiuxian-wenji: 0`、`nupin-lingzhi-r17: 0`、`aimake-heldout-orig: 0`、`aimake-heldout-expanded: 0`；`train_unique=4480`、`dev_unique=350`、`train_dev_exact_overlap=0`。
+
+---
+
+## 5. 免費 GPU 訓練流程（Colab 優先 / Kaggle 備援）
+
+### 5.1 Google Colab（T4 15 GB，已驗證可用，優先執行 Pilot）
+1. 在瀏覽器開啟 Google Colab，選擇 **執行階段 → 變更執行階段類型 → T4 GPU**。
+2. 先上傳並執行 **小規模 Pilot Notebook**：`/workspace/diaolong-train/colab/pilot.ipynb`（倉庫備份於 `training/colab/pilot.ipynb`）。
+3. 將 `/workspace/diaolong-train/colab/diaolong_data.zip` 上傳至 `/content/diaolong_data.zip`（Notebook 內亦有自動上傳視窗）。
+4. 依序執行所有儲存格（約 **30–45 分鐘**）：
+   - 先跑 Zero-Shot Base 在 350 筆 Dev 上的逐類分數；
+   - 抽取 **602 筆平衡 Pilot 樣本**（7 類 × 2 標籤 × 43 筆，seed=42）跑 2 epochs QLoRA；
+   - 印出 **Base vs Pilot 逐類 Acc/P/R/FP 對照表**與 **GO / STOP 決策閘**（依 #646 建議：若 ΔF1 < +0.05 或誤報惡化即停止，不盲目放大資料）；
+   - 若為 **GO**，自動匯出 `diaolong-judge-pilot-qwen3.5-4b-q4_k_m.gguf`，並可透過 `files.download` 下載或同步存至 Google Drive 專屬資料夾 **`MyDrive/妮依/diaolong/`**（嚴禁觸碰 Drive 內其他 AI 的資料夾）。
+5. Pilot 回本機通過 Unseen Held-Out 驗證後，才改跑完整版 `/workspace/diaolong-train/colab/full.ipynb`（4,480 筆，2 epochs，約 **2.5–3.5 小時**）。
+
+### 5.2 Kaggle GPU（T4 / P100 16 GB，備援）
+- Kaggle CLI 路徑：`/workspace/kaggle-venv/bin/kaggle`
+- 憑證位置：`~/.kaggle/access_token`（**切勿印出或提交其內容**）。
+- **目前狀態注意**：新註冊帳號在 Kaggle 上可能暫時被限制無法執行 GPU Notebook（account too new），待帳號解鎖後再使用以下指令：
+
+```bash
+# 1. 將 dataset-metadata.json 與 kernel-metadata.json 中的 <KAGGLE_USERNAME> 替換為實際帳號（維持 private）
+# 2. 上傳私密資料集（使用擴充版資料）
+cp /workspace/diaolong-train/kaggle/dataset-metadata.json /workspace/diaolong-train-expanded/data/
+/workspace/kaggle-venv/bin/kaggle datasets create -p /workspace/diaolong-train-expanded/data --dir-mode zip
+
+# 3. 推送並執行 GPU Kernel
+/workspace/kaggle-venv/bin/kaggle kernels push -p /workspace/diaolong-train/kaggle
+/workspace/kaggle-venv/bin/kaggle kernels status <KAGGLE_USERNAME>/diaolong-judge-qwen35-4b-qlora
+
+# 4. 下載輸出的 GGUF Q4_K_M
+mkdir -p /workspace/models/finetuned
+/workspace/kaggle-venv/bin/kaggle kernels output <KAGGLE_USERNAME>/diaolong-judge-qwen35-4b-qlora -p /workspace/models/finetuned
+```
+
+---
+
+## 6. 基座模型選擇與零樣本比較（為什麼選 Qwen3.5-4B）
+
+在 8 核 CPU（Sapphire Rapids，15 GB RAM，無 GPU）搭配 `llama.cpp b13880`（原生支援 `qwen35` hybrid Gated DeltaNet，無需升級）之實測：
+
+| 模型（Apache-2.0, Q4_K_M） | 檔案大小 | CPU Prefill (`pp512`) | CPU Decode (`tg128`) | `xiuxian-wenji` 9 章耗時 | `xiuxian-wenji` 乾淨 9 章誤報 | `xiuxian-wenji` 植入 Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| `Qwen3-4B-Q4_K_M` | 2.32 GiB | 210.34 tok/s | 13.21 tok/s | 690.71s | 7 | 25.0% (1/4) |
+| `Qwen3.5-4B-Q4_K_M` | 2.54 GiB | 160.37 tok/s | 7.05 tok/s | 758.13s | **0** | 0.0% (0/4) |
+
+**選用理由**：
+- `Qwen3.5-4B` 在 9 章乾淨小說上達成 **0 誤報**（大幅優於 `Qwen3-4B` 的 7 筆誤報），且 Pass 1 在全部 4 類語意正例都已成功撈出逐字候選（3/1/3/1 筆），只是零樣本 Pass 2 過於保守而全部刷掉；這正是 QLoRA 微調 Pass 2 最能發揮效果的理想起點。
+- 若本機 CPU 速度吃緊，可在 Notebook 將 `DIAOLONG_BASE_MODEL` 改為 `unsloth/Qwen3.5-2B` 作為提速備援。
+
+---
+
+## 7. 超參數與 GPU 時間預估（T4 15–16 GB）
+
+- 量化與框架：Unsloth 4-bit NF4 QLoRA（自動回退 `peft + bitsandbytes + trl`）
+- LoRA 設定：`r=16`, `lora_alpha=32`, `lora_dropout=0.0`
+- Target modules（涵蓋 Attention 與 Gated DeltaNet）：`q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkvz, in_proj_ba, out_proj`
+- 序列長度：`max_seq_length=2048`；優化器：`paged_adamw_8bit`；`lr=2e-4`（cosine, warmup 5%）；`fp16=True`
+- **預估時間（T4）**：
+  - **Pilot（602 筆，2 epochs，batch=2×4=8，~150 steps + 兩次 350 筆 Dev 評測）**：**約 30–45 分鐘**
+  - **Full（4,480 筆，2 epochs，batch=2×8=16，~560 steps）**：**約 2.5–3.5 小時**（`Qwen3.5-2B` 約 1.3–1.8 小時）
+
+---
+
+## 8. GGUF 匯出與本機 `llama.cpp` 執行
+
+Notebook 訓練完成後會透過 `model.save_pretrained_gguf(..., quantization_method="q4_k_m")` 產出合併後單檔 GGUF（放至 `/workspace/models/finetuned/`）。本機直接以 `--judge local` 呼叫：
+
+```bash
+# 檔名含 diaolong 或 judge 時，--judge-format auto 會自動切換為微調訓練一致的 Prompt 格式
+diaolong novel /path/to/chapters \
+  --judge local \
+  --local-model /workspace/models/finetuned/diaolong-judge-pilot-qwen3.5-4b-q4_k_m.gguf \
+  --judge-format auto \
+  --out-dir /tmp/diaolong-out
+```
+
+---
+
+## 9. 評測指令與事前固定評估表
+
+### 9.1 Base vs Fine-Tuned 對照指令
+```bash
+/workspace/diaolong-venv/bin/python /workspace/diaolong-dev/scripts/eval_judge_compare.py \
+  --base-model /workspace/models/Qwen3.5-4B-Q4_K_M.gguf \
+  --finetuned-model /workspace/models/finetuned/diaolong-judge-pilot-qwen3.5-4b-q4_k_m.gguf \
+  --out /workspace/diaolong-train/eval_pilot_vs_base.json
+```
+此腳本會分開輸出 3 組完全未見過之 Held-Out 結果（`xiuxian-wenji`、`nupin-lingzhi/r17` 乾淨基線、`diaolong-train-expanded/heldout` 6 部跨作者作品），並附帶每章誤報中位數（`median_clean_fp_per_ch`）與最大值（`max_clean_fp_per_ch`）。
+
+### 9.2 事前固定結果紀錄表（Dev / Unseen / Clean FP 分開回報）
+
+| 模型版本 | Dev 350 (Acc / P / R / FP) | Unseen `xiuxian-wenji` (Exact R / P) | Unseen `aimake` 6 部 (Exact R / Clean FP) | Clean 9 章誤報（`xiuxian` / `r17`） | 9 章 CPU 耗時 |
+|---|---|---|---|---|---|
+| `Qwen3-4B` Base (zero-shot) | — | 25.0% (1/4) / 11.1% | TBD | 7 / TBD | 690.71s |
+| `Qwen3.5-4B` Base (zero-shot) | TBD (Pilot Cell 4) | 0.0% (0/4) / 0.0% | TBD | **0** / TBD | 758.13s |
+| `Qwen3.5-4B` Pilot (602 筆) | **TBD** | **TBD** | **TBD** | **TBD** | **TBD** |
+| `Qwen3.5-4B` Full (4,480 筆) | **TBD** | **TBD** | **TBD** | **TBD** | **TBD** |
+
+---
+
+## 10. 已知弱點與實作陷阱
+
+1. **合成錯誤過於模板化**：目前 4,480 筆資料改善了上下文多樣性（79% 主站現代小說），但矛盾與硬負例仍由程式模板生成，真實編輯抓出的隱性文學硬傷（如 G1–G6）樣本仍極少；因此 **Dev 分數上升不代表 Unseen 真實錯誤一定改善**，必須以本機 Held-Out 驗證為準。
+2. **Pass 1 漏撈上限**：微調的是 Pass 2 覆核器；若 Pass 1 未能把可疑句子撈進候選清單，Pass 2 再強也無法召回。後續可依討論區 #646 建議，讓小模型主動尋找反證並區分「遮蔽／附著位置／秘密揭露」帳本，資訊不足時輸出「不判」。
+3. **Colab 15 GB 記憶體與斷線**：切勿把 `per_device_train_batch_size` 調大於 2 或關閉 `use_gradient_checkpointing='unsloth'`，否則 T4 容易 OOM；匯出 ~2.5 GB GGUF 時優先使用 Google Drive 同步（`MyDrive/妮依/diaolong/`），避免瀏覽器直下中斷。
+4. **`llama-server` CPU 參數**：本機執行 `llama-server` 時務必維持 `-np 1 -c 4096 --reasoning-budget 0` 與 `chat_template_kwargs: {"enable_thinking": false}`，否則多 slot 或思考鏈會大幅拖慢 CPU 速度與吃光 15 GB RAM。
