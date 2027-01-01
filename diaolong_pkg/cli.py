@@ -359,6 +359,12 @@ def main() -> None:
     ps.add_argument("--bible", type=Path, default=None)
     ps.add_argument("--out-dir", type=Path, default=None)
 
+    pf = sub.add_parser("facts", help="從目標章之前的章節抽出事實表（確定性，不呼叫模型）")
+    pf.add_argument("path", type=Path, help="章節目錄")
+    pf.add_argument("--chapter", type=int, required=True, help="目標章序號")
+    pf.add_argument("--cap", type=int, default=1500, help="事實表字數上限")
+    pf.add_argument("--out", type=Path, default=None, help="輸出 JSON；省略則印到標準輸出")
+
     pk = sub.add_parser("packets", help="把 ai_requests.jsonl 分成 N 組給平行判讀者，或合併各組判讀結果")
     pk.add_argument("action", choices=["split", "merge"])
     pk.add_argument("path", type=Path, help="split：執行輸出目錄或 ai_requests.jsonl；merge：split 產生的目錄")
@@ -479,6 +485,18 @@ def main() -> None:
             temperature=float(ai_cfg.get("temperature", 0.1)),
         )
         print(json.dumps(info, ensure_ascii=False, indent=2))
+        return
+
+    if args.cmd == "facts":
+        from .fact_sheet import build_fact_sheet
+        from .r5_sentences import split_chapters
+        chapters = novel.load_novel_chapters(args.path)
+        sheet = build_fact_sheet(split_chapters(chapters), args.chapter, args.cap)
+        text = json.dumps(sheet, ensure_ascii=False, indent=2)
+        if args.out:
+            args.out.write_text(text + chr(10), encoding="utf-8")
+        else:
+            print(text)
         return
 
     if args.cmd == "bible":
