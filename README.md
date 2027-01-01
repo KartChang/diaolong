@@ -173,6 +173,15 @@ curl -L -o modules_draft/comic_vision/models/cnclip_quantized.onnx \
 
 這個檔案來自 Hugging Face 的 `Xenova/chinese-clip-vit-base-patch16`，原始檔名是 `onnx/model_quantized.onnx`，下載後請改名為 `cnclip_quantized.onnx`。如果模型放在別的資料夾，可以用環境變數 `DIAOLONG_COMIC_VISION_MODELS` 指定。沒有下載模型時，其他影像檢查仍可執行；呼叫構圖比對時，程式會說明缺少哪個檔案，以及要從哪裡下載。
 
+## 第 15 版開發中（0.15.0-dev）主要改進
+
+- 新增逐段故事日帳 `build_day_ledger`，並以 `N-RELTIME-DAY` 直接核對「昨日／前日／昨夜／前夜」所指的日子與事件實際發生的日子。
+- 新增 `N-KNOW-SURNAME`：角色以「姓＋姑娘／公子」等稱呼他人，但前文對話或文字沒有交代對方姓氏。
+- 新增 `N-AGE-SPAN`：往事「N 年前」加上當時幼童年齡、其後經過年數，對照設定集所寫的現今年齡。
+- 新增 `N-SPACE-CONT`：同一場景中人物仍在屋內，卻寫成「退回屋內」。
+- 新增 `N-REVEAL-EARLY`：提供大綱或伏筆帳時，檢查正文是否提前用肯定語氣寫出預定較晚揭曉的往事。
+- 設定集目錄可讀 `outline.md`，並能解析帶編號的角色段落、冒號後的年齡，以及非 F 開頭的伏筆編號；章節目錄不再把 outline、foreshadowing、chapters-plan 等規劃檔當成正文。
+
 ## 第 14 版（0.14.0）主要改進
 
 - **固定屬性跨章衝突主動比對（小說／條漫／動畫通用）**：新增 `N-H4-FIXED-TRAIT`、`CM-FIXED-TRAIT` 與 `AN-FIXED-TRAIT`。帳本記錄地點、門窗構造、物品材質、角色左右固定特徵與數量上限後，後文或後續分鏡只要出現同實體、同屬性的不同數值，即使沒有「以前」「上次」等提示詞，程式也會主動拉出前後原文建立高優先候選。若兩處之間出現「燒毀、重建、更換、翻修」等狀態變更事件，會自動取消該候選。

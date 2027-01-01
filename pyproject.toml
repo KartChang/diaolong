@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "diaolong"
-version = "0.14.0"
+version = "0.15.0-dev"
 description = "雕龍（Diaolong）— 面向長篇小說、條漫與動畫分鏡的交錯式「程式與 AI」審稿編譯器"
 readme = "README.md"
 requires-python = ">=3.11"

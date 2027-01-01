@@ -176,6 +176,9 @@ def load_novel_chapters(path: Path) -> List[Dict[str, Any]]:
         return chapters
 
     txt_files = sorted(list(path.glob("*.txt")) + list(path.glob("*.md")))
+    # 大綱、伏筆帳、分章計畫等規劃檔不是正文，不當作章節載入
+    planning = {"outline.md", "foreshadowing.md", "bible.md", "ending.md", "state.md", "readme.md"}
+    txt_files = [f for f in txt_files if f.name.lower() not in planning and not f.name.lower().startswith("chapters-plan")]
     for idx, tf in enumerate(txt_files, start=1):
         text = tf.read_text("utf-8")
         paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
@@ -5719,3 +5722,7 @@ def _bible_alias_and_places(ctx: "NovelContext"):
             if g.get(k) and g[k] not in places:
                 places.append(g[k])
     return alias_map, places
+
+
+# 0.15.0-dev 新增的連續性檢查（匯入時註冊規則）
+from . import continuity_v15 as _continuity_v15  # noqa: E402,F401

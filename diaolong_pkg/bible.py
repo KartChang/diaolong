@@ -151,12 +151,12 @@ def load_bible(path: Path | str) -> Dict[str, Any]:
     """Load bible.json, bible.md, or a directory containing either (plus sibling planning files)."""
     p = Path(path)
     if p.is_dir():
-        for cand in ("bible.json", "bible.md"):
+        for cand in ("bible.json", "bible.md", "outline.md"):
             if (p / cand).exists():
                 p = p / cand
                 break
         else:
-            raise FileNotFoundError(f"{p} 裡找不到 bible.json 或 bible.md")
+            raise FileNotFoundError(f"{p} 裡找不到 bible.json、bible.md 或 outline.md")
     if p.suffix.lower() == ".json":
         data = json.loads(p.read_text("utf-8"))
         data.setdefault("schema_version", SCHEMA_VERSION)
@@ -444,6 +444,8 @@ def convert_markdown_bible(
     fence = chr(96) * 3
 
     for head, lines in sections:
+        # 「三、主要角色設定」這類帶編號的標題，去掉編號後再判斷
+        head = re.sub(r"^[一二三四五六七八九十百\d]+\s*[、.．]\s*", "", head).strip()
         if head.startswith("基本資訊"):
             for ln in lines:
                 mm = re.match(r"^\s*-\s*\*\*(.+?)\*\*\s*[:：]\s*(.+)$", ln)
@@ -584,9 +586,15 @@ def convert_markdown_bible(
         if name in known or any(name in k or k in name for k in known):
             continue
         note = char_notes[name]
+        # 年齡常寫在冒號後的說明開頭（「二十歲，……」），不只寫在括號裡
+        age = note["age"]
+        if age is None and note["notes"]:
+            am = re.match(r"^\s*(?:今年|年方|現年)?\s*([0-9]+|[一二三四五六七八九十百]+)\s*歲", note["notes"][0])
+            if am:
+                age = cn_to_int(am.group(1))
         b["characters"].append(make_entry(
             f"CH{len(b['characters']) + 1:02d}", name=name, aliases=note["aliases"], role=note["role"],
-            age=note["age"], gender="", appearance="", appearance_traits=[], personality=note["personality"],
+            age=age, gender="", appearance="", appearance_traits=[], personality=note["personality"],
             speech_habits=[], ability_caps="", identity=note["identity"], key_items=note["key_items"],
             relationships_text="", negative="", visual_notes="", notes=note["notes"], model_sheets=[],
         ))
