@@ -16,6 +16,7 @@ _CH_TEXT_RE = re.compile(r"(?:ch\.?\s*|第\s*)(\d+)", re.IGNORECASE)
 _RULE_AFFINITY: Dict[str, Tuple[str, ...]] = {
     "N-SHICHEN-ARITH": ("時辰", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "time", "leg"),
     "N-DAY-GAP": ("擦黑", "天黑", "入夜", "白天", "斷層", "morning", "dark"),
+    "N-LOCAL-JUDGE": ("name_swap", "secret_reaction", "object_location", "perception_scale", "ability_rule", "knowledge_leak"),
     "N-LEDGER-OBJ": ("藥箱", "清涼止血散", "溫水", "東廂房", "木桌", "陰乾", "鮮嫩", "竹籃", "藥籃", "貼身收妥", "木牌", "陳設", "容器", "清單"),
     "N-LEDGER-PERCEPT": ("只見", "看著", "心脈", "暗黑紋路", "黑紋", "感應", "濕土", "直到此刻", "看清", "模糊", "清晰"),
     "N-LEDGER-KNOW": ("本能聯想", "壓根沒顧上", "視角", "內心", "POV", "旁白"),

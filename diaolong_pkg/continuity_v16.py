@@ -71,7 +71,7 @@ _BRANCH_BASE = {
 # 匹配複合交界（如「申末酉初」）或單一時辰（如「午初」「巳時初刻」「申正過半」「卯初剛過」「未時末」）
 _SHICHEN_RE = re.compile(
     r"(?P<b1>[子丑寅卯辰巳午未申酉戌亥])(?:時)?(?P<m1>末)(?P<b2>[子丑寅卯辰巳午未申酉戌亥])(?:時)?(?P<m2>初)"
-    r"|(?P<b>[子丑寅卯辰巳午未申酉戌亥])(?:時)?(?P<mod>初剛過|初刻|初|正過半|正|過半|末)"
+    r"|(?P<b>[子丑寅卯辰巳午未申酉戌亥])(?:時)?(?P<mod>初剛過|初過後|初刻|初|正過後|正過半|正|過半|過後|末)"
 )
 
 _DUR_SHICHEN_RE = re.compile(
@@ -114,9 +114,11 @@ def parse_shichen_hours(match: re.Match) -> Tuple[float, str]:
         h = (base - 1.0) % 24.0
     elif mod == "初剛過":
         h = (base - 0.75) % 24.0
+    elif mod == "初過後":
+        h = (base - 0.5) % 24.0
     elif mod == "正":
         h = base
-    elif mod in ("正過半", "過半"):
+    elif mod in ("正過半", "過半", "正過後", "過後"):
         h = (base + 0.5) % 24.0
     elif mod == "末":
         h = (base + 1.0) % 24.0
@@ -164,6 +166,9 @@ def _check_shichen_triple(start_h: float, start_lbl: str, dur_sc: float, qual: s
     if qual in ("近", "將近", "不到", "快"):
         lo = max(0.25, dur_sc - 0.45)
         hi = dur_sc + 0.15
+    # 若終點帶有「過後」（區間起點，例如申初過後＝15:00–16:00），放寬下界 0.25 時辰
+    if "過後" in end_lbl:
+        lo = max(0.25, lo - 0.25)
     else:
         lo = max(0.25, dur_sc - 0.45)
         hi = dur_sc + 0.45

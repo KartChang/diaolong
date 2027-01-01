@@ -264,3 +264,14 @@ python -m unittest discover -s resources_draft -p 'test_*.py' -v
 - 部分規則是依照特定作品的寫法調整的，例如時間詞和場景詞的判斷。換一種文類或敘述習慣時，可能會多出誤報，也可能漏掉問題。
 - 程式預掃會列出不少需要 AI 排除的線索，判讀時要逐條對照原文。
 - 範例小說的章節比一般連載章節短，只用來示範流程。
+
+### 本地 CPU 語意覆核層（`--judge local`，免費離線）
+
+```bash
+# 啟用本地 llama.cpp + Apache-2.0 GGUF 模型（預設 Qwen3-4B-Q4_K_M）進行兩階段語意覆核：
+# Pass 1（逐章事實表視窗 + JSON Schema 約束）→ 逐字引文核驗 → Pass 2（引文對覆核）
+diaolong novel /path/to/chapters --judge local --out-dir /path/to/out
+
+# 指定自訂 GGUF 模型（例如 1.7B 加速對照）
+diaolong novel /path/to/chapters --judge local --local-model /workspace/models/Qwen3-1.7B-Q4_K_M.gguf --out-dir /path/to/out
+```

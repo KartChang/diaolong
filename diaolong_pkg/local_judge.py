@@ -1,0 +1,495 @@
+"""雕龍 v17 M3：本地 CPU-Only 兩階段 LLM 驗證層（--judge local，免費、開放權重 GGUF）。
+
+流程：
+1. 逐章從 M2 帳本與關鍵具名實體（碑文／印文／尺度／規則）建構精簡事實表（Fact Sheet）。
+2. 第一階段（Pass 1）：以 llama-server JSON Schema（GBNF）約束輸出，每次僅送「前文精簡事實表＋本章正文」
+   請本地 Qwen3 模型列出硬傷矛盾與逐字引文。
+3. 逐字引文核驗：凡 current_quote 未在該章原文逐字命中者一律丟棄（零幻覺引文）。
+4. 第二階段（Pass 2）：將通過核驗的候選轉為「前文引句 vs 本章引句」配對，以 JSON Schema 覆核為
+   {contradiction, consistent, unsure}，僅保留高信心 contradiction。
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from .continuity_v15 import _all_names, _sentence_around, build_day_ledger
+from .continuity_v16 import build_object_ledger, extract_explicit_rules
+from .core import Diagnostic
+from .fact_ledgers_v17 import extract_fact_events
+
+DEFAULT_LLAMA_SERVER_PATHS = (
+    "/workspace/llama-cpp/llama-b13880/llama-server",
+    "/usr/local/bin/llama-server",
+)
+DEFAULT_MODEL_PATHS = (
+    "/workspace/models/Qwen3-4B-Q4_K_M.gguf",
+    "/workspace/models/Qwen3-1.7B-Q4_K_M.gguf",
+)
+
+_INSCRIPTION_RE = re.compile(r"「([一-鿿]{2,6})」(?:古碑|斷碑|石碑|木牌|私印|印文|匾額|玉佩|牌坊|老木牌)")
+_SCALE_RE = re.compile(r"(?:尺許|半尺|一尺|幾丈|數十步|幾十步|百步|三步之外|胸口|懷裡|衣襟內)")
+
+_PASS1_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "issues": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "type": "string",
+                        "enum": [
+                            "name_swap",
+                            "secret_reaction",
+                            "object_location",
+                            "perception_scale",
+                            "ability_rule",
+                            "knowledge_leak",
+                            "other",
+                        ],
+                    },
+                    "current_quote": {"type": "string"},
+                    "prior_quote": {"type": "string"},
+                    "reason": {"type": "string"},
+                },
+                "required": ["category", "current_quote", "prior_quote", "reason"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["issues"],
+    "additionalProperties": False,
+}
+
+_PASS2_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["contradiction", "consistent", "unsure"]},
+        "confidence": {"type": "number"},
+        "explanation": {"type": "string"},
+    },
+    "required": ["verdict", "confidence", "explanation"],
+    "additionalProperties": False,
+}
+
+
+def find_llama_server() -> Optional[Path]:
+    env = os.environ.get("DIAOLONG_LLAMA_SERVER")
+    if env and Path(env).exists():
+        return Path(env)
+    for p in DEFAULT_LLAMA_SERVER_PATHS:
+        if Path(p).exists():
+            return Path(p)
+    found = shutil.which("llama-server")
+    return Path(found) if found else None
+
+
+def find_local_model(explicit: Optional[Path] = None) -> Optional[Path]:
+    if explicit and Path(explicit).exists():
+        return Path(explicit)
+    env = os.environ.get("DIAOLONG_LOCAL_MODEL")
+    if env and Path(env).exists():
+        return Path(env)
+    for p in DEFAULT_MODEL_PATHS:
+        if Path(p).exists():
+            return Path(p)
+    return None
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+class LocalLlamaServer:
+    """管理本機 CPU llama-server 子行程生命週期。"""
+
+    def __init__(self, model_path: Path, server_bin: Path, threads: int = 8, ctx_size: int = 4096):
+        self.model_path = Path(model_path)
+        self.server_bin = Path(server_bin)
+        self.threads = threads
+        self.ctx_size = ctx_size
+        self.port = _free_port()
+        self.proc: Optional[subprocess.Popen] = None
+        self.base_url = f"http://127.0.0.1:{self.port}"
+
+    def __enter__(self) -> "LocalLlamaServer":
+        env = os.environ.copy()
+        lib_dir = str(self.server_bin.parent)
+        env["LD_LIBRARY_PATH"] = lib_dir + (":" + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
+        cmd = [
+            str(self.server_bin),
+            "-m", str(self.model_path),
+            "-t", str(self.threads),
+            "-c", str(self.ctx_size), "-np", "1",
+            "--host", "127.0.0.1",
+            "--port", str(self.port),
+            "--reasoning-budget", "0",
+            "--log-disable",
+        ]
+        self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env)
+        deadline = time.time() + 60.0
+        while time.time() < deadline:
+            if self.proc.poll() is not None:
+                err = (self.proc.stderr.read() or b"").decode("utf-8", errors="replace")[-600:]
+                raise RuntimeError(f"llama-server exited prematurely: {err}")
+            try:
+                with urllib.request.urlopen(f"{self.base_url}/health", timeout=1.5) as resp:
+                    if resp.status == 200:
+                        return self
+            except Exception:
+                time.sleep(0.25)
+        self.__exit__(None, None, None)
+        raise TimeoutError("llama-server did not become healthy within 60s")
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        if self.proc is not None:
+            try:
+                self.proc.terminate()
+                self.proc.wait(timeout=5)
+            except Exception:
+                try:
+                    self.proc.kill()
+                except Exception:
+                    pass
+            self.proc = None
+
+    def chat_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        schema: Dict[str, Any],
+        max_tokens: int = 512,
+        timeout: int = 180,
+    ) -> Tuple[Dict[str, Any], Dict[str, int]]:
+        payload = {
+            "model": self.model_path.name,
+            "temperature": 0.0,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "diaolong_judge", "strict": True, "schema": schema},
+            },
+        }
+        req = urllib.request.Request(
+            f"{self.base_url}/v1/chat/completions",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        content = ((body.get("choices") or [{}])[0].get("message") or {}).get("content") or "{}"
+        # 剝除可能殘留的 <think>...</think>
+        content = re.sub(r"<think>[\s\S]*?</think>", "", content).strip()
+        usage = body.get("usage") or {}
+        tok_stats = {
+            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "completion_tokens": int(usage.get("completion_tokens") or 0),
+        }
+        try:
+            parsed = json.loads(content)
+        except json.JSONDecodeError:
+            if "issues" in schema.get("properties", {}):
+                # 擷取已完整輸出的 {...} 物件，避免因長度截斷遺失前面已產出的疑點
+                recovered = []
+                for m in re.finditer(r"\{[^{}]*\"current_quote\"[^{}]*\}", content):
+                    try:
+                        recovered.append(json.loads(m.group(0)))
+                    except Exception:
+                        pass
+                parsed = {"issues": recovered}
+            else:
+                parsed = {"verdict": "unsure", "confidence": 0.0, "explanation": "json_truncated"}
+        return parsed, tok_stats
+
+
+def build_chapter_fact_sheet(ctx) -> Dict[int, List[str]]:
+    """從 M2 帳本與關鍵具名實體／限制／尺度建立逐章精簡事實條目（供前文視窗使用）。"""
+    chapters = sorted(ctx.chapters, key=lambda x: x["seq"])
+    events = extract_fact_events(ctx)
+    rules = extract_explicit_rules(chapters)
+    day_ledger = build_day_ledger(chapters)
+
+    by_ch: Dict[int, List[str]] = {c["seq"]: [] for c in chapters}
+    for ev in events:
+        seq = ev["chapter"]
+        k = ev["kind"]
+        if k == "room_inventory":
+            by_ch[seq].append(f"陳設：{ev['subject']}內有{'、'.join(ev['value'])}")
+        elif k == "kit_inventory":
+            by_ch[seq].append(f"容器：{ev['subject']}裝有{ev.get('raw_contents', '')[:45]}")
+        elif k == "injury":
+            by_ch[seq].append(f"傷勢：{ev['subject']}受傷（{ev.get('snippet', '')[:45]}）")
+        elif k == "light_source":
+            by_ch[seq].append(f"光源：{ev['value']}")
+        elif k == "realm":
+            by_ch[seq].append(f"境界：{ev['value']}")
+        elif k == "secret_rule":
+            by_ch[seq].append(f"禁令：{ev.get('snippet', '')[:55]}")
+
+    for r in rules:
+        seq = r.get("chapter")
+        if seq in by_ch:
+            by_ch[seq].append(f"規則：{r.get('snippet', '')[:55]}")
+
+    for seq, day in sorted(day_ledger.items()):
+        if seq in by_ch:
+            by_ch[seq].insert(0, f"時間：故事第{day}日")
+
+    # 通用實體／銘文／約束／尺度／秘密特徵抽取（不綁定特定作品詞彙）
+    re_inscr_a = re.compile(r"「([^」]{2,8})」[的之]?[古石殘木銅鐵玉青]?[碑牌印銘符契鏡盒箱]")
+    re_inscr_b = re.compile(r"(?:石碑|古碑|殘碑|碑面|碑文|木牌|私印|印章|地契|銅鏡)[^。！？\n]{0,16}「([^」]{2,8})」")
+    re_bound = re.compile(r"(?:綁在|拴在|鎖進|鎖在|關在|塞進|裝進|藏在)[^。！？\n]{0,20}(?:胸前|懷裡|鐵箱|鐵盒|木箱|床底|屋內|內袋|袋裡)")
+    re_scale = re.compile(r"(?:尺許|寸許|半尺|門縫|幾十公尺|幾十步|數丈外|三步之外|伸手不見五指)")
+    re_secret = re.compile(r"(?:聽見[^。！？\n]{0,10}心聲|聽懂[^。！？\n]{0,10}(?:話|心聲)|讀心|不能告訴|不可外洩)")
+
+    for c in chapters:
+        seq = c["seq"]
+        seen_ent = set()
+        extra_cnt = 0
+        for p in c.get("paragraphs", []):
+            for m in re_inscr_a.finditer(p):
+                key = ("a", m.group(0))
+                if key not in seen_ent:
+                    seen_ent.add(key)
+                    by_ch[seq].append(f"銘文實體：{_sentence_around(p, m.start(), 55)}")
+            for m in re_inscr_b.finditer(p):
+                key = ("b", m.group(1))
+                if key not in seen_ent:
+                    seen_ent.add(key)
+                    by_ch[seq].append(f"銘文實體：{_sentence_around(p, m.start(), 55)}")
+            for label, pat in [("束縛／位置", re_bound), ("尺度／感官", re_scale), ("秘密／能力", re_secret)]:
+                m = pat.search(p)
+                if m and extra_cnt < 8:
+                    by_ch[seq].append(f"{label}：{_sentence_around(p, m.start(), 55)}")
+                    extra_cnt += 1
+
+    # 去重並限長（每章最多 14 條）
+    for seq, items in by_ch.items():
+        dedup: List[str] = []
+        seen = set()
+        for it in items:
+            if it not in seen:
+                seen.add(it)
+                dedup.append(it)
+        by_ch[seq] = dedup[:14]
+    return by_ch
+
+
+def _sentence_around(para: str, pos: int, max_len: int = 75) -> str:
+    start = max(para.rfind("。", 0, pos), para.rfind("！", 0, pos), para.rfind("？", 0, pos))
+    start = 0 if start < 0 else start + 1
+    end_cands = [i for i in (para.find("。", pos), para.find("！", pos), para.find("？", pos)) if i >= 0]
+    end = min(end_cands) + 1 if end_cands else len(para)
+    s = para[start:end].strip()
+    if len(s) <= max_len:
+        return s
+    rel = max(0, pos - start)
+    lo = max(0, rel - max_len // 3)
+    return s[lo : lo + max_len]
+
+
+def verify_verbatim_quote(quote: str, paragraphs: Sequence[str]) -> Optional[Tuple[int, str]]:
+    """檢查引文是否逐字出現於 paragraphs 中；回傳 (1-based 段落號, 所在句子) 或 None。"""
+    q = (quote or "").strip().strip("「」『』“”\"'")
+    if len(q) < 4:
+        return None
+    for idx, p in enumerate(paragraphs, start=1):
+        pos = p.find(q)
+        if pos >= 0:
+            return idx, _sentence_around(p, pos, 90)
+    return None
+
+
+def _verify_prior_quote(prior_quote: str, prior_chapters: Sequence[Dict[str, Any]], fact_lines: Sequence[str]) -> Optional[str]:
+    q = (prior_quote or "").strip().strip("「」『』“”\"'")
+    if len(q) < 4:
+        return None
+    for c in prior_chapters:
+        for p in c.get("paragraphs", []):
+            idx = p.find(q)
+            if idx >= 0:
+                return f"Ch.{c['seq']}：{_sentence_around(p, idx, 90)}"
+    for line in fact_lines:
+        if q in line:
+            return line
+    return None
+
+
+_PASS1_SYSTEM = (
+    "你是細心的小說連續性與物理邏輯初篩審查員。請逐條比對【前文事實表】與【本章正文】，找出所有疑似前後矛盾或硬傷（寧可先列出疑似項交由複審，也不要漏報）。"
+    "重點核對 6 類問題："
+    "1) name_swap：銘文／碑文／私印／具名物件的名稱前後錯置（例如前文碑文刻 A、私印刻 B，後文卻把碑寫成 B）；"
+    "2) secret_reaction：主角向不知情旁人直接說出超常秘密（如讀心、聽懂獸語），對方卻毫無驚訝或疑問；"
+    "3) object_location：物件或生物明明被鎖在／綁在某處（如鎖進鐵箱、綁在胸前），卻在別處受損或被外物直接擊中；"
+    "4) perception_scale：物理尺度／能見度／距離不合理（如僅尺許高的薄霧竟想用來藏身、隔門縫從極遠處看清暗處細節）；"
+    "5) ability_rule：違反既定能力／傷勢／身體限制；"
+    "6) knowledge_leak：未曾命名或無來源的資訊提前被角色直接說出。"
+    "每章最多列出 3 筆最明確的疑點；每筆 current_quote 與 prior_quote 必須嚴格控制在 8–22 字以內，逐字複製自原文，reason 不超過 30 字。"
+    "若確實毫無疑點才回傳 {\"issues\": []}。請直接輸出 JSON。"
+)
+
+_PASS2_SYSTEM = (
+    "你是嚴格的小說邏輯覆核員。給定【前文依據】、【本章疑點】與【疑似理由】，判斷兩者是否構成確定無疑的硬傷矛盾。"
+    "若前文與本章明確在名稱、物理位置、尺度、或角色反應上互相衝突，verdict 回 contradiction 並給 0.75–0.98 的 confidence；"
+    "注意：跨章節或跨時段的人物／動物正常移動、正常取出或新增物品，均屬合理劇情推進，必須判 consistent，絕非矛盾。若在情節上下文中其實合理、只是推測／比喻／正常推進，verdict 回 consistent；"
+    "若資訊不足以斷定，verdict 回 unsure。請直接輸出 JSON。"
+)
+
+
+def run_local_judge(
+    ctx,
+    model_path: Optional[Path] = None,
+    server_bin: Optional[Path] = None,
+    threads: int = 8,
+    min_confidence: float = 0.75,
+    chat_fn=None,
+) -> Tuple[List[Diagnostic], Dict[str, Any]]:
+    """執行兩階段本地 LLM 驗證，回傳 (diagnostics, stats)。可注入 chat_fn 供單元測試。"""
+    t0 = time.perf_counter()
+    chapters = sorted(ctx.chapters, key=lambda x: x["seq"])
+    fact_sheets = build_chapter_fact_sheet(ctx)
+
+    stats: Dict[str, Any] = {
+        "model": str(model_path or ""),
+        "chapters_judged": 0,
+        "pass1_candidates": 0,
+        "verbatim_kept": 0,
+        "pass2_kept": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "elapsed_s": 0.0,
+    }
+    diags: List[Diagnostic] = []
+
+    def _run_with_caller(caller):
+        for idx, c in enumerate(chapters):
+            seq = c["seq"]
+            if not ctx.is_active(seq):
+                continue
+            paras = c.get("paragraphs", []) or []
+            if not paras:
+                continue
+            stats["chapters_judged"] += 1
+
+            # 組合前文精簡事實表（僅含 Ch.1..seq-1，壓在 ~1200 字以內）
+            prior_lines: List[str] = []
+            for prev_c in chapters[:idx]:
+                pseq = prev_c["seq"]
+                for ln in fact_sheets.get(pseq, []):
+                    prior_lines.append(f"[Ch.{pseq}] {ln}")
+            prior_blob = "\n".join(prior_lines[-32:]) or "（本章為開頭，無前文事實）"
+            ch_text = "\n".join(paras)
+            if len(ch_text) > 4200:
+                ch_text = ch_text[:4200] + "\n…（後略）"
+
+            user_p1 = (
+                f"【前文精簡事實表】\n{prior_blob}\n\n"
+                f"【本章正文（第 {seq} 章）】\n{ch_text}\n\n"
+                "請比對前文事實表與本章正文，列出所有疑似前後矛盾或物理／邏輯硬傷（每筆附逐字引文，確實無疑點才回空陣列）："
+            )
+            try:
+                p1_res, u1 = caller(_PASS1_SYSTEM, user_p1, _PASS1_SCHEMA, 640)
+            except Exception:
+                continue
+            stats["prompt_tokens"] += u1.get("prompt_tokens", 0)
+            stats["completion_tokens"] += u1.get("completion_tokens", 0)
+
+            raw_issues = p1_res.get("issues") or []
+            stats["pass1_candidates"] += len(raw_issues)
+
+            seen_spans = set()
+            for iss in raw_issues[:6]:
+                cq = iss.get("current_quote", "")
+                pq = iss.get("prior_quote", "")
+                reason = (iss.get("reason") or "").strip()
+                cat = iss.get("category") or "other"
+
+                hit = verify_verbatim_quote(cq, paras)
+                if not hit:
+                    continue
+                pi, target_sent = hit
+                if (seq, pi, cat) in seen_spans:
+                    continue
+                seen_spans.add((seq, pi, cat))
+
+                prior_sent = _verify_prior_quote(pq, chapters[: idx + 1], prior_lines)
+                if not prior_sent:
+                    continue
+                stats["verbatim_kept"] += 1
+
+                # Pass 2：兩段引文配對覆核
+                user_p2 = (
+                    f"【前文依據】{prior_sent}\n"
+                    f"【本章疑點（Ch.{seq} P.{pi}）】{target_sent}\n"
+                    f"【疑似類別】{cat}\n"
+                    f"【疑似理由】{reason}\n"
+                    "請判斷是否為確定無疑的硬傷矛盾："
+                )
+                try:
+                    p2_res, u2 = caller(_PASS2_SYSTEM, user_p2, _PASS2_SCHEMA, 200)
+                except Exception:
+                    continue
+                stats["prompt_tokens"] += u2.get("prompt_tokens", 0)
+                stats["completion_tokens"] += u2.get("completion_tokens", 0)
+
+                verdict = p2_res.get("verdict")
+                conf = float(p2_res.get("confidence") or 0.0)
+                expl = (p2_res.get("explanation") or reason).strip()
+                if verdict == "contradiction" and conf >= min_confidence:
+                    stats["pass2_kept"] += 1
+                    diags.append(Diagnostic(
+                        code="N-LOCAL-JUDGE",
+                        checklist_code="CONT",
+                        severity="warning",
+                        source="ai",
+                        module="novel",
+                        location=f"Ch.{seq} P.{pi}",
+                        quote_anchor=cq.strip()[:60],
+                        message=f"本地語意驗證（{cat}）：{expl}（前文依據：{prior_sent[:60]}）",
+                        suggestion="請對照前文依據與本章原文修正矛盾",
+                        confidence=round(conf, 2),
+                        verified=True,
+                        meta={
+                            "category": cat,
+                            "current_quote": cq.strip(),
+                            "prior_quote": pq.strip(),
+                            "prior_sentence": prior_sent[:120],
+                            "verdict": verdict,
+                        },
+                    ))
+
+    if chat_fn is not None:
+        stats["model"] = stats["model"] or "mock"
+        _run_with_caller(chat_fn)
+    else:
+        srv_bin = server_bin or find_llama_server()
+        mdl = find_local_model(model_path)
+        if not srv_bin or not mdl:
+            raise FileNotFoundError(
+                f"找不到本機 llama-server ({srv_bin}) 或 GGUF 模型 ({mdl})；請確認 /workspace/llama-cpp 與 /workspace/models。"
+            )
+        stats["model"] = mdl.name
+        with LocalLlamaServer(mdl, srv_bin, threads=threads) as srv:
+            _run_with_caller(srv.chat_json)
+
+    stats["elapsed_s"] = round(time.perf_counter() - t0, 2)
+    return diags, stats

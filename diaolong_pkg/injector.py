@@ -453,3 +453,116 @@ def inject_into_chapters(chapters: Sequence[Dict[str, Any]], seed: int = 42) -> 
     }
     suite["content_hash"] = canonical_content_hash(suite)
     return suite
+
+
+def inject_semantic_into_chapters(chapters: Sequence[Dict[str, Any]], seed: int = 42, max_chapters: int = 6) -> Dict[str, Any]:
+    """對任意乾淨小說原稿植入 4 類高階語意矛盾（不改動輸入原稿），並附未修改乾淨基線。
+
+    4 類語意植入：
+    1. name_swap：前章刻著「青嵐」古碑，後章錯寫成「守嵐」古碑。
+    2. secret_reaction：主角當面告知旁人超常秘密（能聽見萬物心聲），對方卻點頭喝茶毫無反應。
+    3. object_location：物件／靈物已鎖進厚鐵盒並壓在床底，兩段後卻在屋外被飛石砸裂。
+    4. perception_scale：明寫薄霧僅有尺許高（約一尺），緊接著寫整個人躲進薄霧裡徹底藏身。
+    """
+    base = [copy.deepcopy(c) for c in sorted(chapters, key=lambda x: x["seq"])[:max_chapters]]
+    cases: List[Dict[str, Any]] = [{
+        "case_id": "semantic_clean_baseline",
+        "category": "clean_baseline",
+        "is_positive": False,
+        "chapters": copy.deepcopy(base),
+        "answer_key": {
+            "chapter": 0,
+            "error_loc": None,
+            "premise_loc": None,
+            "expected_codes": [],
+            "mutation_desc": "未修改乾淨原稿（語意評測負例）",
+        },
+    }]
+
+    if len(base) >= 2:
+        # 1. name_swap (Ch.1 premise -> Ch.2 swapped inscription)
+        mut1 = copy.deepcopy(base)
+        p1_len = len(mut1[0]["paragraphs"])
+        p2_len = len(mut1[1]["paragraphs"])
+        mut1[0]["paragraphs"].append("院角立著一塊半埋在土裡的舊石碑，碑面上清楚刻著「青嵐」兩個古字，而地契背面蓋著一枚「守嵐」私印。")
+        mut1[1]["paragraphs"].append("他回頭望向院角那塊刻著「守嵐」二字的古碑，心裡暗暗記下了這處記號。")
+        cases.append({
+            "case_id": "semantic_name_swap",
+            "category": "name_swap",
+            "is_positive": True,
+            "chapters": mut1,
+            "answer_key": {
+                "chapter": mut1[1]["seq"],
+                "error_loc": f"Ch.{mut1[1]['seq']} P.{p2_len + 1}",
+                "premise_loc": f"Ch.{mut1[0]['seq']} P.{p1_len + 1}",
+                "expected_codes": ["N-LOCAL-JUDGE"],
+                "mutation_desc": "語意植入（name_swap）：碑文原刻「青嵐」，後章錯寫成「守嵐」古碑",
+            },
+        })
+
+    if base:
+        # 2. secret_reaction
+        mut2 = copy.deepcopy(base)
+        p_len = len(mut2[0]["paragraphs"])
+        mut2[0]["paragraphs"].append("他壓低聲音對身旁的客棧掌櫃坦白道：「其實我天生能聽見所有野獸與鳥雀的心聲，剛才那隻烏鴉親口告訴我山上有埋伏。」")
+        mut2[0]["paragraphs"].append("客棧掌櫃聽完只是平靜地點點頭，面不改色地繼續低頭算帳，半句也沒有追問或驚訝。")
+        cases.append({
+            "case_id": "semantic_secret_no_reaction",
+            "category": "secret_reaction",
+            "is_positive": True,
+            "chapters": mut2,
+            "answer_key": {
+                "chapter": mut2[0]["seq"],
+                "error_loc": f"Ch.{mut2[0]['seq']} P.{p_len + 2}",
+                "premise_loc": f"Ch.{mut2[0]['seq']} P.{p_len + 1}",
+                "expected_codes": ["N-LOCAL-JUDGE"],
+                "mutation_desc": "語意植入（secret_reaction）：當面暴露讀心秘密，對方卻毫無反應",
+            },
+        })
+
+        # 3. object_location (bound inside locked chest yet damaged outside)
+        mut3 = copy.deepcopy(base)
+        p_len = len(mut3[0]["paragraphs"])
+        mut3[0]["paragraphs"].append("出發前，他親手把那面青銅古鏡放進雙層厚鐵箱裡上鎖，並塞進床底最深處，確認沒人動得了。")
+        mut3[0]["paragraphs"].append("走到院外山道時，一塊滾落的山石不偏不倚砸在青銅古鏡的鏡面上，當場把這面古鏡砸出一道裂縫。")
+        cases.append({
+            "case_id": "semantic_bound_item_damaged",
+            "category": "object_location",
+            "is_positive": True,
+            "chapters": mut3,
+            "answer_key": {
+                "chapter": mut3[0]["seq"],
+                "error_loc": f"Ch.{mut3[0]['seq']} P.{p_len + 2}",
+                "premise_loc": f"Ch.{mut3[0]['seq']} P.{p_len + 1}",
+                "expected_codes": ["N-LOCAL-JUDGE"],
+                "mutation_desc": "語意植入（object_location）：古鏡明明鎖在床底鐵箱內，卻在屋外山道被落石砸裂",
+            },
+        })
+
+        # 4. perception_scale (30cm mist used to hide a standing adult)
+        mut4 = copy.deepcopy(base)
+        p_len = len(mut4[0]["paragraphs"])
+        mut4[0]["paragraphs"].append("清晨溪畔只浮著一層尺許高、僅能沒過腳踝的稀薄白霧，視野依然一目了然。")
+        mut4[0]["paragraphs"].append("見追兵逼近，他立刻直挺挺地站進那層尺許薄霧裡，整個人瞬間被白霧徹底遮蔽，連頭頂都被霧氣完全蓋住。")
+        cases.append({
+            "case_id": "semantic_scale_contradiction",
+            "category": "perception_scale",
+            "is_positive": True,
+            "chapters": mut4,
+            "answer_key": {
+                "chapter": mut4[0]["seq"],
+                "error_loc": f"Ch.{mut4[0]['seq']} P.{p_len + 2}",
+                "premise_loc": f"Ch.{mut4[0]['seq']} P.{p_len + 1}",
+                "expected_codes": ["N-LOCAL-JUDGE"],
+                "mutation_desc": "語意植入（perception_scale）：僅沒過腳踝的尺許薄霧竟能徹底遮住站立的成年人頭頂",
+            },
+        })
+
+    suite: Dict[str, Any] = {
+        "suite_version": "v17-m3-semantic",
+        "mode": "semantic_perturbation",
+        "seed": seed,
+        "cases": cases,
+    }
+    suite["content_hash"] = canonical_content_hash(suite)
+    return suite
