@@ -46,6 +46,38 @@ def llm_proposals(replay_rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+OUTCOME = {"alert": "確定警報", "review": "複查", "quiet": "安靜", "skipped": "跳過"}
+
+
+def three_fields(pred, action, notes):
+    """Separate the text relation, the rule check, and what the author sees.
+
+    A ledger "S" that only means the ability conditions are satisfied is a rule check, not textual support.
+    A nomination that was never judged has text relation null, not U.
+    """
+    notes = notes or []
+    rule = "不適用"
+    text = pred
+    if any(n.startswith("ledger:") for n in notes):
+        reason = next(n for n in notes if n.startswith("ledger:"))[len("ledger:"):]
+        if reason == "ability_conditions_supported" or reason == "candidate_does_not_perceive":
+            rule = "相符"
+            if pred == "S":
+                text = None
+        elif reason == "explicit_isolation_without_exception":
+            rule = "違反"
+        elif reason == "contact_required_but_no_contact_stated":
+            rule = "條件未知"
+        else:
+            rule = "條件未知"
+    elif action == "skipped":
+        text = None
+        rule = "不適用"
+    elif action in ("review", "alert") and pred in (None, "U"):
+        rule = "條件未知"
+    return {"text_relation": text, "rule_check": rule, "author_outcome": OUTCOME.get(action, action)}
+
+
 def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: str, sources: List[str],
         llm_rows: Optional[List[Dict[str, Any]]] = None, k: int = 5,
         bible_rules: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
@@ -59,6 +91,9 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
     if "scout" in sources:
         from .r5_scout import scout
         props += list(scout(book, m))
+    if "time_relation" in sources:
+        from .time_relation import time_proposals
+        props += time_proposals(book_rows, m)
     if "bible_ledger" in sources and bible_rules:
         from .bible_checks import bible_contact_proposals
         props += bible_contact_proposals(book_rows, bible_rules, m)
@@ -83,6 +118,7 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
         if p["payload"] is None:
             stats["skipped_no_evidence"] += 1
             row.update(seen=[], cited=[], intact=True, pred=None, action="skipped", skip_reason="no_external_evidence")
+            row.update(three_fields(None, "skipped", []))
             trace.append(row)
             continue
         selected = list(p["selected"])
@@ -101,6 +137,10 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
             action = "review"
             cited = list(seen)
             notes.append("relation_needs_editor_check")
+        elif slot == "time_interval":
+            action = "review"
+            cited = list(seen)
+            notes.append("time_intervals_do_not_overlap")
         elif slot == "bible_contact":
             action = "review"
             cited = list(seen)
@@ -133,6 +173,7 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
         if action in ("review", "alert") and not cited:
             action = "quiet"
         row.update(seen=seen, cited=cited, intact=True, pred=pred, action=action, notes=notes)
+        row.update(three_fields(pred, action, notes))
         row["input_tag"] = hashlib.sha1(json.dumps([sid, seen], ensure_ascii=False).encode()).hexdigest()[:12]
         trace.append(row)
     # display merge: same sentence shown once, keep all sources

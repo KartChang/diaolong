@@ -322,6 +322,9 @@ def main() -> None:
         p.add_argument("--judge", choices=["none", "local"], default="none", help="（小說）選用本地免費 CPU LLM 兩階段語意驗證（local＝使用 llama.cpp + Qwen3 GGUF）")
         p.add_argument("--local-model", type=Path, default=None, help="（小說）搭配 --judge local 指定 GGUF 模型路徑（預設自動尋找 /workspace/models/Qwen3.5-4B-Q4_K_M.gguf 或 Qwen3-4B-Q4_K_M.gguf）")
         p.add_argument("--feature-index", action="store_true", help="（小說）啟用不用生成模型的關係索引提名（碑名／稱呼、知情來源、視線、包覆、遮蔽尺度、命名順序），含證據防護與能力帳本；輸出 relation_trace.jsonl")
+        p.add_argument("--time-relation", action="store_true", help="（小說）搭配 --feature-index：加入時間區間關係（實驗，預設關閉）")
+        p.add_argument("--names-check", action="store_true", help="（小說）搭配 --feature-index：加入人名用字索引。預設只記錄弱候選，不顯示")
+        p.add_argument("--names-weak-review", action="store_true", help="（小說）搭配 --names-check：把身分未確認的近似姓名也列為複查")
         p.add_argument("--relation-mode", choices=["writing", "manuscript"], default="manuscript", help="（小說）搭配 --feature-index：writing＝邊寫，只用候選以前的句子；manuscript＝完稿，可回查後文")
         p.add_argument("--pass1-ids", action="store_true", help="（小說）Pass 1 只從可見句子編號清單選 current_sid、prior_sid 與關係碼，引文由程式從原稿回填；邊寫模式逐段前綴送出，後句不進入較早句的提示")
         p.add_argument("--deterministic", action="store_true", help="（小說）評測用確定模式：llama-server 固定 --seed 42、-np 1，並在 run_manifest.json 記錄設定")
@@ -595,6 +598,8 @@ def main() -> None:
             _llm = None
             _srcs = ["feature_index", "relation_paths"]
             _rules = None
+            if getattr(args, "time_relation", False):
+                _srcs.append("time_relation")
             if getattr(args, "bible", None):
                 from .bible_checks import bible_contact_rules
                 _rules = bible_contact_rules(args.bible)
@@ -602,6 +607,12 @@ def main() -> None:
                     _srcs.append("bible_ledger")
             _rp = os.environ.get("DIAOLONG_REPLAY_LOG")
             relation_stats = run_relation_pipeline(_rows, _sents, args.relation_mode, _srcs, _llm, bible_rules=_rules)
+            if getattr(args, "names_check", False):
+                from .r6_names.names import NameIndex
+                _nrows = [{"sid": x["sid"], "uid": x["sid"], "chapter": str(x["chapter"]), "para": str(x["para"]), "text": x["text"]} for x in _sents]
+                _nmode = "live" if args.relation_mode == "writing" else "final"
+                _nfind, _nstats = NameIndex().update(_nrows, _nmode, bool(getattr(args, "names_weak_review", False)))
+                (out_dir / "name_trace.json").write_text(json.dumps({"stats": _nstats, "findings": _nfind}, ensure_ascii=False, indent=2), "utf-8")
             with open(out_dir / "relation_trace.jsonl", "w", encoding="utf-8") as _f:
                 for _r in relation_stats["trace"]:
                     _f.write(json.dumps(_r, ensure_ascii=False) + "\n")

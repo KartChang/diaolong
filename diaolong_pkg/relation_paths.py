@@ -106,6 +106,13 @@ def nominate(rows: List[Dict[str, Any]], mode: str = "live") -> List[Dict[str, A
             # a visual-access doubt needs a lighting limit; a barrier alone is not enough,
             # and a scene lit by a lamp or daylight is not a lighting limit
             lit = bool(re.search(r"油燈|燈光|燈影|燭|日光|晨光|陽光|暖洋洋", t))
+            # a lamp or daylight established earlier in the same scene, after the last darkness cue,
+            # means the scene is lit; the candidate need not repeat the light source
+            if light and not lit:
+                lamp = re.compile(r"點亮|油燈|燈光|燈影|燭火|日光|晨光|陽光")
+                dark_only = [j for j in scene_prior if LIGHT_RE.search(rows[j]["text"]) and not lamp.search(rows[j]["text"])]
+                if not dark_only or any(lamp.search(rows[j]["text"]) for j in scene_prior if j > max(dark_only)):
+                    lit = True
             if light and not lit:
                 ev = light[-2:][::-1] + barrier[-2:][::-1]
                 out.append({"sid": r["sid"], "slot": "visual_access", "source": SOURCE, "focus": "", "ranked": _blocks(ev)})
@@ -121,7 +128,11 @@ def nominate(rows: List[Dict[str, Any]], mode: str = "live") -> List[Dict[str, A
 
         # concealment scale
         # a later change of the medium (no longer the earlier state, swelling, thickening) is a state change
-        if MEDIUM_RE.search(t) and HIDE_RE.search(t) and not MEDIUM_CHANGE_RE.search(t):
+        # a sentence that only reports lost visibility, right after the medium is said to have thickened,
+        # agrees with that change; it is not a claim that a thin medium conceals something
+        agrees_with_thickening = bool(re.search(r"看不見|看不清", t)) and not re.search(r"藏身|遮去|遮住|籠住", t) and any(
+            MEDIUM_CHANGE_RE.search(rows[j]["text"]) and MEDIUM_RE.search(rows[j]["text"]) for j in scene_prior[-3:])
+        if MEDIUM_RE.search(t) and HIDE_RE.search(t) and not MEDIUM_CHANGE_RE.search(t) and not agrees_with_thickening:
             here = [r["sid"]] if HEIGHT_RE.search(t) else []
             earlier = [rows[j]["sid"] for j in prior if MEDIUM_RE.search(rows[j]["text"]) and HEIGHT_RE.search(rows[j]["text"])]
             later = []
