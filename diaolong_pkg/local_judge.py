@@ -139,6 +139,8 @@ class LocalLlamaServer:
             "--reasoning-budget", "0",
             "--log-disable",
         ]
+        if os.environ.get("DIAOLONG_LLAMA_SEED"):
+            cmd += ["--seed", os.environ["DIAOLONG_LLAMA_SEED"]]
         self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env)
         deadline = time.time() + 60.0
         while time.time() < deadline:
@@ -460,6 +462,15 @@ def resolve_prompt_format(prompt_format: str, model_path: Optional[Path]) -> str
     return "default"
 
 
+def _replay_mark(rows: List[Dict[str, Any]], seq: int, iss: Dict[str, Any], status: str, **extra: Any) -> None:
+    """標記某一筆 Pass 1 提名的後續處置（只記錄，不改變判斷）。"""
+    for r in rows:
+        if r["chapter"] == seq and r["status"] is None and r["issue"] == dict(iss) and not r["over_limit"]:
+            r["status"] = status
+            r.update(extra)
+            return
+
+
 def run_local_judge(
     ctx,
     model_path: Optional[Path] = None,
@@ -490,6 +501,9 @@ def run_local_judge(
 
     if resolved_fmt == "finetuned":
         stats["csu_counts"] = {"C": 0, "S": 0, "U": 0, "?": 0}
+
+    replay_path = os.environ.get("DIAOLONG_REPLAY_LOG")
+    replay_rows: List[Dict[str, Any]] = []
 
     def _run_with_caller(caller, text_caller=None):
         for idx, c in enumerate(chapters):
@@ -526,6 +540,10 @@ def run_local_judge(
 
             raw_issues = p1_res.get("issues") or []
             stats["pass1_candidates"] += len(raw_issues)
+            if replay_path:
+                for _k, _iss in enumerate(raw_issues):
+                    replay_rows.append({"source": "llm_pass1", "chapter": seq, "order": _k,
+                                        "over_limit": _k >= 6, "issue": dict(_iss), "status": None})
 
             seen_spans = set()
             for iss in raw_issues[:6]:
@@ -536,14 +554,20 @@ def run_local_judge(
 
                 hit = verify_verbatim_quote(cq, paras)
                 if not hit:
+                    if replay_path:
+                        _replay_mark(replay_rows, seq, iss, "dropped_not_verbatim")
                     continue
                 pi, target_sent = hit
                 if (seq, pi, cat) in seen_spans:
+                    if replay_path:
+                        _replay_mark(replay_rows, seq, iss, "deduped", pi=pi, target=target_sent)
                     continue
                 seen_spans.add((seq, pi, cat))
 
                 prior_sent = _verify_prior_quote(pq, chapters[: idx + 1], prior_lines)
                 if not prior_sent and resolved_fmt != "finetuned":
+                    if replay_path:
+                        _replay_mark(replay_rows, seq, iss, "dropped_no_prior", pi=pi, target=target_sent)
                     continue
                 if not prior_sent:
                     stats["prior_quote_miss"] = stats.get("prior_quote_miss", 0) + 1
@@ -554,6 +578,7 @@ def run_local_judge(
                 # finetuned＝C/S/U 三分類訓練格式（只輸出一個字母，C 才保留）
                 # finetuned-binary＝舊版微調二分類 JSON 格式（保留供舊模型使用）
                 csu_label: Optional[str] = None
+                user_p2 = None
                 if resolved_fmt == "finetuned" and not (prior_sent or "").strip():
                     # Astra 第三輪：反證／前文搜尋沒有命中時一律判 U，不得把搜尋落空當成矛盾
                     csu_label = "U"
@@ -603,6 +628,11 @@ def run_local_judge(
                     verdict = p2_res.get("verdict")
                     conf = 1.0 if resolved_fmt == "finetuned-binary" else float(p2_res.get("confidence") or 0.0)
                     expl = (p2_res.get("explanation") or reason).strip()
+                if replay_path:
+                    _replay_mark(replay_rows, seq, iss, "judged", pi=pi, target=target_sent, prior=prior_sent,
+                                 label=csu_label, verdict=verdict,
+                                 kept=(verdict == "contradiction" and conf >= min_confidence),
+                                 p2_user=(user_p2 if resolved_fmt == "finetuned" else None))
                 if verdict == "contradiction" and conf >= min_confidence:
                     stats["pass2_kept"] += 1
                     diags.append(Diagnostic(
@@ -640,5 +670,11 @@ def run_local_judge(
         with LocalLlamaServer(mdl, srv_bin, threads=threads) as srv:
             _run_with_caller(srv.chat_json, srv.chat_text)
 
+    if replay_path:
+        with open(replay_path, "w", encoding="utf-8") as _f:
+            for _r in replay_rows:
+                if _r["status"] is None:
+                    _r["status"] = "dropped_over_limit" if _r["over_limit"] else "dropped_exception"
+                _f.write(json.dumps(_r, ensure_ascii=False) + "\n")
     stats["elapsed_s"] = round(time.perf_counter() - t0, 2)
     return diags, stats
