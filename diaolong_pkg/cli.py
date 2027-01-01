@@ -594,8 +594,14 @@ def main() -> None:
             _rows = book_rows_from_sentences(_sents)
             _llm = None
             _srcs = ["feature_index", "relation_paths"]
+            _rules = None
+            if getattr(args, "bible", None):
+                from .bible_checks import bible_contact_rules
+                _rules = bible_contact_rules(args.bible)
+                if _rules:
+                    _srcs.append("bible_ledger")
             _rp = os.environ.get("DIAOLONG_REPLAY_LOG")
-            relation_stats = run_relation_pipeline(_rows, _sents, args.relation_mode, _srcs, _llm)
+            relation_stats = run_relation_pipeline(_rows, _sents, args.relation_mode, _srcs, _llm, bible_rules=_rules)
             with open(out_dir / "relation_trace.jsonl", "w", encoding="utf-8") as _f:
                 for _r in relation_stats["trace"]:
                     _f.write(json.dumps(_r, ensure_ascii=False) + "\n")
@@ -668,7 +674,7 @@ def main() -> None:
                 "python_hash_seed": os.environ.get("PYTHONHASHSEED"),
                 "sentence_split": "r4-sent-v1",
                 "relation_mode": getattr(args, "relation_mode", None) if relation_stats is not None else None,
-                "relation_sources": ["feature_index", "relation_paths"] if relation_stats is not None else [],
+                "relation_sources": (relation_stats or {}).get("sources", []) if relation_stats is not None else [],
                 "judge": getattr(args, "judge", "none"),
                 "note": "relation index is deterministic; generative Pass 1/Pass 2 on CPU llama.cpp is not bit-stable",
             }

@@ -15,7 +15,7 @@ LIMIT_CUE = re.compile(r"只能|必須|不得|不能|須|才(?:能|聽|看)|限�
 OBJECT_CUE = re.compile(r"收在|放在|存於|存進|交給|持有|帶在|藏在|鎖在|留在|保管|去向|位於|放進|收入")
 SECRET_CUE = re.compile(r"其實|秘密|瞞|隱瞞|不知|不知道|只有.{0,8}知道|保密|真實身分|真正原因")
 KNOWER_CUE = re.compile(r"知道|得知|知情|聽說|看見|告訴|透露")
-TIME_CUE = re.compile(r"第\s*\d+\s*天|週[一二三四五六日]|第[一二三四五六七八九十]+日|時間軸|日程")
+TIME_CUE = re.compile(r"第\s*[\d一二三四五六七八九十百]+\s*[天日]|週[一二三四五六日]|第[一二三四五六七八九十]+日|時間軸|日程")
 CHAPTER_RE = re.compile(r"第\s*(\d+)\s*章")
 
 

@@ -47,7 +47,8 @@ def llm_proposals(replay_rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: str, sources: List[str],
-        llm_rows: Optional[List[Dict[str, Any]]] = None, k: int = 5) -> Dict[str, Any]:
+        llm_rows: Optional[List[Dict[str, Any]]] = None, k: int = 5,
+        bible_rules: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     m = MODE_MAP[mode]
     book = Book(book_rows)
     props: List[Dict[str, Any]] = []
@@ -58,6 +59,9 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
     if "scout" in sources:
         from .r5_scout import scout
         props += list(scout(book, m))
+    if "bible_ledger" in sources and bible_rules:
+        from .bible_checks import bible_contact_proposals
+        props += bible_contact_proposals(book_rows, bible_rules, m)
     if "llm" in sources and llm_rows:
         props += llm_proposals(llm_rows)
     plans = list(fold_plans(book, props, mode=m, k=k))
@@ -97,6 +101,13 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
             action = "review"
             cited = list(seen)
             notes.append("relation_needs_editor_check")
+        elif slot == "bible_contact":
+            action = "review"
+            cited = list(seen)
+            notes.append("bible_contact_rule_no_contact_stated")
+            if not cited:
+                # no visible prior sentence to cite; cite the candidate's own context is not allowed
+                action = "quiet"
         elif slot.startswith("llm_"):
             llm = None
             for src_rows in p.get("by_source", {}).get("llm_pass1", []):
