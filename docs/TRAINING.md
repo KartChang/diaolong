@@ -208,3 +208,64 @@ diaolong novel /path/to/chapters \
 2. **Pass 1 漏撈上限**：微調的是 Pass 2 覆核器；若 Pass 1 未能把可疑句子撈進候選清單，Pass 2 再強也無法召回。後續可依討論區 #646 建議，讓小模型主動尋找反證並區分「遮蔽／附著位置／秘密揭露」帳本，資訊不足時輸出「不判」。
 3. **Colab 15 GB 記憶體與斷線**：切勿把 `per_device_train_batch_size` 調大於 2 或關閉 `use_gradient_checkpointing='unsloth'`，否則 T4 容易 OOM；匯出 ~2.5 GB GGUF 時優先使用 Google Drive 同步（`MyDrive/妮依/diaolong/`），避免瀏覽器直下中斷。
 4. **`llama-server` CPU 參數**：本機執行 `llama-server` 時務必維持 `-np 1 -c 4096 --reasoning-budget 0` 與 `chat_template_kwargs: {"enable_thinking": false}`，否則多 slot 或思考鏈會大幅拖慢 CPU 速度與吃光 15 GB RAM。
+
+---
+
+## 11. 外部審查建議與採納（6.3 Astra，2027-01-01 第一輪實測）
+
+外部審查文件（`/workspace/diaolong-notes/astra/advice.md`）與診斷包（`shortcut.py`、42 題三聯對照 `probe.py`）已完成第一輪實測，所有執行紀錄存於 `/workspace/diaolong-v17/astra-round1/`。
+
+### 11.1 捷徑檢測（`shortcut.py`）與資料生成器修正
+- **原擴充二分類資料（`/workspace/diaolong-train-expanded/data/{train,dev}.jsonl`）**：
+  - `majority`：**50.0%**
+  - **`candidate`-only**：**100.0%（350/350）** — 嚴重模板捷徑（模型不看前文即可靠候選句措辭 100% 猜中標籤！）
+  - `summary`-only：**61.71%**
+  - `book_id` 交集：**16/16**（原本按視窗切分而非按書切分）
+- **修正方案（已寫入 `scripts/build_judge_dataset.py`）**：
+  - 改採**對稱 C/S/U 三聯反事實生成**（同一組 C/S/U 共用**完全相同的候選句**，僅替換上下文中的前文前提）＋**嚴格按書切分**（`book_id` 交集 = 0、`family_id` 交集 = 0）。
+  - 複測 `shortcut.py` 結果（`/workspace/diaolong-v17/astra-round1/shortcut_debiased_csu.txt`）：`majority` **33.33%**、**`candidate`-only 降至 33.33%（完全消除候選句捷徑！）**、`book_id` 交集 **0**。
+  - *(注：`summary`-only 仍為 100%，印證 Astra §3.2 提醒——訓練與推論不應直接送入人工前提摘要，應改以實際檢索原文輸入。)*
+
+### 11.2 42 題 C/S/U 三聯對照探針（`probe.py`，`--reasoning off`）
+
+| 模型 | 總答對 (/42) | `C_and_S_both` (/14) | `C_S_U_all` (/14) | `S_to_C` (/14) | `U_to_C` (/14) | `invalid` | 42 題總耗時 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Qwen3.5-4B-Q4_K_M` | **21** | **6** | **1** | **0** | **3** | 0 | 42.5s |
+| `Qwen3-4B-Q4_K_M` | **21** | **6** | **1** | **0** | 4 | 0 | 36.0s |
+| `mDeBERTa-v3-base-mnli-xnli` | 19 | 3 | 0 | 3 | 6 | 0 | 5.8s |
+| `Erlangshen-Roberta-110M-NLI` | 19 | 3 | 0 | 6 | 10 | 0 | **1.9s** |
+| `Qwen3.5-2B-Q8_0`（`pp512` 231.3 / `tg128` 12.2 tok/s） | 18 | 0 | 0 | 12 | 9 | 0 | 16.6s |
+
+### 11.3 失敗歸因重播（Replay A 人工充分證據 vs Replay B 實際檢索，`Qwen3.5-4B` C/S/U，共 17 題）
+
+| 題組（`/workspace/diaolong-v17/astra-round1/replays_ab.jsonl`） | 題數 | Replay A 通過 | Replay B 通過 | 第一個失敗點分布 |
+|---|---:|---:|---:|---|
+| 靈獸醫館 `r16` 真實編輯錯（G1–G6） | 6 | **0/6** | 2/6 | `A_judge_error`: 6（且 B 檢索 6/6 未命中關鍵前文） |
+| `xiuxian-wenji` 語意植入錯（4 類） | 4 | **2/4** | 3/4 | `PASS_AB`: 1（`name_swap`）、`A_judge_error`: 2、`B_evidence_noise`: 1 |
+| `xiuxian-wenji` 舊誤報（Qwen3-4B 7 筆） | 7 | **6/7** | 5/7 | `PASS_AB`: 5、`A_judge_error`: 1（FP3）、`B_retrieval_miss`: 1（FP1） |
+
+**核心診斷**：
+1. 在真實編輯錯（G1–G6）上，**Replay A（判官）與 Replay B（檢索）雙雙失敗**（A 僅 0/6，且字元重疊檢索 6/6 漏掉最短充分原文）。
+2. 在顯性語意植入與舊誤報上，單純把 Prompt 換成 **C/S/U 三分類**就讓 Replay A 立即從 0/4 升至 **2/4**、同時消滅 **6/7 舊誤報**；其餘失誤來自判官（A）與檢索雜訊（B）。
+
+### 11.4 審查項目採納／暫緩清單
+- **已採納**：
+  1. 執行 `shortcut.py` 並修正資料生成器（對稱 C/S/U 三聯反事實 + 按書切分，消除 100% 候選句捷徑）。
+  2. 完成 5 模型（含 `Qwen3.5-2B-Q8_0`、`Erlangshen-110M`、`mDeBERTa-v3`）42 題 `probe.py` 實測。
+  3. 完成 17 題 Replay A/B 失敗歸因紀錄。
+  4. 更新 Colab `pilot.ipynb` 與 `full.ipynb` 為 Astra §5 規格：**`Qwen3.5-2B` 優先、16-bit LoRA (`load_in_4bit=False`)、`r=16/alpha=16`、`lr=1e-4`、1 epoch、列印 Gated DeltaNet 命中層、30-step 起跑檢查、僅回答區間 loss (`train_on_responses_only`)、C/S/U 格式、同高精度底模匯出 Q8_0 與 Q4_K_M**。
+- **暫緩（下一輪執行）**：
+  1. **Replay C（含自動摘要）與 Replay D（全書端到端去重）**：待先建立 `bge-small-zh-v1.5` 獨立檢索＋狀態變更查詢後一併跑完對照。
+  2. **以每 100 章誤報預算（5 / 10 / 20）定門檻**：需累積更多乾淨章節與自然候選後標定。
+  3. **Colab 正式開跑微調**：須先將既有擴充資料以對稱 C/S/U 方式重產並移除 oracle 摘要欄位，再啟動 16-bit LoRA。
+
+### 11.5 Astra §7 實驗對照表（已填入第一輪實測）
+
+| 版本 | 候選命中 n/N | 完整證據@5 n/N | 人工證據判對 (Replay A) | 已知真錯命中 (Replay D) | 誤報/100章 | 複查/100章 | 秒/章 P50、P95 |
+|---|---|---|---|---|---|---|---|
+| 現行系統（`Qwen3-4B` 二分類） | 待補 | 4/10 (r16 0/6, xiu 4/4) | — | 1/10（r16 0/6, xiu 1/4） | 77.8（xiu 7/9章） | — | ~76.7s（9章 690.7s） |
+| 現行系統（`Qwen3.5-4B` 二分類） | 待補 | 4/10 (r16 0/6, xiu 4/4) | — | 0/10（r16 0/6, xiu 0/4） | **0.0**（xiu 0/9章） | — | ~84.2s（9章 758.1s） |
+| `Qwen3.5-4B` C/S/U 三分類（Replay A/B） | — | 4/10（evB: r16 0/6, xiu 4/4） | **2/10 真錯、6/7 舊誤報** | 待測 | 待測 | 待測 | ~1.0s/pair（probe 42題 42.5s） |
+| 加獨立檢索（`bge-small-zh`）及狀態變更查詢 | 待測 | 待測 | 待測 | 待測 | 待測 | 待測 | 待測 |
+| 再加中文 NLI（`Erlangshen-110M`）分流 | 待測 | 待測 | 3/14 組（probe 42題 1.9s） | 待測 | 待測 | 待測 | ~0.045s/pair |
+| 再加微調小模型（`Qwen3.5-2B` 16-bit LoRA）複判 | 待測 | 待測 | 待測 | 待測 | 待測 | 待測 | ~0.39s/pair（2B Q8_0） |
