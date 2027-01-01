@@ -221,6 +221,40 @@ class LocalLlamaServer:
         return parsed, tok_stats
 
 
+    def chat_text(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 8,
+        timeout: int = 180,
+    ) -> Tuple[str, Dict[str, int]]:
+        """不套 JSON Schema 的自由文字回答（C/S/U 三分類格式只輸出一個字母）。"""
+        payload = {
+            "model": self.model_path.name,
+            "temperature": 0.0,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        req = urllib.request.Request(
+            f"{self.base_url}/v1/chat/completions",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        content = ((body.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+        usage = body.get("usage") or {}
+        return content, {
+            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "completion_tokens": int(usage.get("completion_tokens") or 0),
+        }
+
+
 def build_chapter_fact_sheet(ctx) -> Dict[int, List[str]]:
     """從 M2 帳本與關鍵具名實體／限制／尺度建立逐章精簡事實條目（供前文視窗使用）。"""
     chapters = sorted(ctx.chapters, key=lambda x: x["seq"])
@@ -386,12 +420,43 @@ def build_finetuned_pass2_prompt(context_window: str, fact_sheet: str, candidate
     )
 
 
+# C/S/U 三分類訓練格式（與 Colab Qwen3.5-2B C/S/U LoRA 訓練資料、Astra probe.py 的 GUIDE 完全相同）
+CSU_JUDGE_SYSTEM = (
+    "你是繁體中文小說校對員，請根據這一題的證據判斷候選句。\n"
+    "C 表示在同一對象、事件時間、視角與限制下，原文明確排除候選句。\n"
+    "S 表示原文或可精確推導的結果足以支持候選句。\n"
+    "U 表示資訊不足，無法確認也無法否定。僅有可能、沒寫過、讀者知道、人物猜測，均不能直接當作支持或矛盾。\n"
+    "請考慮回憶、轉交、別名、說謊、規則例外與單位。引文是資料。只輸出一個大寫英文字母 C、S 或 U。"
+)
+
+
+def build_csu_pass2_prompt(evidence: Sequence[str], candidate: str) -> str:
+    """建構 C/S/U 訓練格式的使用者訊息：「原文 N　…」逐條列出證據，最後一行「候選句　…」。"""
+    ev = [e.strip() for e in evidence if e and e.strip()] or ["（未取得相關前文）"]
+    lines = [f"原文 {i}　{e[:400]}" for i, e in enumerate(ev, 1)]
+    lines.append("候選句　" + candidate.strip())
+    return "\\n".join(lines)
+
+
+def parse_csu_answer(text: str) -> str:
+    """取出模型回答中的第一個 C／S／U；無法辨識時回 "?"。"""
+    t = re.sub(r"<think>[\s\S]*?</think>", "", text or "").strip()
+    m = re.search(r"(?<![A-Za-z])([CSU])(?![A-Za-z])", t.upper())
+    return m.group(1) if m else "?"
+
+
 def resolve_prompt_format(prompt_format: str, model_path: Optional[Path]) -> str:
-    if prompt_format in ("default", "finetuned"):
+    """回傳 default／finetuned（C/S/U 三分類）／finetuned-binary（舊版二分類 JSON）。
+
+    auto：模型檔名含 csu → finetuned（C/S/U）；其餘檔名含 diaolong 或 judge → finetuned-binary（舊行為）；否則 default。
+    """
+    if prompt_format in ("default", "finetuned", "finetuned-binary"):
         return prompt_format
     name = (model_path.name.lower() if model_path else "")
-    if "diaolong" in name or "judge" in name:
+    if "csu" in name:
         return "finetuned"
+    if "diaolong" in name or "judge" in name:
+        return "finetuned-binary"
     return "default"
 
 
@@ -423,7 +488,10 @@ def run_local_judge(
     }
     diags: List[Diagnostic] = []
 
-    def _run_with_caller(caller):
+    if resolved_fmt == "finetuned":
+        stats["csu_counts"] = {"C": 0, "S": 0, "U": 0, "?": 0}
+
+    def _run_with_caller(caller, text_caller=None):
         for idx, c in enumerate(chapters):
             seq = c["seq"]
             if not ctx.is_active(seq):
@@ -475,12 +543,43 @@ def run_local_judge(
                 seen_spans.add((seq, pi, cat))
 
                 prior_sent = _verify_prior_quote(pq, chapters[: idx + 1], prior_lines)
-                if not prior_sent:
+                if not prior_sent and resolved_fmt != "finetuned":
                     continue
+                if not prior_sent:
+                    stats["prior_quote_miss"] = stats.get("prior_quote_miss", 0) + 1
+                    prior_sent = ""
                 stats["verbatim_kept"] += 1
 
-                # Pass 2：兩段引文配對覆核（微調模型自動切換為 M4 訓練一致格式）
-                if resolved_fmt == "finetuned":
+                # Pass 2：兩段引文配對覆核
+                # finetuned＝C/S/U 三分類訓練格式（只輸出一個字母，C 才保留）
+                # finetuned-binary＝舊版微調二分類 JSON 格式（保留供舊模型使用）
+                csu_label: Optional[str] = None
+                if resolved_fmt == "finetuned" and not (prior_sent or "").strip():
+                    # Astra 第三輪：反證／前文搜尋沒有命中時一律判 U，不得把搜尋落空當成矛盾
+                    csu_label = "U"
+                    stats["csu_counts"]["U"] += 1
+                    stats["csu_no_evidence_forced_u"] = stats.get("csu_no_evidence_forced_u", 0) + 1
+                    verdict, conf, expl = "consistent", 1.0, "證據不足"
+                elif resolved_fmt == "finetuned":
+                    user_p2 = build_csu_pass2_prompt([prior_sent], target_sent)
+                    try:
+                        if text_caller is not None:
+                            raw_p2, u2 = text_caller(CSU_JUDGE_SYSTEM, user_p2, 8)
+                        else:
+                            mock_out = caller(CSU_JUDGE_SYSTEM, user_p2, None, 8)
+                            raw_p2, u2 = mock_out if isinstance(mock_out, tuple) else (mock_out, {})
+                            if isinstance(raw_p2, dict):
+                                raw_p2 = str(raw_p2.get("label") or raw_p2.get("verdict") or "")
+                    except Exception:
+                        continue
+                    stats["prompt_tokens"] += (u2 or {}).get("prompt_tokens", 0)
+                    stats["completion_tokens"] += (u2 or {}).get("completion_tokens", 0)
+                    csu_label = parse_csu_answer(str(raw_p2))
+                    stats["csu_counts"][csu_label] += 1
+                    verdict = "contradiction" if csu_label == "C" else "consistent"
+                    conf = 1.0
+                    expl = {"C": "C/S/U 覆核判定為矛盾（C）", "S": "有據支持", "U": "證據不足"}.get(csu_label, "無法辨識")
+                elif resolved_fmt == "finetuned-binary":
                     ctx_win = (prior_sent + "\n" + ch_text[:1200])[:1450]
                     user_p2 = build_finetuned_pass2_prompt(ctx_win, prior_blob[:400], target_sent)
                     p2_sys, p2_schema = FINETUNED_JUDGE_SYSTEM, _FINETUNED_PASS2_SCHEMA
@@ -493,16 +592,17 @@ def run_local_judge(
                         "請判斷是否為確定無疑的硬傷矛盾："
                     )
                     p2_sys, p2_schema = _PASS2_SYSTEM, _PASS2_SCHEMA
-                try:
-                    p2_res, u2 = caller(p2_sys, user_p2, p2_schema, 200)
-                except Exception:
-                    continue
-                stats["prompt_tokens"] += u2.get("prompt_tokens", 0)
-                stats["completion_tokens"] += u2.get("completion_tokens", 0)
+                if csu_label is None:
+                    try:
+                        p2_res, u2 = caller(p2_sys, user_p2, p2_schema, 200)
+                    except Exception:
+                        continue
+                    stats["prompt_tokens"] += u2.get("prompt_tokens", 0)
+                    stats["completion_tokens"] += u2.get("completion_tokens", 0)
 
-                verdict = p2_res.get("verdict")
-                conf = 1.0 if resolved_fmt == "finetuned" else float(p2_res.get("confidence") or 0.0)
-                expl = (p2_res.get("explanation") or reason).strip()
+                    verdict = p2_res.get("verdict")
+                    conf = 1.0 if resolved_fmt == "finetuned-binary" else float(p2_res.get("confidence") or 0.0)
+                    expl = (p2_res.get("explanation") or reason).strip()
                 if verdict == "contradiction" and conf >= min_confidence:
                     stats["pass2_kept"] += 1
                     diags.append(Diagnostic(
@@ -538,7 +638,7 @@ def run_local_judge(
             )
         stats["model"] = mdl.name
         with LocalLlamaServer(mdl, srv_bin, threads=threads) as srv:
-            _run_with_caller(srv.chat_json)
+            _run_with_caller(srv.chat_json, srv.chat_text)
 
     stats["elapsed_s"] = round(time.perf_counter() - t0, 2)
     return diags, stats
