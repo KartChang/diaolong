@@ -218,6 +218,15 @@ python diaolong compare --findings panel_findings.json --report <雕龍輸出目
 - **JSON**：陣列元素為 `{"id": "H1", "chapters": [4], "span": "原文片段", "description": "問題簡述"}`（或單章 `"chapter": 4`）。
 - **Markdown**：清單 `- [H1] ch4 「原文片段」 問題簡述`，或表格 `| id | chapter | span | description |`。
 
+### 植入錯誤答案卷與分層評測框架（`diaolong eval`）
+
+自動產生 6 大類（`time_shichen`、`object`、`perception`、`ability_rule`、`knowledge`、`day_gap`）的正例＋合法負例封存答案卷，或對任意乾淨小說章節做單點擾動植入，分層量測精確率、召回率、兩向定位率與乾淨章誤報率：
+
+```bash
+python diaolong eval --synthetic --per-category 5 --seed 42 --out eval_report.md
+python diaolong eval --chapters <乾淨章節目錄> --seed 42 --save-suite suite.json --out eval_manuscript.md
+```
+
 ## 第 14 版（0.14.0）主要改進
 
 - **固定屬性跨章衝突主動比對（小說／條漫／動畫通用）**：新增 `N-H4-FIXED-TRAIT`、`CM-FIXED-TRAIT` 與 `AN-FIXED-TRAIT`。帳本記錄地點、門窗構造、物品材質、角色左右固定特徵與數量上限後，後文或後續分鏡只要出現同實體、同屬性的不同數值，即使沒有「以前」「上次」等提示詞，程式也會主動拉出前後原文建立高優先候選。若兩處之間出現「燒毀、重建、更換、翻修」等狀態變更事件，會自動取消該候選。

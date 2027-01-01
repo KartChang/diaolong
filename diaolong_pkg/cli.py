@@ -369,6 +369,15 @@ def main() -> None:
     pcmp.add_argument("--report", type=Path, required=True, help="雕龍輸出目錄或 lint.json 路徑")
     pcmp.add_argument("--out", type=Path, default=None, help="選用：輸出比對報告路徑（.json 或 .md）")
 
+    pev = sub.add_parser("eval", help="植入錯誤答案卷產生器與分層評測框架（量測精確率／召回率／乾淨章誤報率）")
+    pev.add_argument("--synthetic", action="store_true", help="產生 6 大類合成正例＋負例基準組並執行評測")
+    pev.add_argument("--chapters", type=Path, default=None, help="對指定乾淨章節目錄做單點擾動植入並執行評測")
+    pev.add_argument("--suite", type=Path, default=None, help="讀取既有封存基準組 JSON 並執行評測")
+    pev.add_argument("--per-category", type=int, default=5, help="合成模式每類正例／負例組數（預設 5）")
+    pev.add_argument("--seed", type=int, default=42, help="隨機種子（預設 42）")
+    pev.add_argument("--save-suite", type=Path, default=None, help="選用：將封存後的基準組答案卷寫出至指定 JSON")
+    pev.add_argument("--out", type=Path, default=None, help="選用：輸出評測報告路徑（.json 或 .md）")
+
     for flag_parser in [parser, *sub.choices.values()]:
         flag_parser.add_argument(
             "--allow-missing-modules",
@@ -378,6 +387,38 @@ def main() -> None:
         )
 
     args = parser.parse_args()
+
+    if args.cmd == "eval":
+        from .injector import generate_synthetic_suite, inject_into_chapters
+        from .eval_harness import evaluate_suite, render_eval_md
+        if args.suite:
+            suite = json.loads(args.suite.read_text("utf-8"))
+        elif args.chapters:
+            chs = novel.load_novel_chapters(args.chapters)
+            suite = inject_into_chapters(chs, seed=args.seed)
+        else:
+            suite = generate_synthetic_suite(per_category=args.per_category, seed=args.seed)
+        if args.save_suite:
+            args.save_suite.parent.mkdir(parents=True, exist_ok=True)
+            args.save_suite.write_text(json.dumps(suite, ensure_ascii=False, indent=2), "utf-8")
+        ev_res = evaluate_suite(suite)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            if args.out.suffix.lower() == ".md":
+                args.out.write_text(render_eval_md(ev_res), "utf-8")
+            else:
+                args.out.write_text(json.dumps(ev_res, ensure_ascii=False, indent=2), "utf-8")
+        print(json.dumps({
+            "suite_mode": ev_res["suite_mode"],
+            "suite_hash": ev_res["suite_hash"],
+            "total_cases": ev_res["total_cases"],
+            "counts": ev_res["counts"],
+            "overall": ev_res["overall"],
+            "by_category": ev_res["by_category"],
+            "clean_fp_count": len(ev_res["clean_fp_ledger"]),
+            "elapsed_ms": ev_res["elapsed_ms"],
+        }, ensure_ascii=False, indent=2))
+        return
 
     if args.cmd == "compare":
         from .compare import parse_panel_findings, compare_findings_to_report, render_compare_md
