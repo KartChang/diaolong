@@ -342,12 +342,78 @@ diaolong novel /path/to/chapters \
 探針計分欄位與 `probe.py score` 相同：`correct`/42、`C_and_S_both_correct`/14、`C_S_U_all_correct`/14、`S_to_C`、`U_to_C`、`invalid_or_missing`、混淆矩陣。參考點：CPU 微調 `Erlangshen-110M` 為 21/42、CSU 全對 2/14；零樣本 `Qwen3.5-2B` Q8 為 18/42、CSU 全對 0/14。Dev 分數因 evidence-only 捷徑仍在而偏高，不能當作能力指標。
 
 ### 13.3 踩過的坑
-1. **GGUF 匯出路徑**：`save_pretrained_gguf(sub, ...)` 實際把檔案寫到 `<sub>/<量化名>_gguf/*.gguf`，例如 `/content/gguf_export/q4_k_m_gguf/Qwen3.5-2B.Q4_K_M.gguf`，而不是 `<sub>/*.gguf`。舊版只找 `<sub>/*.gguf`，所以什麼都沒複製出來。現改用 `glob(..., recursive=True)` 遞迴尋找，並排除 F16 與 mmproj 檔。
+1. **GGUF 匯出路徑**：`save_pretrained_gguf(sub, ...)` 並不會寫到 `<sub>` 底下的子目錄。Unsloth 的 GGUF 目錄是 `save_directory` 的**同層**目錄（`unsloth/save.py` 的 `_gguf_output_directory` 回傳 `f"{save_directory}_gguf"`），所以 `sub=/content/gguf_export/q4_k_m` 時，檔案落在 `/content/gguf_export/q4_k_m_gguf/*.gguf`。`c4d2557` 雖然改成遞迴 glob，但仍只搜尋 `sub`（`/content/gguf_export/q4_k_m/`）底下，因此這一輪 `exported_gguf` 仍是空陣列，自動下載沒有觸發；GGUF 是事後從 Colab 檔案面板手動下載的。修正見 §14.4。
 2. **閒置斷線遺失檔案**：上一輪訓練成功、GGUF 也寫出了，但 Colab 閒置太久自動斷線，`/content` 全部清空，模型與成績一起消失。現在最後一格會自動下載結果 JSON 與 Q4_K_M；執行期間仍須保持分頁開啟，看到下載詢問要允許。
 3. **packing 改變梯度累積**：Unsloth 預設開啟 packing，上一輪把 `gradient_accumulation_steps` 從 16 改成 5。現在明確設定 `packing=False`，並在建立 trainer 後印出實際值，開跑前要確認是 16。
 4. **多模態 Processor 與文字 tokenizer**：Qwen3.5 是可看圖的多模態模型，`FastLanguageModel.from_pretrained` 回傳的是 Processor，直接拿來算 token 長度會出錯。修正見 commit `427662b`：改用 `processor.tokenizer`，必要時補上 `chat_template`。
 5. **fp16 轉 fp32**：T4 沒有原生 BF16，Unsloth 為了 Qwen3.5 的數值穩定可能改用 fp32 運算，速度因此變慢。載入時維持 `dtype=None`，不要強迫全程純 FP16；以起跑檢查印出的每步秒數判斷速度。
-6. **缺少 `causal_conv1d`**：沒有這個加速核心時，Qwen3.5 的 Gated DeltaNet 會退回較慢的 PyTorch 實作，訓練仍能跑但明顯變慢。安裝格已加回 `pip install causal-conv1d --no-build-isolation`，失敗時只印提示。
+6. **缺少 `causal_conv1d`**：沒有這個加速核心時，Qwen3.5 的 Gated DeltaNet 會退回較慢的 PyTorch 實作，訓練仍能跑但明顯變慢。安裝格曾加回 `pip install causal-conv1d --no-build-isolation`，但 Colab 上會從原始碼編譯，卡住超過 20 分鐘；`9e4fba1` 已把這行註解掉（跳過安裝）。本輪試訓就是在沒有 `causal-conv1d` 的情況下完成的，速度可以接受。
 7. **安裝版本條件沒加引號**：`6a6bb4a` 重寫 Notebook 時，把 `b2d85eb` 加上的引號、`trl`/`torchao` 版本限制與 `causal-conv1d` 安裝都拿掉了，未加引號的 `>=` 會被 shell 當成輸出導向。本次已全部加回。
 8. **LoRA 目標層名稱**：上一輪（舊資料）曾有兩組目標層名稱對不上而沒被訓練到。開跑前要看印出的 `Matched LoRA target_modules`，確認涵蓋預期的層。
 9. **Drive 掛載失敗**：`drive.mount` 需要互動授權，在無人操作時會失敗；因此改為預設關閉的選項，結果以瀏覽器下載為準。
+
+---
+
+## 14. Colab Qwen3.5-2B 16-bit LoRA 試訓結果與本機 CPU 複測（2027-01-01）
+
+### 14.1 訓練設定與 Colab 端結果
+- 模型：`unsloth/Qwen3.5-2B`，16-bit LoRA（`load_in_4bit=False`），Pilot 平衡抽樣 588 筆去捷徑 C/S/U 資料，1 epoch，共 37 步，`packing=False`，`gradient_accumulation_steps=16`，`max_seq_len=1024`。
+- 起跑檢查 loss 0.1225；正式訓練 `train_loss` **0.0206**。
+- Dev 378 筆準確率：訓練前 **0.4524** → 訓練後 **0.9974**。Dev 仍有 evidence-only 捷徑（§12.1），這個分數只代表模型學會了合成模板，**不能當作能力指標**。
+- Astra 42 題探針（Colab T4，訓練用的同一套提示）：
+
+| Colab 探針 | 答對 (/42) | `C&S` 皆對 (/14) | `CSU` 全對 (/14) | `S→C` | `U→C` | 無效 |
+|---|---:|---:|---:|---:|---:|---:|
+| 訓練前（原版 Qwen3.5-2B） | 18 | 0 | 0 | 13 | 9 | 0 |
+| 訓練後（Pilot LoRA） | **27** | **7** | **5** | **2** | **3** | 0 |
+
+- 結果 JSON 的 `exported_gguf` 為空陣列（匯出路徑問題，見 §14.4）。GGUF 由 Colab 檔案面板手動下載，原始檔名 `Qwen3.5-2B.Q4_K_M.gguf`（1,322,981,952 bytes）。
+- 匯出時視覺投影層（vision projector / mmproj）轉換失敗；本任務只用文字，不影響使用。
+- 本機存放位置（不進 Git）：
+  - `/workspace/models/finetuned/qwen35-2b-diaolong-csu-Q4_K_M.gguf`
+  - `/workspace/models/finetuned/qwen35-2b-diaolong-csu-results.json`
+
+### 14.2 本機 CPU 複測（llama.cpp b13880，Q4_K_M）
+提示格式：訓練資料的 system 訊息與 Astra 探針 `GUIDE` 完全相同，使用者訊息為「原文 N　…／候選句　…」，回答一個字母 C、S 或 U。因此本機複測直接用 `probe.py` 與 Replay A 的 C/S/U 提示。
+
+> **注意**：目前 `diaolong --judge local --judge-format finetuned` 用的是舊版二分類格式（`FINETUNED_JUDGE_SYSTEM` ＋【上下文視窗】【事實表摘要】【待覆核片段】，輸出 JSON `contradiction`/`consistent`），而且模型檔名含 `diaolong` 時 `--judge-format auto` 也會選到這個格式。這與本輪 C/S/U 訓練格式**不一致**，接入雕龍主流程前必須先把 Pass 2 改成 C/S/U 提示。
+
+| 模型 | 42 題答對 | `C&S` (/14) | `CSU` 全對 (/14) | `S→C` | `U→C` | 42 題耗時 |
+|---|---:|---:|---:|---:|---:|---:|
+| `Qwen3.5-2B` Q8_0 零樣本 | 18 | 0 | 0 | 12 | 9 | 17.5s |
+| `Erlangshen-110M` CPU 微調 | 21 | 5 | 2 | 5 | 8 | 1.2s |
+| **`Qwen3.5-2B` C/S/U LoRA Q4_K_M（本輪）** | **27** | **8** | **5** | **3** | **4** | **18.2s** |
+
+- 本機 Q4_K_M 與 Colab 的總分相同（27/42、CSU 全對 5/14），但 42 題中有 4 題答案不同（量化與推論環境差異），`C&S` 為 8 對 7、`S→C` 3 對 2、`U→C` 4 對 3。
+- 速度：微調後 2B Q4_K_M 每題約 0.43s，與零樣本 2B 相當，約為 `Erlangshen-110M` 的 15 倍時間。
+
+Replay A（人工給足證據）與 r16 真實編輯錯。Replay A 的題目有兩種建法，分開列出：
+- 「第一輪建法」：`astra-round1/run_replays_ab.py`，r16 每題最多給 2 段前文，並帶 `[Ch.x P.y]` 位置標記。
+- 「第二輪建法」：`astra-round2/train_erlangshen_cpu.py`，r16 每題只給 1 段前文，不帶位置標記；`Erlangshen-110M` 的基準數字來自這個建法。
+- 兩種建法的 xiuxian 植入錯與 7 筆舊誤報內容相同。
+
+| 模型 | Replay A r16 G1–G6 抓到 | Replay A xiuxian 植入錯抓到 | Replay A 舊誤報被判 C |
+|---|---|---|---|
+| `Erlangshen-110M` CPU 微調（第二輪建法） | 0/6 | 2/4 | 0/7 |
+| `Qwen3.5-2B` Q8_0 零樣本，第一輪建法 | 2/6（其中 G4 候選句為空，見下） | 3/4 | 4/7 |
+| `Qwen3.5-2B` Q8_0 零樣本，第二輪建法 | 3/6 | 3/4 | 4/7 |
+| **本輪 LoRA，第一輪建法** | **1/6（G5）** | **2/4** | **0/7** |
+| **本輪 LoRA，第二輪建法** | **2/6（G3、G5）** | **2/4** | **0/7** |
+
+- 17 題 Replay A 耗時：本輪 LoRA 第一輪建法 10.5s、第二輪建法 9.4s；零樣本 2B 分別為 10.1s、9.1s。
+- **G4 題目本身有缺陷**：目前 `nupin-lingzhi/snapshots/r16` 第 7 章找不到關鍵詞「門縫」（第一輪紀錄的位置就是 `Ch.7 P.?`），所以 G4 的候選句是空字串。零樣本 2B 在第一輪建法把這個空題判成 C，不能算抓到。G4 在任何模型上的結果都不宜解讀。
+- 解讀：微調讓 42 題探針明顯進步（18 → 27，CSU 全對 0 → 5），也把零樣本 2B 的舊誤報 4/7 降到 0/7；但在 xiuxian 植入錯上從 3/4 退到 2/4，r16 真實錯也沒有比零樣本 2B 更好（第二輪建法 2/6 對 3/6）。它確實第一次在 r16 上判出 C（G5；第二輪建法另有 G3），但零樣本 2B 同樣判出 G5，所以還不能說微調讓模型學會了真實文學錯誤。
+
+### 14.3 視覺投影層警告
+GGUF 匯出時 vision projector 轉換失敗，下載回來的是純文字模型（299 個張量，無 mmproj）。雕龍只做文字判斷，直接使用即可；若日後要處理漫畫或動畫畫面，需另外處理 mmproj。
+
+### 14.4 匯出修正
+- `training/colab/pilot.ipynb` 與 `training/colab/full.ipynb`（同步到 `/workspace/diaolong-train/colab/`）：匯出後改從 `/content/gguf_export` 整棵遞迴尋找 `*.gguf`，排除 F16 與 mmproj，再依量化名稱（`q4_k_m`、`q8_0`）挑選；檔名不含量化名稱時，改取位於 `<量化名>_gguf` 目錄的檔案。
+- 下載步驟若發現 `exported` 為空，會直接在 `/content/gguf_export` 底下遞迴找 Q4_K_M，找到就把路徑寫回 `exported_gguf`、重寫並重新下載結果 JSON，再下載 GGUF。
+- 已用模擬目錄（`q4_k_m_gguf/`、`q8_0_gguf/` 與 F16、mmproj 檔）驗證：Pilot 正確挑出 Q4_K_M；Full 分別挑出 Q8_0 與 Q4_K_M，不會互相拿錯。
+
+### 14.5 下一步建議
+1. 先不要直接跑 Full（3,150 筆合成資料）。Dev 0.9974 與 evidence-only 捷徑顯示，合成資料主要教會模型辨認模板；真實錯誤上沒有優於零樣本。
+2. 優先整理自然錯誤資料：從歷次編輯意見與修改前後版本抽出真實矛盾，並用「正常續寫後抽查」或跨版本拼接產生較自然的錯誤，再做小規模試訓。
+3. 修正 G4 題目（補回候選句或改用可定位的關鍵詞），並把 r16 逐題結果固定下來，避免空題影響 0/6 或 n/6 的判讀。
+4. 把雕龍 `--judge local` 的 Pass 2 提示改成 C/S/U 格式後，再做全書端到端評估。
