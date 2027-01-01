@@ -320,7 +320,8 @@ def main() -> None:
         p.add_argument("--traits", type=Path, default=None, help="（條漫）固定特徵說明（traits.json 或 MODEL-TRAITS.md／NOTES.md）；未指定時從 --model-sheets 尋找")
         p.add_argument("--packet", action="store_true", help="（小說）額外輸出精簡審稿封包 review_packet.md 與 review_packet.json（含 ±1 句引文與逐章濃縮帳本）")
         p.add_argument("--judge", choices=["none", "local"], default="none", help="（小說）選用本地免費 CPU LLM 兩階段語意驗證（local＝使用 llama.cpp + Qwen3 GGUF）")
-        p.add_argument("--local-model", type=Path, default=None, help="（小說）搭配 --judge local 指定 GGUF 模型路徑（預設自動尋找 /workspace/models/Qwen3-4B-Q4_K_M.gguf）")
+        p.add_argument("--local-model", type=Path, default=None, help="（小說）搭配 --judge local 指定 GGUF 模型路徑（預設自動尋找 /workspace/models/Qwen3.5-4B-Q4_K_M.gguf 或 Qwen3-4B-Q4_K_M.gguf）")
+    p.add_argument("--judge-format", choices=["auto", "default", "finetuned"], default="auto", help="（小說）本地覆核提示格式（微調模型檔名含 diaolong 時自動選用 finetuned）")
 
     pv = sub.add_parser("verify", help="反向核驗 AI 回覆並合併診斷")
     pv.add_argument("lint_json", type=Path)
@@ -561,7 +562,7 @@ def main() -> None:
         local_judge_stats = None
         if getattr(args, "judge", "none") == "local":
             from .local_judge import run_local_judge
-            lj_diags, local_judge_stats = run_local_judge(ctx, model_path=getattr(args, "local_model", None))
+            lj_diags, local_judge_stats = run_local_judge(ctx, model_path=getattr(args, "local_model", None), prompt_format=getattr(args, "judge_format", "auto"))
             for ld in lj_diags:
                 ld_dict = ld.to_dict()
                 res["diagnostics"].append(ld_dict)
