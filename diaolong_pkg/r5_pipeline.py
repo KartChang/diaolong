@@ -91,6 +91,9 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
     if "scout" in sources:
         from .r5_scout import scout
         props += list(scout(book, m))
+    if "object_state" in sources:
+        from .object_state import object_proposals
+        props += object_proposals(book_rows, m)
     if "time_relation" in sources:
         from .time_relation import time_proposals
         props += time_proposals(book_rows, m)
@@ -137,6 +140,10 @@ def run(book_rows: List[Dict[str, Any]], sentences: List[Dict[str, Any]], mode: 
             action = "review"
             cited = list(seen)
             notes.append("relation_needs_editor_check")
+        elif slot == "object_state":
+            action = "review"
+            cited = list(seen)
+            notes.append("object_state_interval_conflict")
         elif slot == "time_interval":
             action = "review"
             cited = list(seen)

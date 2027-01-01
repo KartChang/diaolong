@@ -322,6 +322,7 @@ def main() -> None:
         p.add_argument("--judge", choices=["none", "local"], default="none", help="（小說）選用本地免費 CPU LLM 兩階段語意驗證（local＝使用 llama.cpp + Qwen3 GGUF）")
         p.add_argument("--local-model", type=Path, default=None, help="（小說）搭配 --judge local 指定 GGUF 模型路徑（預設自動尋找 /workspace/models/Qwen3.5-4B-Q4_K_M.gguf 或 Qwen3-4B-Q4_K_M.gguf）")
         p.add_argument("--feature-index", action="store_true", help="（小說）啟用不用生成模型的關係索引提名（碑名／稱呼、知情來源、視線、包覆、遮蔽尺度、命名順序），含證據防護與能力帳本；輸出 relation_trace.jsonl")
+        p.add_argument("--object-state", action="store_true", help="（小說）搭配 --feature-index：加入物件狀態關係（實驗，預設關閉）")
         p.add_argument("--time-relation", action="store_true", help="（小說）搭配 --feature-index：加入時間區間關係（實驗，預設關閉）")
         p.add_argument("--names-check", action="store_true", help="（小說）搭配 --feature-index：加入人名用字索引。預設只記錄弱候選，不顯示")
         p.add_argument("--names-weak-review", action="store_true", help="（小說）搭配 --names-check：把身分未確認的近似姓名也列為複查")
@@ -598,6 +599,8 @@ def main() -> None:
             _llm = None
             _srcs = ["feature_index", "relation_paths"]
             _rules = None
+            if getattr(args, "object_state", False):
+                _srcs.append("object_state")
             if getattr(args, "time_relation", False):
                 _srcs.append("time_relation")
             if getattr(args, "bible", None):
