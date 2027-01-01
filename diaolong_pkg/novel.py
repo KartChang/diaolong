@@ -5727,3 +5727,4 @@ def _bible_alias_and_places(ctx: "NovelContext"):
 # 0.15.0-dev 新增的連續性檢查（匯入時註冊規則）
 from . import continuity_v15 as _continuity_v15  # noqa: E402,F401
 from . import continuity_v16 as _continuity_v16  # noqa: E402,F401
+from . import fact_ledgers_v17 as _fact_ledgers_v17  # noqa: E402,F401
