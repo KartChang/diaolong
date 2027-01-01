@@ -40,9 +40,10 @@ def _flat(ctx) -> List[Tuple[int, int, str]]:
 
 
 def _diag(code, checklist, severity, seq, pi, quote, message, suggestion="", **meta) -> Diagnostic:
+    conf = float(meta.pop("confidence", 1.0))
     return Diagnostic(code=code, checklist_code=checklist, severity=severity, source="rule", module="novel",
                       location=f"Ch.{seq} P.{pi}", quote_anchor=quote[:60], message=message,
-                      suggestion=suggestion, meta=meta)
+                      suggestion=suggestion, confidence=conf, meta=meta)
 
 
 def _short(p: str, n: int = 70) -> str:
@@ -62,6 +63,7 @@ def _sentence_around(p: str, start: int) -> str:
 _NUM = r"([0-9]+|[一二三四五六七八九十百]+)"
 _Q = r"[「『“\s]*"
 _DAY_HEAD_RE = re.compile(r"^" + _Q + r"第\s*" + _NUM + r"\s*[日天](?!前|後|后|之內|内)")
+_DAY_CH_START_RE = re.compile(r"第\s*" + _NUM + r"\s*[日天](?!前|後|后|之內|内)")
 _TOD = r"(?:清晨|一早|早上|上午|中午|午後|下午|傍晚|黃昏|入夜|夜裡|深夜|破曉|天亮|天明)"
 _DAY_MID_RE = re.compile(r"(?:整個|到了|直到|直至|等到)第\s*" + _NUM + r"\s*[日天]" + _TOD)
 _NEXT_DAY_RE = re.compile(r"^" + _Q + r"(?:次日|隔日|翌日|第二天|隔天|轉天)")
@@ -87,6 +89,8 @@ def build_day_ledger(chapters: Sequence[Dict[str, Any]]) -> Dict[Tuple[int, int]
             s = p.strip()
             anchor = ""
             m = _DAY_HEAD_RE.match(s)
+            if not m and pi == 1:
+                m = _DAY_CH_START_RE.search(s[:40])
             if m and cn_num(m.group(1)) is not None:
                 day = cn_num(m.group(1))
                 anchor = m.group(0).strip()
@@ -170,7 +174,11 @@ def _is_recall(q: str) -> bool:
     return not re.search(r"[\u4e00-\u9fff][" + _ACT_SUFFIX + r"]", rest)
 
 
-_EVENT_NOUN_STOP = set()
+_EVENT_NOUN_STOP = set(
+    "晨光 風聲 一樣 順手 大嬸 姑娘 公子 小姐 今早 明早 昨晚 昨夜 昨日 前日 前夜 "
+    "天色 日頭 太陽 月光 門外 院裡 屋裡 山路 聲音 目光 腳步 忽然 連忙 立刻 微微 "
+    "輕輕 慢慢 趕緊 轉身 低頭 抬頭 伸手 搖頭 點頭".split()
+)
 
 
 def _idf_weights(flat) -> Dict[str, float]:
@@ -188,7 +196,14 @@ def check_reltime_day(ctx) -> List[Diagnostic]:
     diags: List[Diagnostic] = []
     ledger = build_day_ledger(ctx.chapters)
     flat = _flat(ctx)
-    grams = [_content_grams(p) for _, _, p in flat]
+    names = _all_names(ctx)
+    name_grams = set()
+    for n in names:
+        for i_ in range(len(n) - 1):
+            name_grams.add(n[i_:i_ + 2])
+    def _clean_grams(text: str) -> set:
+        return {g for g in _content_grams(text) if g not in _EVENT_NOUN_STOP and g not in name_grams}
+    grams = [_clean_grams(p) for _, _, p in flat]
     idf = _idf_weights(flat)
     seen = set()
     for idx, (seq, pi, p) in enumerate(flat):
@@ -203,7 +218,7 @@ def check_reltime_day(ctx) -> List[Diagnostic]:
             if re.search(r"回憶|夢裡|夢中", sent):
                 continue
             clause = _clause_around(p, m.start(), m.end())
-            cg = _content_grams(clause)
+            cg = _clean_grams(clause)
             if len(cg) < 2:
                 continue
             weights = idf
@@ -223,7 +238,12 @@ def check_reltime_day(ctx) -> List[Diagnostic]:
             def shares_specific(clause_text, q):
                 a = re.sub(r"[^\u4e00-\u9fff]", "", _REL_RE.sub("", clause_text))
                 tri = {a[i:i + 3] for i in range(len(a) - 2)}
-                return any(t in q for t in tri if not any(ch in _FUNC_CHARS for ch in t))
+                return any(
+                    t in q and not any(ch in _FUNC_CHARS for ch in t)
+                    and not any(t in n or n in t for n in names)
+                    and t[:2] not in _EVENT_NOUN_STOP and t[1:] not in _EVENT_NOUN_STOP
+                    for t in tri
+                )
             scored = [x for x in scored if shares_specific(clause, x[4]) or _same_action(clause, x[4])]
             if not scored:
                 continue
@@ -595,7 +615,25 @@ def _redlines(texts: List[Tuple[str, str]]) -> List[Dict[str, Any]]:
 
 
 _CONCLUSION_RE = re.compile(r"真相|答案|確實|根本不是|原來|清清楚楚|嚴絲合縫|明明白白|毫無疑問|必定")
-_TERM_STOP = set("一個 自己 什麼 這個 那個 他們 她們 因為 所以 但是 已經 沒有 不是 就是 可以 之後 以前 時候 知道 發現 出現 開始 一樣 一直 其實 後來".split())
+_SPECULATION_RE = re.compile(r"究竟是|還是|難道|也許|或許|莫非|恐怕|多半|猜測|懷疑|不敢肯定|還不知|是否|要是|心想|暗想|試探|姑且|她猜錯了|他猜錯了")
+_TERM_STOP = set(
+    "一個 自己 什麼 這個 那個 他們 她們 因為 所以 但是 已經 沒有 不是 就是 可以 之後 以前 時候 知道 發現 出現 開始 一樣 一直 其實 後來 "
+    "那道 這道 右手 左手 草木 主人 尋常 地方 東西 聲音 目光 神色 心頭 心裡 眼前 身旁 門外 屋裡 院裡".split()
+)
+
+
+def classify_assertion(text: str) -> str:
+    """區分斷言／推測／歧義（僅「斷言」計入 N-REVEAL-EARLY）。"""
+    t = (text or "").strip()
+    if not t:
+        return "歧義"
+    if "？" in t or "?" in t:
+        return "推測"
+    if _SPECULATION_RE.search(t):
+        return "推測"
+    if _CONCLUSION_RE.search(t):
+        return "斷言"
+    return "歧義"
 
 
 def _terms(text: str) -> set:
@@ -631,6 +669,8 @@ def check_reveal_timing(ctx) -> List[Diagnostic]:
             continue
         for k, (seq, pi, p) in enumerate(flat):
             if seq >= row["payoff"] or not ctx.is_active(seq):
+                continue
+            if classify_assertion(p) == "推測":
                 continue
             concl = bool(_CONCLUSION_RE.search(p))
             target = (seq, pi)
@@ -673,7 +713,7 @@ def check_reveal_timing(ctx) -> List[Diagnostic]:
         for seq, pi, p in flat:
             if seq >= red["payoff"] or not ctx.is_active(seq):
                 continue
-            if keys and all(k in p for k in keys) and _CONCLUSION_RE.search(p) and (seq, pi) not in hits:
+            if keys and all(k in p for k in keys) and classify_assertion(p) == "斷言" and (seq, pi) not in hits:
                 diags.append(_diag(
                     "N-REVEAL-EARLY", "CONT", "warning", seq, pi, _short(p, 60),
                     f"大綱紅線規定「{red['label']}」要到第 {red['payoff']} 章才揭露，這一段卻已寫到相關內容並帶有結論語氣。",
@@ -761,7 +801,7 @@ def check_reveal_backstory(ctx) -> List[Diagnostic]:
         m = _PAST_LIFE_RE.search(p)
         if not m:
             continue
-        if re.search(r"也許|或許|難道|是否|不知|聽說|猜", p[max(0, m.start() - 10):m.end()]):
+        if "？" in p or "?" in p or re.search(r"也許|或許|難道|是否|不知|聽說|猜|究竟|還是", p[max(0, m.start() - 12):m.end() + 12]):
             continue
         for r, kin in plans:
             if seq < r["payoff"] and kin in m.group(0):

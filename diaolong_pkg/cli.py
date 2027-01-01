@@ -318,6 +318,7 @@ def main() -> None:
         p.add_argument("--trait-job-panels", type=int, default=3, help="（條漫）每份判讀工作最多幾格，預設 3")
         p.add_argument("--trait-job-max-questions", type=int, default=40, help="（條漫）每份判讀工作最多幾題，預設 40")
         p.add_argument("--traits", type=Path, default=None, help="（條漫）固定特徵說明（traits.json 或 MODEL-TRAITS.md／NOTES.md）；未指定時從 --model-sheets 尋找")
+        p.add_argument("--packet", action="store_true", help="（小說）額外輸出精簡審稿封包 review_packet.md 與 review_packet.json（含 ±1 句引文與逐章濃縮帳本）")
 
     pv = sub.add_parser("verify", help="反向核驗 AI 回覆並合併診斷")
     pv.add_argument("lint_json", type=Path)
@@ -363,6 +364,11 @@ def main() -> None:
     pj.add_argument("--api-key-env", type=str, default=None, help="存放金鑰的環境變數名稱（預設 DIAOLONG_API_KEY）")
     pj.add_argument("--config", type=Path, default=None, help="設定檔路徑（選用，TOML 格式）")
 
+    pcmp = sub.add_parser("compare", help="將盲審／人工硬傷清單與雕龍 lint.json 比對，計算召回率與漏抓清單")
+    pcmp.add_argument("--findings", type=Path, required=True, help="盲審硬傷清單路徑（JSON 或 Markdown）")
+    pcmp.add_argument("--report", type=Path, required=True, help="雕龍輸出目錄或 lint.json 路徑")
+    pcmp.add_argument("--out", type=Path, default=None, help="選用：輸出比對報告路徑（.json 或 .md）")
+
     for flag_parser in [parser, *sub.choices.values()]:
         flag_parser.add_argument(
             "--allow-missing-modules",
@@ -372,6 +378,29 @@ def main() -> None:
         )
 
     args = parser.parse_args()
+
+    if args.cmd == "compare":
+        from .compare import parse_panel_findings, compare_findings_to_report, render_compare_md
+        findings = parse_panel_findings(args.findings)
+        cmp_res = compare_findings_to_report(findings, args.report)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            if args.out.suffix.lower() == ".md":
+                args.out.write_text(render_compare_md(cmp_res), "utf-8")
+            else:
+                args.out.write_text(json.dumps(cmp_res, ensure_ascii=False, indent=2), "utf-8")
+        print(json.dumps({
+            "total_panel_errors": cmp_res["total_panel_errors"],
+            "caught_count": cmp_res["caught_count"],
+            "missed_count": cmp_res["missed_count"],
+            "recall": cmp_res["recall"],
+            "diaolong_total_flags": cmp_res["diaolong_total_flags"],
+            "diaolong_only_count": cmp_res["diaolong_only_count"],
+            "caught": cmp_res["caught"],
+            "misses": cmp_res["misses"],
+            "diaolong_only": cmp_res["diaolong_only"],
+        }, ensure_ascii=False, indent=2))
+        return
 
     if args.cmd == "packets":
         from .packets import split_packets, merge_responses
@@ -487,8 +516,14 @@ def main() -> None:
         tb = ctx.make_toolbox()
         res = run_hybrid_checks("novel", ctx, toolbox=tb, cache_path=cache_path, token_budget=args.token_budget, packet_mode=args.packet_mode)
         cost_log = build_cost_log(chapters, res, unchanged_count=unchanged, active_seqs=active_seqs)
+        from .continuity_v16 import canonical_content_hash
+        content_payload = {
+            "chapters": [{"seq": c["seq"], "paragraphs": c.get("paragraphs", [])} for c in sorted(chapters, key=lambda x: x["seq"])],
+            "reported_issues": res["reported_issues"],
+        }
         report = {
             "compiler": f"雕龍 (Diaolong) v{__version__}",
+            "content_hash": canonical_content_hash(content_payload),
             "module": "novel",
             "work_title": work_title,
             "chapter_count": len(chapters),
@@ -511,6 +546,10 @@ def main() -> None:
         (out_dir / "lint.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), "utf-8")
         (out_dir / "cost_log.json").write_text(json.dumps(cost_log, ensure_ascii=False, indent=2), "utf-8")
         write_summaries_md(ctx.summaries, out_dir / "summaries.md", work_title)
+        packet_info = None
+        if getattr(args, "packet", False):
+            from .review_packet import write_review_packet
+            packet_info = write_review_packet(ctx, res["reported_issues"], out_dir, work_title=work_title)
         if args.write_chapter_states:
             from .chapter_state import write_chapter_states
             write_chapter_states(getattr(ctx, "chapter_states", []) or [], args.write_chapter_states)
@@ -522,13 +561,17 @@ def main() -> None:
                 with (out_dir / name).open("w", encoding="utf-8") as f:
                     for req in res["pending_ai_requests"]:
                         f.write(json.dumps(req, ensure_ascii=False) + "\n")
-        print(json.dumps({
+        summary_out = {
             "work_title": work_title,
             "chapters": len(chapters),
+            "content_hash": report["content_hash"],
             "reported_severity_counts": res["reported_severity_counts"],
             "statistical_note_count": res["statistical_note_count"],
             "cost_log": cost_log,
-        }, ensure_ascii=False, indent=2))
+        }
+        if packet_info is not None:
+            summary_out["review_packet"] = packet_info
+        print(json.dumps(summary_out, ensure_ascii=False, indent=2))
         return
 
     if args.cmd == "comic":

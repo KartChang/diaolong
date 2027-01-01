@@ -240,7 +240,7 @@ class TestRound14(unittest.TestCase):
 
     def test_v13_field_bug_regressions(self):
         # Bug 1: unified version
-        self.assertEqual(diaolong_pkg.__version__, "0.15.0-dev")
+        self.assertEqual(diaolong_pkg.__version__, "0.16.0-dev")
 
         # Bug 2: N-H6-WARN skips chapters with no rating/warnings header, and exempts forensic/xianxia
         ctx_no_hdr = NovelContext([_ch(1, ["停屍房裡躺著一具屍體，他一劍斬斷了鎖鏈。"])])
