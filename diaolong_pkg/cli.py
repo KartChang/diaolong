@@ -363,6 +363,7 @@ def main() -> None:
     pf.add_argument("path", type=Path, help="章節目錄")
     pf.add_argument("--chapter", type=int, required=True, help="目標章序號")
     pf.add_argument("--cap", type=int, default=1500, help="事實表字數上限")
+    pf.add_argument("--extractor", type=int, choices=[1, 2], default=2, help="1 為第一版標記抽取，2 為放寬後的抽取")
     pf.add_argument("--out", type=Path, default=None, help="輸出 JSON；省略則印到標準輸出")
 
     pk = sub.add_parser("packets", help="把 ai_requests.jsonl 分成 N 組給平行判讀者，或合併各組判讀結果")
@@ -491,7 +492,7 @@ def main() -> None:
         from .fact_sheet import build_fact_sheet
         from .r5_sentences import split_chapters
         chapters = novel.load_novel_chapters(args.path)
-        sheet = build_fact_sheet(split_chapters(chapters), args.chapter, args.cap)
+        sheet = build_fact_sheet(split_chapters(chapters), args.chapter, args.cap, version=args.extractor)
         text = json.dumps(sheet, ensure_ascii=False, indent=2)
         if args.out:
             args.out.write_text(text + chr(10), encoding="utf-8")

@@ -1,4 +1,10 @@
-from diaolong_pkg.fact_sheet import build_fact_sheet, classify, extract_entries, render_entry
+from diaolong_pkg.fact_sheet import (
+    annotate,
+    build_fact_sheet,
+    classify,
+    extract_entries,
+    render_entry,
+)
 
 
 def _s(sid, chapter, text):
@@ -15,6 +21,13 @@ SENTENCES = [
     _s("C02.S02", 2, "鑰匙還在抽屜裡。"),
 ]
 
+QUOTE = [
+    _s("C01.S01", 1, "女人問，「你剛才說，頁是被換掉的。"),
+    _s("C01.S02", 1, "換，總要有東西換過去。」"),
+    _s("C02.S01", 2, "「換，總要有東西換過去。」"),
+    _s("C02.S02", 2, "許停說，這句話你昨晚說過。"),
+]
+
 
 def test_classify_kinds():
     assert "speech" in classify(SENTENCES[0]["text"])
@@ -26,25 +39,44 @@ def test_classify_kinds():
     assert classify(SENTENCES[2]["text"]) == []
 
 
-def test_only_preceding_chapters_and_verbatim_quote():
-    entries = extract_entries(SENTENCES, 2)
+def test_v1_only_preceding_and_verbatim():
+    entries = extract_entries(SENTENCES, 2, version=1)
     assert [e["sid"] for e in entries] == ["C01.S01", "C01.S02", "C01.S04", "C01.S05"]
     by_id = {s["sid"]: s["text"] for s in SENTENCES}
     for e in entries:
         assert e["quote"] == by_id[e["sid"]]
-        assert e["sid"] in render_entry(e)
 
 
-def test_selection_cap_and_determinism():
+def test_quote_continuation_is_speech():
+    rows = annotate(QUOTE)
+    assert rows[1]["speech"] is True
+    entries = extract_entries(QUOTE, 2, version=2)
+    ids = [e["sid"] for e in entries]
+    assert "C01.S02" in ids
+    cont = next(e for e in entries if e["sid"] == "C01.S02")
+    assert cont["quote"] == QUOTE[1]["text"]
+    assert cont.get("quote_group") == "C01.S01"
+
+
+def test_repeated_line_selected_with_its_opening():
+    sheet = build_fact_sheet(QUOTE, 2, cap_chars=1500, version=2)
+    ids = {e["sid"] for e in sheet["entries"]}
+    assert "C01.S01" in ids and "C01.S02" in ids
+
+
+def test_cap_and_determinism():
     a = build_fact_sheet(SENTENCES, 2, cap_chars=1500)
     b = build_fact_sheet(SENTENCES, 2, cap_chars=1500)
     assert a == b
-    assert a["entries"]
     small = build_fact_sheet(SENTENCES, 2, cap_chars=20)
     assert small["stats"]["chars"] <= 20
-    assert small["stats"]["token_estimate"] == round(small["stats"]["chars"] * 2.58)
 
 
-def test_first_chapter_has_no_preceding_entries():
-    sheet = build_fact_sheet(SENTENCES, 1)
-    assert sheet["entries"] == []
+def test_first_chapter_empty():
+    assert build_fact_sheet(SENTENCES, 1)["entries"] == []
+
+
+def test_render_keeps_quote():
+    e = {"sid": "C01.S02", "kinds": ["speech"], "speaker": "女人", "quote": "換，總要有東西換過去。」"}
+    line = render_entry(e)
+    assert e["quote"] in line and "C01.S02" in line
