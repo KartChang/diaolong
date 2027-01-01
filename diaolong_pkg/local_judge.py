@@ -141,6 +141,13 @@ class LocalLlamaServer:
         ]
         if os.environ.get("DIAOLONG_LLAMA_SEED"):
             cmd += ["--seed", os.environ["DIAOLONG_LLAMA_SEED"]]
+        if os.environ.get("DIAOLONG_LLAMA_THREADS"):
+            self.threads = int(os.environ["DIAOLONG_LLAMA_THREADS"])
+            cmd[cmd.index("-t") + 1] = str(self.threads)
+        if os.environ.get("DIAOLONG_LLAMA_EXTRA"):
+            import shlex
+            cmd += shlex.split(os.environ["DIAOLONG_LLAMA_EXTRA"])
+        self.cmd = list(cmd)
         self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env)
         deadline = time.time() + 60.0
         while time.time() < deadline:
@@ -190,6 +197,7 @@ class LocalLlamaServer:
                 "json_schema": {"name": "diaolong_judge", "strict": True, "schema": schema},
             },
         }
+        payload = _request_overrides(payload)
         req = urllib.request.Request(
             f"{self.base_url}/v1/chat/completions",
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -199,6 +207,7 @@ class LocalLlamaServer:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         content = ((body.get("choices") or [{}])[0].get("message") or {}).get("content") or "{}"
+        _raw_log("p1", payload, content, body)
         # 剝除可能殘留的 <think>...</think>
         content = re.sub(r"<think>[\s\S]*?</think>", "", content).strip()
         usage = body.get("usage") or {}
@@ -241,6 +250,7 @@ class LocalLlamaServer:
                 {"role": "user", "content": user_prompt},
             ],
         }
+        payload = _request_overrides(payload)
         req = urllib.request.Request(
             f"{self.base_url}/v1/chat/completions",
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -250,11 +260,39 @@ class LocalLlamaServer:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         content = ((body.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+        _raw_log("p2", payload, content, body)
         usage = body.get("usage") or {}
         return content, {
             "prompt_tokens": int(usage.get("prompt_tokens") or 0),
             "completion_tokens": int(usage.get("completion_tokens") or 0),
         }
+
+
+def _raw_log(kind: str, payload: Dict[str, Any], content: str, body: Dict[str, Any]) -> None:
+    """實驗用：DIAOLONG_RAW_LOG 記錄每次請求的輸入雜湊與原始輸出。"""
+    path = os.environ.get("DIAOLONG_RAW_LOG")
+    if not path:
+        return
+    import hashlib
+    msgs = json.dumps(payload.get("messages"), ensure_ascii=False, sort_keys=True)
+    row = {"kind": kind, "input": hashlib.sha1(msgs.encode()).hexdigest()[:12],
+           "prompt_tokens": (body.get("usage") or {}).get("prompt_tokens"),
+           "timings": {k: v for k, v in (body.get("timings") or {}).items() if k in ("prompt_n", "cache_n", "predicted_n")},
+           "content": content}
+    if os.environ.get("DIAOLONG_RAW_DUMP_DIR"):
+        d = Path(os.environ["DIAOLONG_RAW_DUMP_DIR"]); d.mkdir(parents=True, exist_ok=True)
+        n = len(list(d.glob("req_*.json")))
+        (d / f"req_{n:03d}_{kind}_{row['input']}.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _request_overrides(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """實驗用：DIAOLONG_LLAMA_REQ 為 JSON，合併進每次請求（例如 seed、top_k、cache_prompt）。"""
+    raw = os.environ.get("DIAOLONG_LLAMA_REQ")
+    if raw:
+        payload.update(json.loads(raw))
+    return payload
 
 
 def build_chapter_fact_sheet(ctx) -> Dict[int, List[str]]:
@@ -462,6 +500,15 @@ def resolve_prompt_format(prompt_format: str, model_path: Optional[Path]) -> str
     return "default"
 
 
+def _self_evidence(prior_sent: str, target_sent: str) -> bool:
+    """True when the prior evidence is the candidate sentence itself (same text, ignoring a Ch.N prefix)."""
+    p = re.sub(r"^Ch\.\d+：", "", (prior_sent or "").strip())
+    t = (target_sent or "").strip()
+    if not p or not t:
+        return False
+    return p == t or (len(p) >= 12 and (p in t or t in p))
+
+
 def _replay_mark(rows: List[Dict[str, Any]], seq: int, iss: Dict[str, Any], status: str, **extra: Any) -> None:
     """標記某一筆 Pass 1 提名的後續處置（只記錄，不改變判斷）。"""
     for r in rows:
@@ -531,14 +578,59 @@ def run_local_judge(
                 f"【本章正文（第 {seq} 章）】\n{ch_text}\n\n"
                 "請比對前文事實表與本章正文，列出所有疑似前後矛盾或物理／邏輯硬傷（每筆附逐字引文，確實無疑點才回空陣列）："
             )
-            try:
-                p1_res, u1 = caller(_PASS1_SYSTEM, user_p1, _PASS1_SCHEMA, 640)
-            except Exception:
-                continue
-            stats["prompt_tokens"] += u1.get("prompt_tokens", 0)
-            stats["completion_tokens"] += u1.get("completion_tokens", 0)
-
-            raw_issues = p1_res.get("issues") or []
+            id_mode = os.environ.get("DIAOLONG_PASS1_IDS", "") == "1"
+            id_meta: Dict[int, Dict[str, Any]] = {}
+            if id_mode:
+                from . import pass1_ids
+                id_mode_name = os.environ.get("DIAOLONG_RELATION_MODE", "manuscript")
+                all_sents = pass1_ids.chapter_sentences(chapters)
+                order = {x["sid"]: i for i, x in enumerate(all_sents)}
+                # writing mode: one request per paragraph prefix, so later sentences (including the next
+                # sentence of the same paragraph) are not in the prompt of an earlier sentence.
+                if id_mode_name == "writing":
+                    cut_points = []
+                    for x in all_sents:
+                        if x["chapter"] == seq:
+                            cut_points.append(x)
+                    ups = []
+                    for k, x in enumerate(cut_points):
+                        if k + 1 == len(cut_points) or cut_points[k + 1]["para"] != x["para"]:
+                            ups.append(x["sid"])
+                else:
+                    ups = [None]
+                raw_issues = []
+                failed = False
+                for up in ups:
+                    user_ids, whitelist = pass1_ids.build_request(all_sents, seq, id_mode_name, upto_sid=up)
+                    try:
+                        p1_res, u1 = caller(pass1_ids.PASS1_ID_SYSTEM, user_ids, pass1_ids.PASS1_ID_SCHEMA, 320)
+                    except Exception:
+                        failed = True
+                        break
+                    stats["prompt_tokens"] += u1.get("prompt_tokens", 0)
+                    stats["completion_tokens"] += u1.get("completion_tokens", 0)
+                    stats["pass1_calls"] = stats.get("pass1_calls", 0) + 1
+                    kept_ids, cnt = pass1_ids.resolve(p1_res.get("issues") or [], whitelist, seq, id_mode_name, up, order)
+                    for kk, vv in cnt.items():
+                        stats["id_" + kk] = stats.get("id_" + kk, 0) + vv
+                    para_of = {x["sid"]: x["para"] for x in all_sents}
+                    for kd in kept_ids:
+                        if id_mode_name == "writing" and up is not None and para_of[kd["current_sid"]] != para_of[up]:
+                            stats["id_outside_prefix_paragraph"] = stats.get("id_outside_prefix_paragraph", 0) + 1
+                            continue
+                        raw_issues.append({"category": kd["relation"], "current_quote": kd["current_quote"],
+                                           "prior_quote": kd["prior_quote"], "reason": "",
+                                           "current_sid": kd["current_sid"], "prior_sid": kd["prior_sid"]})
+                if failed:
+                    continue
+            else:
+                try:
+                    p1_res, u1 = caller(_PASS1_SYSTEM, user_p1, _PASS1_SCHEMA, 640)
+                except Exception:
+                    continue
+                stats["prompt_tokens"] += u1.get("prompt_tokens", 0)
+                stats["completion_tokens"] += u1.get("completion_tokens", 0)
+                raw_issues = p1_res.get("issues") or []
             stats["pass1_candidates"] += len(raw_issues)
             if replay_path:
                 for _k, _iss in enumerate(raw_issues):
@@ -573,6 +665,13 @@ def run_local_judge(
                     stats["prior_quote_miss"] = stats.get("prior_quote_miss", 0) + 1
                     prior_sent = ""
                 stats["verbatim_kept"] += 1
+
+                # Round 5 guard: the candidate's own sentence cannot be its evidence.
+                if _self_evidence(prior_sent, target_sent):
+                    stats["self_evidence_skipped"] = stats.get("self_evidence_skipped", 0) + 1
+                    if replay_path:
+                        _replay_mark(replay_rows, seq, iss, "skipped_self_evidence", pi=pi, target=target_sent, prior=prior_sent)
+                    continue
 
                 # Pass 2：兩段引文配對覆核
                 # finetuned＝C/S/U 三分類訓練格式（只輸出一個字母，C 才保留）
