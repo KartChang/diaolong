@@ -269,3 +269,53 @@ diaolong novel /path/to/chapters \
 | 加獨立檢索（`bge-small-zh`）及狀態變更查詢 | 待測 | 待測 | 待測 | 待測 | 待測 | 待測 | 待測 |
 | 再加中文 NLI（`Erlangshen-110M`）分流 | 待測 | 待測 | 3/14 組（probe 42題 1.9s） | 待測 | 待測 | 待測 | ~0.045s/pair |
 | 再加微調小模型（`Qwen3.5-2B` 16-bit LoRA）複判 | 待測 | 待測 | 待測 | 待測 | 待測 | 待測 | ~0.39s/pair（2B Q8_0） |
+
+---
+
+## 12. 6.3 Astra 第二輪實測（多路線檢索、去捷徑 C/S/U 資料集與 Erlangshen-110M CPU 微調）
+
+所有執行紀錄與輸出檔存於 `/workspace/diaolong-v17/astra-round2/`。
+
+### 12.1 去捷徑對稱 C/S/U 資料集（無人工摘要、部署同源檢索、嚴格按書切分）
+- 路徑：`/workspace/diaolong-train-csu/data/{train_csu.jsonl, dev_csu.jsonl, stats.json}`
+- 新 Colab 壓縮包（純訓練資料，不含保留原文）：**`/workspace/diaolong-train/colab/diaolong_data_csu_debiased.zip`**（**0.89 MB**）
+- 規模與切分：**3,150 train**（1,050 C / 1,050 S / 1,050 U，77.4% 主站現代小說，14 本書）+ **378 dev**（126 / 126 / 126，3 本未見書）；**`book_id` 交集 = 0**、**`family_id` 交集 = 0**、全部 4 組保留集 30 字 shingle 零洩漏 **0 / 0 / 0 / 0**。
+- `shortcut.py` 實測（`/workspace/diaolong-v17/astra-round2/shortcut_csu_v2.txt`）：
+  - `majority`：**0.3333**
+  - **`candidate`-only**：**0.3333**（候選句捷徑 100% 消除！）
+  - `evidence`-only（對應 `summary` 欄）：**1.0000**（誠實紀錄：雖已移除人工摘要並改採部署同源檢索原文，但因 7 類合成前提模板本身用字仍具區辨性，字元 n-gram 仍可辨識前提模板；因此微調成效**絕不可只看 Dev 分數**，必須以完全未見的 Astra 42 題 `probe.py` 與真實小說 Replays A/B 為準）。
+
+### 12.2 三路線獨立檢索實測（`diaolong_pkg/evidence_retriever.py`）
+在 10 題已知真錯（靈獸醫館 `r16` G1–G6 共 6 題 + `xiuxian-wenji` 語意植入 4 題）與 7 題舊誤報上之實測（`/workspace/diaolong-v17/astra-round2/retrieval_and_replay_b.json`）：
+
+| 檢索路線 | 完整證據 @3 | 完整證據 @5（r16 / xiu） | 完整證據 @10 | 檢索耗時 (17題) | Replay B 命中 (`Qwen3.5-4B`) | Replay B 舊誤報 | LLM 耗時 |
+|---|---:|---|---:|---:|---|---:|---:|
+| `bm25`（字元 2-gram） | 6/10 | 7/10（3/6, 4/4） | 8/10 | **0.067s** | 3/10（r16 0/6, xiu 3/4） | **1/7** | 47.4s |
+| `state_change`（狀態變更事件） | 5/10 | 6/10（2/6, 4/4） | 7/10 | **0.041s** | 3/10（r16 1/6, xiu 2/4） | **1/7** | 59.9s |
+| `bge`（`BAAI/bge-small-zh-v1.5`） | 5/10 | 7/10（**4/6**, 3/4） | 7/10 | 22.075s | 2/10（r16 1/6, xiu 1/4） | **1/7** | 59.1s |
+| **`hybrid`（RRF 三路線融合）** | **8/10** | **8/10（4/6, 4/4）** | **8/10** | +0.001s | 3/10（r16 1/6, xiu 2/4） | 2/7 | 59.7s |
+
+**關鍵結論**：三路線 RRF 融合將完整證據 @3 從第一輪的 4/10 一舉推升至 **8/10（r16 真實錯 4/6、xiuxian 4/4）**，檢索瓶頸已大幅緩解，目前主要瓶頸集中在**判官層**。
+
+### 12.3 本機免費 CPU 微調 `Erlangshen-Roberta-110M-NLI`（3 類 C/S/U）
+- 訓練設定：平衡抽樣 630 筆去捷徑 C/S/U 資料（7 類 × 3 標籤 × 30 筆）、`lr=2e-5`、有效 batch 16、`max_len=256`、2 epochs，**8 核 CPU 耗時 364.2s（6.1 分鐘）**，權重存於本機 `/workspace/models/erlangshen-110m-diaolong-csu/`。
+- 實測對照（`/workspace/diaolong-v17/astra-round2/erlangshen_cpu_ft.json`）：
+
+| 模型 | Astra 42 題 `probe.py`（對 / `C&S` / `CSU` / `S→C` / `U→C` / 耗時） | Dev 378 準確率（`S→C` / `U→C`） | Replay A（r16 / xiu / 舊FP） | Replay B（r16 / xiu / 舊FP） |
+|---|---|---|---|---|
+| `Erlangshen-110M` Base | 19/42 | 3/14 | 0/14 | 6 | 10 | 2.73s | 48.15%（51 / 65） | 0/6 | 3/4 | 1/7 | 1/6 | 2/4 | 1/7 |
+| **`Erlangshen-110M` CPU FT (C/S/U)** | **21/42 | 5/14 | 2/14 | 5 | 8 | 1.21s** | **98.68%（0 / 4）** | **0/6 | 2/4 | 0/7** | 0/6 | 2/4 | 1/7 |
+
+**核心發現**：
+1. 僅用 6 分鐘 CPU 微調的 110M 模型，在**完全未見的 Astra 42 題 `probe.py`** 上將 `C_S_U_all` 從 `0/14` 提升至 **`2/14`（超越未微調 `Qwen3.5-4B` 與 `Qwen3-4B` 的 `1/14`！）**，總分達 `21/42` 且速度比 4B 快 **35 倍（1.21s vs 42.5s）**，Replay A 舊誤報降至 **`0/7`**。
+2. 但真實編輯錯 `r16` G1–G6 仍為 `0/6`，證實**單靠合成模板資料無法教會細膩文學多跳推理**。
+
+### 12.4 更新後 Astra §7 實驗對照表
+
+| 版本 | 候選命中 n/N | 完整證據@5 n/N | 人工證據判對 (Replay A) | 已知真錯命中 (Replay B/D) | 誤報/100章 | 複查/100章 | 秒/章或單筆耗時 |
+|---|---|---|---|---|---|---|---|
+| 現行系統（`Qwen3-4B` 二分類） | 待補 | 4/10 (r16 0/6, xiu 4/4) | — | D: 1/10 (r16 0/6, xiu 1/4) | 77.8（xiu 7/9章） | — | ~76.7s/章 |
+| 現行系統（`Qwen3.5-4B` 二分類） | 待補 | 4/10 (r16 0/6, xiu 4/4) | — | D: 0/10 (r16 0/6, xiu 0/4) | **0.0**（xiu 0/9章） | — | ~84.2s/章 |
+| 加獨立檢索（`bm25+state_change+bge` RRF）＋`Qwen3.5-4B` C/S/U | — | **8/10（r16 4/6, xiu 4/4）** | 2/10 真錯、6/7 舊誤報 | B: 3/10（r16 1/6, xiu 2/4） | 舊FP 2/7（bm25 1/7） | 待測 | 檢索 0.1s (bm25+sc) / 22s (bge) + ~3.5s/題 |
+| 加 CPU 微調 `Erlangshen-110M` C/S/U 分流 | — | **8/10（hybrid）** | 2/10 真錯、**7/7 舊誤報過關 (0/7 FP)**；probe **2/14 CSU** | B: 2/10（xiu 2/4）、舊FP 1/7 | 待全書測 | 待測 | **~0.029s/題**（probe 42題 1.21s） |
+| 再加 `Qwen3.5-2B` 16-bit LoRA Pilot（Colab 待跑） | 待測 | 8/10（hybrid） | 待測（目標 probe CSU > 2/14） | 待測 | 待測 | 待測 | ~0.39s/題（2B Q8_0） |

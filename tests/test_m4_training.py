@@ -75,5 +75,24 @@ class M4TrainingWiringTests(unittest.TestCase):
             self.assertGreaterEqual(st["dev"]["total"], 300)
 
 
+    def test_evidence_retriever_bm25_and_state_change(self):
+        from diaolong_pkg.evidence_retriever import flatten_paragraphs, retrieve_bm25, retrieve_state_change, rrf_fuse
+        chs = [
+            {"seq": 1, "title": "Ch1", "paragraphs": [
+                "院角立著一塊半埋在土裡的舊石碑，碑面刻著「青嵐」二字。",
+                "今日風和日麗，眾人在前院喝茶閒聊。",
+            ]},
+            {"seq": 2, "title": "Ch2", "paragraphs": [
+                "他回頭望向院角那塊刻著「守嵐」二字的古碑。",
+            ]},
+        ]
+        cand = chs[1]["paragraphs"][0]
+        docs = flatten_paragraphs(chs, max_seq=2, exclude_snippet=cand)
+        r1 = retrieve_bm25(docs, cand, k=2)
+        r2 = retrieve_state_change(docs, cand, k=2)
+        fused = rrf_fuse([r1, r2], k=2)
+        self.assertEqual(fused[0]["loc"], "Ch.1 P.1")
+
+
 if __name__ == "__main__":
     unittest.main()
