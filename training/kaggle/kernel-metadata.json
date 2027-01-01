@@ -1,0 +1,17 @@
+{
+  "id": "<KAGGLE_USERNAME>/diaolong-judge-qwen35-4b-qlora",
+  "title": "Diaolong Judge Qwen3.5-4B QLoRA",
+  "code_file": "train_diaolong_judge.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "<KAGGLE_USERNAME>/diaolong-judge-v17-m4"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

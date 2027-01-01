@@ -355,12 +355,53 @@ _PASS2_SYSTEM = (
 )
 
 
+
+FINETUNED_JUDGE_SYSTEM = (
+    "你是雕龍小說連續性與邏輯覆核模型。請根據【上下文視窗】、【事實表摘要】與【待覆核片段】，"
+    "判斷待覆核片段與前文是否構成確定無疑的硬傷矛盾。"
+    "注意：合法回憶、角色撒謊或吹噓、比喻修辭、推測語氣、以及場景內的合理解釋或正常時空推進，皆屬 consistent。"
+    "請嚴格輸出 JSON：{\"verdict\": \"contradiction\"|\"consistent\", \"category\": \"...\", "
+    "\"evidence_quote\": \"...\", \"explanation\": \"...\"}。"
+)
+
+_FINETUNED_PASS2_SCHEMA: Dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["contradiction", "consistent"]},
+        "category": {"type": "string"},
+        "evidence_quote": {"type": "string"},
+        "explanation": {"type": "string"},
+    },
+    "required": ["verdict", "category", "evidence_quote", "explanation"],
+    "additionalProperties": False,
+}
+
+
+def build_finetuned_pass2_prompt(context_window: str, fact_sheet: str, candidate_span: str) -> str:
+    """建構與 v17 M4 QLoRA 訓練資料完全一致的覆核提示格式。"""
+    return (
+        f"【上下文視窗】\n{context_window[:1450]}\n\n"
+        f"【事實表摘要】\n{fact_sheet[:400]}\n\n"
+        f"【待覆核片段】\n{candidate_span}"
+    )
+
+
+def resolve_prompt_format(prompt_format: str, model_path: Optional[Path]) -> str:
+    if prompt_format in ("default", "finetuned"):
+        return prompt_format
+    name = (model_path.name.lower() if model_path else "")
+    if "diaolong" in name or "judge" in name:
+        return "finetuned"
+    return "default"
+
+
 def run_local_judge(
     ctx,
     model_path: Optional[Path] = None,
     server_bin: Optional[Path] = None,
     threads: int = 8,
     min_confidence: float = 0.75,
+    prompt_format: str = "auto",
     chat_fn=None,
 ) -> Tuple[List[Diagnostic], Dict[str, Any]]:
     """執行兩階段本地 LLM 驗證，回傳 (diagnostics, stats)。可注入 chat_fn 供單元測試。"""
@@ -368,8 +409,10 @@ def run_local_judge(
     chapters = sorted(ctx.chapters, key=lambda x: x["seq"])
     fact_sheets = build_chapter_fact_sheet(ctx)
 
+    resolved_fmt = resolve_prompt_format(prompt_format, model_path)
     stats: Dict[str, Any] = {
         "model": str(model_path or ""),
+        "prompt_format": resolved_fmt,
         "chapters_judged": 0,
         "pass1_candidates": 0,
         "verbatim_kept": 0,
@@ -436,23 +479,29 @@ def run_local_judge(
                     continue
                 stats["verbatim_kept"] += 1
 
-                # Pass 2：兩段引文配對覆核
-                user_p2 = (
-                    f"【前文依據】{prior_sent}\n"
-                    f"【本章疑點（Ch.{seq} P.{pi}）】{target_sent}\n"
-                    f"【疑似類別】{cat}\n"
-                    f"【疑似理由】{reason}\n"
-                    "請判斷是否為確定無疑的硬傷矛盾："
-                )
+                # Pass 2：兩段引文配對覆核（微調模型自動切換為 M4 訓練一致格式）
+                if resolved_fmt == "finetuned":
+                    ctx_win = (prior_sent + "\n" + ch_text[:1200])[:1450]
+                    user_p2 = build_finetuned_pass2_prompt(ctx_win, prior_blob[:400], target_sent)
+                    p2_sys, p2_schema = FINETUNED_JUDGE_SYSTEM, _FINETUNED_PASS2_SCHEMA
+                else:
+                    user_p2 = (
+                        f"【前文依據】{prior_sent}\n"
+                        f"【本章疑點（Ch.{seq} P.{pi}）】{target_sent}\n"
+                        f"【疑似類別】{cat}\n"
+                        f"【疑似理由】{reason}\n"
+                        "請判斷是否為確定無疑的硬傷矛盾："
+                    )
+                    p2_sys, p2_schema = _PASS2_SYSTEM, _PASS2_SCHEMA
                 try:
-                    p2_res, u2 = caller(_PASS2_SYSTEM, user_p2, _PASS2_SCHEMA, 200)
+                    p2_res, u2 = caller(p2_sys, user_p2, p2_schema, 200)
                 except Exception:
                     continue
                 stats["prompt_tokens"] += u2.get("prompt_tokens", 0)
                 stats["completion_tokens"] += u2.get("completion_tokens", 0)
 
                 verdict = p2_res.get("verdict")
-                conf = float(p2_res.get("confidence") or 0.0)
+                conf = 1.0 if resolved_fmt == "finetuned" else float(p2_res.get("confidence") or 0.0)
                 expl = (p2_res.get("explanation") or reason).strip()
                 if verdict == "contradiction" and conf >= min_confidence:
                     stats["pass2_kept"] += 1
