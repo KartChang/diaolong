@@ -566,3 +566,34 @@ GGUF 匯出時 vision projector 轉換失敗，下載回來的是純文字模型
 - 110M：G1 在不截斷的 512 版仍判 U；G4 在 256 時候選句尾被截。
 - 舊模板負對照重新切分後，110M 微調在驗證集仍為 162/163，因為 156/163 列與訓練證據相似度至少 0.9。
 - 跨書泛化尚未驗證。
+
+## 18. Astra 第五輪：確定性、模型前防護、關係路徑、能力帳本與 A/B/C 實驗（2027-01-02）
+
+本輪沒有訓練，沿用現有模型。詳細數字在本機報告，不放進版本庫；本節不含小說原文。
+
+### 18.1 新增內容
+
+- `diaolong_pkg/r5_evidence.py`、`r5_scout.py`：第五輪附包的證據防護與原型索引。scout 預設不啟用，因為它多出的複查都是無效的。
+- `diaolong_pkg/relation_paths.py`：information_source、naming_order、visual_access、coverage_contact、concealment_scale 五條提名路徑，以及實驗 B 用的 `retrieve()`。判斷依據是關係與實體條件，沒有寫入案例句 ID。
+- `diaolong_pkg/ability_ledger.py`：能力、限制與解除帳本。條件支持就安靜；缺少接觸條件回 U 並交複查；明文全程隔離且無例外時回 C。
+- `diaolong_pkg/state_checks.py`：同一物件唯一顯示值的確定性檢查，用於時鐘對照。
+- `diaolong_pkg/pass1_ids.py`：Pass 1 只從可見句 ID 白名單選 current_sid、prior_sid 與關係碼，引文由程式回填。邊寫模式逐段前綴送出。
+- `diaolong_pkg/r5_pipeline.py`：合併各路提名，套用防護，記錄 raw_ranked、removed、selected、seen、cited，並在顯示時合併同一句。
+- `diaolong_pkg/local_judge.py`：Pass 2 之前擋下自證配對；可用 `DIAOLONG_PASS1_IDS=1` 啟用句 ID 模式。
+- CLI：`--feature-index`、`--relation-mode writing|manuscript`、`--pass1-ids`、`--deterministic`。`--deterministic` 固定 `--seed 42`，並寫出 `run_manifest.json`。生成模型單獨判 C 的結果預設寫入 `llm_background.json`，不顯示；設 `DIAOLONG_LLM_BACKGROUND=0` 可恢復舊行為。
+- 測試：`tests/test_round5.py`，全部使用合成句子。
+
+### 18.2 確定性
+
+- 8 緒下，第一章 Pass 1 在提示快取 keep／off／on、停用連續批次、固定批次大小時都仍不同；cache_n 為 0 時也不同。Pass 2 的 C07.S13 也會在 C、S 之間變動。
+- `-t 1 -tb 1` 下，第一章 Pass 1 的 AAA 三次相同，ABA 的兩次 A 相同。先前第 1、2 章切片在單緒下三次提名數不同，所以只能說單緒讓固定請求穩定，不能說整條流程穩定。
+- 固定索引三次輸出雜湊相同，邊寫 6 筆、完稿 8 筆複查。
+
+### 18.3 結果摘要
+
+- 防護：實際送入內容的自證、邊寫未來句、截斷候選、引用未見句都是 0。
+- 實驗 A：邊寫擴充索引命中 G1、G2、G4、G5；完稿命中 G1 到 G6。兩模式各有 2 筆無效複查。
+- 實驗 B：人工指定候選與關係碼後，邊寫 4 個應複查案、完稿 6 案都取到充分原文。
+- 實驗 C：合成時鐘與接觸對照全部符合預期；天然修訂錯誤 10 列（8 個事件）全部回 U。
+- 新作品 6 回：系統 0 筆提名，人工標註有 2 處人名用字問題。
+- 舊微調獨立性：原始訓練清單沒有找到；重建的 588 列與重新切分驗證集有 67／163 列母情節重疊，獨立性未確認。
